@@ -1,0 +1,329 @@
+{
+  "input": "data/processed/rees46_1pct.parquet",
+  "data_quality": {
+    "raw_rows": 1105241,
+    "original_session_ids": 234205,
+    "original_session_ids_with_multiple_users": 0,
+    "exact_duplicate_rows_removed": 1572,
+    "interactions_after_merging": 1102866,
+    "rows_collapsed_by_same_user_timestamp": 803
+  },
+  "split_boundaries_utc": [
+    "2019-10-01T00:00:00+00:00",
+    "2019-10-22T00:00:00+00:00",
+    "2019-11-01T00:00:00+00:00",
+    "2019-12-01T00:00:00+00:00"
+  ],
+  "features": [
+    "category",
+    "price",
+    "interaction_count",
+    "repeat_views",
+    "category_switches",
+    "has_view",
+    "has_cart",
+    "has_purchase",
+    "seconds_since_previous",
+    "cumulative_cart_count"
+  ],
+  "feature_definitions": {
+    "level1": "Use known prefixes; unknown if none, multi_category if more than one.",
+    "repeat_views": "Sum prior interaction counts for each distinct product in the current interaction.",
+    "category_switches": "Count changes in mapped category.",
+    "cumulative_cart_count": "Count cart-flagged interactions through the current interaction."
+  },
+  "lightgbm_parameters": {
+    "n_estimators": 200,
+    "num_leaves": 31,
+    "learning_rate": 0.05,
+    "min_child_samples": 50,
+    "random_state": 42,
+    "verbosity": -1,
+    "n_jobs": 4,
+    "class_weight": "balanced"
+  },
+  "primary": {
+    "gap_minutes": 60,
+    "sessions_before_exclusion": 181574,
+    "dropped": {
+      "split_boundary": {
+        "sessions": 3,
+        "interactions": 107
+      },
+      "left_edge": {
+        "sessions": 4,
+        "interactions": 13
+      },
+      "right_edge": {
+        "sessions": 12,
+        "interactions": 60
+      },
+      "any_reason": {
+        "sessions": 19,
+        "interactions": 180
+      }
+    },
+    "sessions_after_exclusion": 181555,
+    "interactions_after_exclusion": 1102686,
+    "exit_rate": 0.16464795961860404,
+    "eligible_first_cart_sessions": 20195,
+    "category_vocab": {
+      "electronics": 1,
+      "appliances": 2,
+      "computers": 3,
+      "apparel": 4,
+      "auto": 5,
+      "furniture": 6,
+      "construction": 7,
+      "kids": 8,
+      "accessories": 9,
+      "sport": 10,
+      "unknown": 11,
+      "multi_category": 12,
+      "other": 13
+    },
+    "leakage_audit": {
+      "sampled_interactions": 500,
+      "exact_matches": 500,
+      "seed": 42
+    },
+    "splits": {
+      "train": {
+        "interactions": 299282,
+        "sessions": 52514,
+        "users": 23429,
+        "exit_rate": 0.17546661676946826,
+        "eligible_first_cart_sessions": 3636,
+        "first_cart_non_purchase_rate": 0.4760726072607261
+      },
+      "validation": {
+        "interactions": 132281,
+        "sessions": 24018,
+        "users": 13709,
+        "exit_rate": 0.1815680256423825,
+        "eligible_first_cart_sessions": 1549,
+        "first_cart_non_purchase_rate": 0.4648160103292447
+      },
+      "test": {
+        "interactions": 671123,
+        "sessions": 105023,
+        "users": 36915,
+        "exit_rate": 0.156488452936347,
+        "eligible_first_cart_sessions": 15010,
+        "first_cart_non_purchase_rate": 0.5896069287141905
+      }
+    }
+  },
+  "sensitivity": {
+    "gap_minutes": 30,
+    "sessions_before_exclusion": 189437,
+    "dropped": {
+      "split_boundary": {
+        "sessions": 3,
+        "interactions": 107
+      },
+      "left_edge": {
+        "sessions": 3,
+        "interactions": 12
+      },
+      "right_edge": {
+        "sessions": 5,
+        "interactions": 40
+      },
+      "any_reason": {
+        "sessions": 11,
+        "interactions": 159
+      }
+    },
+    "sessions_after_exclusion": 189426,
+    "interactions_after_exclusion": 1102707,
+    "exit_rate": 0.17178271290560412,
+    "eligible_first_cart_sessions": 20926,
+    "category_vocab": {
+      "electronics": 1,
+      "appliances": 2,
+      "computers": 3,
+      "apparel": 4,
+      "auto": 5,
+      "furniture": 6,
+      "construction": 7,
+      "kids": 8,
+      "accessories": 9,
+      "sport": 10,
+      "unknown": 11,
+      "multi_category": 12,
+      "other": 13
+    },
+    "leakage_audit": {
+      "sampled_interactions": 500,
+      "exact_matches": 500,
+      "seed": 42
+    },
+    "splits": {
+      "train": {
+        "interactions": 299283,
+        "sessions": 54505,
+        "users": 23430,
+        "exit_rate": 0.18211859677963665,
+        "eligible_first_cart_sessions": 3752,
+        "first_cart_non_purchase_rate": 0.48054371002132196
+      },
+      "validation": {
+        "interactions": 132281,
+        "sessions": 24859,
+        "users": 13709,
+        "exit_rate": 0.18792570361578761,
+        "eligible_first_cart_sessions": 1576,
+        "first_cart_non_purchase_rate": 0.47017766497461927
+      },
+      "test": {
+        "interactions": 671143,
+        "sessions": 110062,
+        "users": 36920,
+        "exit_rate": 0.16399187654493902,
+        "eligible_first_cart_sessions": 15598,
+        "first_cart_non_purchase_rate": 0.5963585075009616
+      }
+    },
+    "exit_ap": {
+      "unified": 0.24857012182510382,
+      "two_stage": 0.2737924664951109
+    },
+    "delta_exit_ap": 0.025222344670007085,
+    "change_in_delta_vs_60min": 0.00019411189838169918
+  },
+  "models": {
+    "markov": {
+      "exit_ap": 0.1713557836774835,
+      "exit_precision": 0.0,
+      "exit_recall": 0.0,
+      "exit_f1": 0.0,
+      "macro_f1": 0.6877083926792311,
+      "continue_breakdown": {
+        "actual_continue_rows": 566100,
+        "misclassified_as_exit_pct": 0.0,
+        "wrong_category_pct": 7.289878113407525,
+        "correct_category_pct": 92.71012188659247
+      }
+    },
+    "unified_argmax": {
+      "exit_ap": 0.24099654634563591,
+      "exit_precision": 0.36256966852449396,
+      "exit_recall": 0.023537701265437094,
+      "exit_f1": 0.044205613326061106,
+      "macro_f1": 0.6347457998223254,
+      "continue_breakdown": {
+        "actual_continue_rows": 566100,
+        "misclassified_as_exit_pct": 0.7677088853559442,
+        "wrong_category_pct": 8.153859742095037,
+        "correct_category_pct": 91.07843137254902
+      }
+    },
+    "unified_threshold": {
+      "exit_ap": 0.24099654634563591,
+      "exit_precision": 0.2880924458682532,
+      "exit_recall": 0.19180560448663625,
+      "exit_f1": 0.23028951956329133,
+      "macro_f1": 0.641654297816957,
+      "continue_breakdown": {
+        "actual_continue_rows": 566100,
+        "misclassified_as_exit_pct": 8.793146087263734,
+        "wrong_category_pct": 7.765235824059354,
+        "correct_category_pct": 83.44161808867692
+      },
+      "threshold": 0.34294972735285467,
+      "validation_macro_f1": 0.6432786678543396
+    },
+    "two_stage": {
+      "exit_ap": 0.2660247791172613,
+      "exit_precision": 0.30843613674903886,
+      "exit_recall": 0.22687411328946994,
+      "exit_f1": 0.2614415659940529,
+      "macro_f1": 0.6582309764026139,
+      "continue_breakdown": {
+        "actual_continue_rows": 566100,
+        "misclassified_as_exit_pct": 9.437201907790143,
+        "wrong_category_pct": 7.213919802155096,
+        "correct_category_pct": 83.34887829005476
+      },
+      "threshold": 0.6618518514529471,
+      "validation_macro_f1": 0.6591543213591964
+    }
+  },
+  "paired_user_bootstrap": {
+    "delta_exit_ap": 0.025028232771625386,
+    "ci_95": [
+      0.023513702839147745,
+      0.02646985382228712
+    ],
+    "user_count": 36915,
+    "resamples": 1000,
+    "seed": 42
+  },
+  "first_cart": {
+    "test_exit_rate": 0.11652231845436375,
+    "test_exit_ap": {
+      "unified": 0.12296445063290527,
+      "two_stage": 0.12333700208580141
+    },
+    "test_baseline_non_purchase_rate": 0.5896069287141905,
+    "rankings": {
+      "unified": {
+        "5": {
+          "selected_sessions": 751,
+          "non_purchase_rate": 0.640479360852197,
+          "extra_non_purchases_per_100": 5.087243213800652
+        },
+        "10": {
+          "selected_sessions": 1501,
+          "non_purchase_rate": 0.620253164556962,
+          "extra_non_purchases_per_100": 3.0646235842771485
+        },
+        "20": {
+          "selected_sessions": 3002,
+          "non_purchase_rate": 0.6125916055962691,
+          "extra_non_purchases_per_100": 2.2984676882078614
+        }
+      },
+      "two_stage": {
+        "5": {
+          "selected_sessions": 751,
+          "non_purchase_rate": 0.6271637816245007,
+          "extra_non_purchases_per_100": 3.755685291031019
+        },
+        "10": {
+          "selected_sessions": 1501,
+          "non_purchase_rate": 0.6395736175882745,
+          "extra_non_purchases_per_100": 4.996668887408395
+        },
+        "20": {
+          "selected_sessions": 3002,
+          "non_purchase_rate": 0.6379080612924717,
+          "extra_non_purchases_per_100": 4.830113257828117
+        }
+      },
+      "direct_non_purchase": {
+        "5": {
+          "selected_sessions": 751,
+          "non_purchase_rate": 0.6498002663115846,
+          "extra_non_purchases_per_100": 6.019333759739409
+        },
+        "10": {
+          "selected_sessions": 1501,
+          "non_purchase_rate": 0.6515656229180546,
+          "extra_non_purchases_per_100": 6.195869420386413
+        },
+        "20": {
+          "selected_sessions": 3002,
+          "non_purchase_rate": 0.6442371752165224,
+          "extra_non_purchases_per_100": 5.463024650233184
+        }
+      }
+    }
+  },
+  "first_cart_ranking_policy": "Ceiling of N times cutoff; break tied scores by user/time order.",
+  "performance": {
+    "wall_seconds": 257.8054849859999,
+    "peak_rss_kib": 1440632
+  }
+}

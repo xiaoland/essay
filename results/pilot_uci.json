@@ -1,0 +1,154 @@
+{
+  "dataset_url": "https://archive.ics.uci.edu/static/public/553/clickstream+data+for+online+shopping.zip",
+  "data": {
+    "clicks": 165474,
+    "sessions": 24026,
+    "main_categories": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "cross_month_exclusions": {
+    "sessions_dropped": 0,
+    "clicks_dropped": 0
+  },
+  "splits": {
+    "train": {
+      "months": [
+        4,
+        5
+      ],
+      "clicks": 83853,
+      "sessions": 12147,
+      "target_counts": {
+        "0": 12147,
+        "1": 20729,
+        "2": 16672,
+        "3": 17435,
+        "4": 16870
+      }
+    },
+    "validation": {
+      "months": [
+        6
+      ],
+      "clicks": 32242,
+      "sessions": 4884,
+      "target_counts": {
+        "0": 4884,
+        "1": 7652,
+        "2": 6804,
+        "3": 6833,
+        "4": 6069
+      }
+    },
+    "test": {
+      "months": [
+        7,
+        8
+      ],
+      "clicks": 49379,
+      "sessions": 6995,
+      "target_counts": {
+        "0": 6995,
+        "1": 12114,
+        "2": 8460,
+        "3": 9864,
+        "4": 11946
+      }
+    }
+  },
+  "features": [
+    "category",
+    "price",
+    "interaction_count",
+    "repeat_views",
+    "category_switches"
+  ],
+  "leakage_audit": {
+    "sampled_records": 500,
+    "exact_matches": 500,
+    "seed": 42
+  },
+  "lightgbm_parameters": {
+    "n_estimators": 200,
+    "num_leaves": 31,
+    "learning_rate": 0.05,
+    "min_child_samples": 50,
+    "random_state": 42,
+    "verbosity": -1,
+    "n_jobs": 4,
+    "class_weight": "balanced"
+  },
+  "threshold_tie_break": "highest threshold among maximum validation macro-F1 scores",
+  "models": {
+    "markov": {
+      "exit_ap": 0.1431213494601115,
+      "exit_precision": 0.0,
+      "exit_recall": 0.0,
+      "exit_f1": 0.0,
+      "macro_f1": 0.6018606298972946,
+      "continue_breakdown": {
+        "actual_continue_rows": 42384,
+        "misclassified_as_exit_pct": 0.0,
+        "wrong_category_pct": 18.18138920347301,
+        "correct_category_pct": 81.818610796527
+      }
+    },
+    "unified_argmax": {
+      "exit_ap": 0.22224448815562894,
+      "exit_precision": 0.3536776212832551,
+      "exit_recall": 0.03230879199428163,
+      "exit_f1": 0.05920880272465287,
+      "macro_f1": 0.6129266746990625,
+      "continue_breakdown": {
+        "actual_continue_rows": 42384,
+        "misclassified_as_exit_pct": 0.9744243110607776,
+        "wrong_category_pct": 17.902982257455644,
+        "correct_category_pct": 81.12259343148358
+      }
+    },
+    "unified_threshold": {
+      "exit_ap": 0.22224448815562894,
+      "exit_precision": 0.26382660687593423,
+      "exit_recall": 0.20185847033595425,
+      "exit_f1": 0.22871952701060985,
+      "macro_f1": 0.6291389074948592,
+      "continue_breakdown": {
+        "actual_continue_rows": 42384,
+        "misclassified_as_exit_pct": 9.29596073990185,
+        "wrong_category_pct": 15.994243110607776,
+        "correct_category_pct": 74.70979614949037
+      },
+      "threshold": 0.3090305272501393,
+      "validation_macro_f1": 0.622526994992871
+    },
+    "two_stage": {
+      "exit_ap": 0.22866981901329872,
+      "exit_precision": 0.2734040153394992,
+      "exit_recall": 0.17326661901358112,
+      "exit_f1": 0.21211060553027652,
+      "macro_f1": 0.628614986282731,
+      "continue_breakdown": {
+        "actual_continue_rows": 42384,
+        "misclassified_as_exit_pct": 7.599565873914685,
+        "wrong_category_pct": 16.473197432993583,
+        "correct_category_pct": 75.92723669309174
+      },
+      "threshold": 0.6410877439965581,
+      "validation_macro_f1": 0.620263520281806
+    }
+  },
+  "paired_session_bootstrap": {
+    "delta_exit_ap": 0.006425330857669775,
+    "ci_95": [
+      0.0006208273967425106,
+      0.012795225475302
+    ],
+    "resamples": 1000,
+    "session_count": 6995,
+    "seed": 42
+  }
+}

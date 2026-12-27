@@ -1,0 +1,99 @@
+{
+  "months": {
+    "2019-Oct": {
+      "download": {
+        "download_seconds": 33.663798,
+        "size_bytes": 1741928540,
+        "http_status": 200,
+        "url": "https://data.rees46.com/datasets/marketplace/2019-Oct.csv.gz"
+      },
+      "total_rows": 42448764,
+      "event_type_counts": {
+        "view": 40779399,
+        "cart": 926516,
+        "purchase": 742849
+      },
+      "missing_counts": {
+        "category_code": 13515609,
+        "price": 0,
+        "user_id": 0,
+        "user_session": 2
+      },
+      "samples": {
+        "1pct": {
+          "rows": 432174,
+          "users": 30511
+        },
+        "extra_4pct": {
+          "rows": 1679153,
+          "users": 120670
+        },
+        "5pct": {
+          "rows": 2111327,
+          "users": 151181
+        }
+      }
+    },
+    "2019-Nov": {
+      "download": {
+        "download_seconds": 84.01271,
+        "size_bytes": 2890421023,
+        "http_status": 200,
+        "url": "https://data.rees46.com/datasets/marketplace/2019-Nov.csv.gz"
+      },
+      "total_rows": 67501979,
+      "event_type_counts": {
+        "view": 63556110,
+        "cart": 3028930,
+        "purchase": 916939
+      },
+      "missing_counts": {
+        "category_code": 21898171,
+        "price": 0,
+        "user_id": 0,
+        "user_session": 10
+      },
+      "samples": {
+        "1pct": {
+          "rows": 673067,
+          "users": 36922
+        },
+        "extra_4pct": {
+          "rows": 2695623,
+          "users": 147648
+        },
+        "5pct": {
+          "rows": 3368690,
+          "users": 184570
+        }
+      }
+    }
+  },
+  "combined_samples": {
+    "1pct": {
+      "rows": 1105241,
+      "users": 53389
+    },
+    "extra_4pct": {
+      "rows": 4374776,
+      "users": 212483
+    },
+    "5pct": {
+      "rows": 5480017,
+      "users": 265872
+    }
+  },
+  "outputs": {
+    "bucket_0": {
+      "path": "data/processed/rees46_1pct.parquet"
+    },
+    "buckets_1_to_4": {
+      "path": "data/processed/rees46_2to5pct.parquet"
+    }
+  },
+  "streaming": {
+    "chunk_rows": 500000,
+    "wall_seconds": 277.70243384300005,
+    "peak_rss_kib": 392092
+  }
+}
