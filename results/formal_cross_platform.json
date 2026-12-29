@@ -1,0 +1,4432 @@
+{
+  "cohorts": {
+    "uci": {
+      "prefix_audit": {
+        "sampled_interactions": 500,
+        "exact_matches": 500
+      },
+      "splits": {
+        "train": {
+          "interactions": 83853,
+          "sessions": 12147,
+          "groups": 12147,
+          "exit_rate": 0.1448606489928804,
+          "mean_session_length": 6.9031859718449,
+          "median_session_length": 4.0,
+          "non_product_interactions": 0
+        },
+        "validation": {
+          "interactions": 32242,
+          "sessions": 4884,
+          "groups": 4884,
+          "exit_rate": 0.15147943675950623,
+          "mean_session_length": 6.601556101556102,
+          "median_session_length": 4.0,
+          "non_product_interactions": 0
+        },
+        "test": {
+          "interactions": 49379,
+          "sessions": 6995,
+          "groups": 6995,
+          "exit_rate": 0.14165940987059275,
+          "mean_session_length": 7.059185132237312,
+          "median_session_length": 4.0,
+          "non_product_interactions": 0
+        }
+      },
+      "source_counts": {
+        "clicks": 165474,
+        "sessions": 24026,
+        "main_categories": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "exclusions": {
+        "sessions_dropped": 0,
+        "clicks_dropped": 0
+      },
+      "interaction_retention_rate": 1.0,
+      "item_definition": "Documented clothing product code (217 observed codes); no timestamps",
+      "distinct_retained_items": 217,
+      "distinct_retained_groups": 24026,
+      "distinct_retained_sessions": 24026
+    },
+    "rees46": {
+      "prefix_audit": {
+        "sampled_interactions": 500,
+        "exact_matches": 500
+      },
+      "splits": {
+        "train": {
+          "interactions": 289835,
+          "sessions": 51612,
+          "groups": 23078,
+          "exit_rate": 0.17807373160591372,
+          "mean_session_length": 5.615651398899481,
+          "median_session_length": 3.0,
+          "non_product_interactions": 0,
+          "current_action_counts": {
+            "view": 278694,
+            "cart": 6079,
+            "purchase": 5062,
+            "other": 0
+          },
+          "next_action_counts": {
+            "Exit": 51612,
+            "view": 227112,
+            "cart": 6056,
+            "purchase": 5055,
+            "other": 0
+          }
+        },
+        "validation": {
+          "interactions": 130308,
+          "sessions": 23547,
+          "groups": 13698,
+          "exit_rate": 0.18070264296896585,
+          "mean_session_length": 5.533953369856032,
+          "median_session_length": 3.0,
+          "non_product_interactions": 0,
+          "current_action_counts": {
+            "view": 125500,
+            "cart": 2667,
+            "purchase": 2141,
+            "other": 0
+          },
+          "next_action_counts": {
+            "Exit": 23547,
+            "view": 101965,
+            "cart": 2656,
+            "purchase": 2140,
+            "other": 0
+          }
+        },
+        "test": {
+          "interactions": 672464,
+          "sessions": 104532,
+          "groups": 36958,
+          "exit_rate": 0.1554462395012967,
+          "mean_session_length": 6.433092258829832,
+          "median_session_length": 3.0,
+          "non_product_interactions": 0,
+          "current_action_counts": {
+            "view": 634619,
+            "cart": 29154,
+            "purchase": 8691,
+            "other": 0
+          },
+          "next_action_counts": {
+            "Exit": 104532,
+            "view": 530283,
+            "cart": 28989,
+            "purchase": 8660,
+            "other": 0
+          }
+        }
+      },
+      "source_counts": {
+        "bucket": 1,
+        "raw_rows": 1094697,
+        "unique_users": 53137,
+        "pilot_bucket": 0,
+        "pilot_unique_users": 53389,
+        "overlapping_users": 0
+      },
+      "merge": {
+        "raw_rows": 1094697,
+        "original_session_ids": 227257,
+        "original_session_ids_with_multiple_users": 0,
+        "exact_duplicate_rows_removed": 1228,
+        "interactions_after_merging": 1092762,
+        "rows_collapsed_by_same_user_timestamp": 707
+      },
+      "exclusions": {
+        "sessions_before_exclusion": 179718,
+        "dropped": {
+          "split_boundary": {
+            "sessions": 0,
+            "interactions": 0
+          },
+          "left_edge": {
+            "sessions": 3,
+            "interactions": 10
+          },
+          "right_edge": {
+            "sessions": 24,
+            "interactions": 145
+          },
+          "any_reason": {
+            "sessions": 27,
+            "interactions": 155
+          }
+        }
+      },
+      "interaction_retention_rate": 0.9998581575860068,
+      "item_definition": "Set of non-null product IDs at merged user timestamp",
+      "action_priority": "purchase > cart > view > other",
+      "raw_action_counts": {
+        "view": 1039707,
+        "cart": 39093,
+        "purchase": 15897
+      },
+      "distinct_retained_items": 82161,
+      "distinct_retained_groups": 53129,
+      "distinct_retained_sessions": 179691
+    },
+    "otto": {
+      "prefix_audit": {
+        "sampled_interactions": 500,
+        "exact_matches": 500
+      },
+      "splits": {
+        "train": {
+          "interactions": 1295833,
+          "sessions": 262731,
+          "groups": 96699,
+          "exit_rate": 0.20275066308698728,
+          "mean_session_length": 4.93216636026963,
+          "median_session_length": 2.0,
+          "non_product_interactions": 0,
+          "current_action_counts": {
+            "view": 1163114,
+            "cart": 102023,
+            "purchase": 30696,
+            "other": 0
+          },
+          "next_action_counts": {
+            "Exit": 262731,
+            "view": 902434,
+            "cart": 100845,
+            "purchase": 29823,
+            "other": 0
+          }
+        },
+        "validation": {
+          "interactions": 322359,
+          "sessions": 65520,
+          "groups": 38672,
+          "exit_rate": 0.2032516542116088,
+          "mean_session_length": 4.920009157509157,
+          "median_session_length": 2.0,
+          "non_product_interactions": 0,
+          "current_action_counts": {
+            "view": 289827,
+            "cart": 25121,
+            "purchase": 7411,
+            "other": 0
+          },
+          "next_action_counts": {
+            "Exit": 65520,
+            "view": 224782,
+            "cart": 24854,
+            "purchase": 7203,
+            "other": 0
+          }
+        },
+        "test": {
+          "interactions": 542765,
+          "sessions": 109525,
+          "groups": 54336,
+          "exit_rate": 0.2017908302856669,
+          "mean_session_length": 4.955626569276421,
+          "median_session_length": 2.0,
+          "non_product_interactions": 0,
+          "current_action_counts": {
+            "view": 486155,
+            "cart": 43762,
+            "purchase": 12848,
+            "other": 0
+          },
+          "next_action_counts": {
+            "Exit": 109525,
+            "view": 377536,
+            "cart": 43222,
+            "purchase": 12482,
+            "other": 0
+          }
+        }
+      },
+      "exclusions": {
+        "split_timestamps_ms": {
+          "validation_start": 1660750756455,
+          "test_start": 1661106118525
+        },
+        "dropped": {
+          "left_edge": {
+            "sessions": 458,
+            "interactions": 2699
+          },
+          "right_edge": {
+            "sessions": 687,
+            "interactions": 6052
+          },
+          "edge_any": {
+            "sessions": 1145,
+            "interactions": 8751
+          },
+          "split_boundary": {
+            "sessions": 324,
+            "interactions": 5073
+          },
+          "any_reason": {
+            "sessions": 1469,
+            "interactions": 13824
+          }
+        },
+        "splits": {
+          "train": {
+            "sessions": 262731,
+            "interactions": 1295833
+          },
+          "validation": {
+            "sessions": 65520,
+            "interactions": 322359
+          },
+          "test": {
+            "sessions": 109525,
+            "interactions": 542765
+          }
+        }
+      },
+      "interaction_retention_rate": 0.9936434978970297,
+      "source_counts": {
+        "archive_member": "otto-recsys-train.jsonl",
+        "full_sessions": 12899779,
+        "full_interactions": 216716096,
+        "sampled_sessions": 129000,
+        "sampled_interactions": 2174781,
+        "dataset_min_ts_ms": 1659304800025,
+        "dataset_max_ts_ms": 1661723999984,
+        "stream_and_write_seconds": 195.95402771199952
+      },
+      "item_definition": "aid; 60-minute reconstructed visits",
+      "distinct_retained_items": 445699,
+      "distinct_retained_groups": 128801,
+      "distinct_retained_sessions": 437776
+    },
+    "coveo": {
+      "prefix_audit": {
+        "sampled_interactions": 500,
+        "exact_matches": 500
+      },
+      "splits": {
+        "train": {
+          "interactions": 277492,
+          "sessions": 36325,
+          "groups": 36325,
+          "exit_rate": 0.13090467472936157,
+          "mean_session_length": 7.639146593255334,
+          "median_session_length": 3.0,
+          "non_product_interactions": 199865,
+          "current_action_counts": {
+            "view": 265022,
+            "cart": 2454,
+            "purchase": 655,
+            "other": 9361
+          },
+          "next_action_counts": {
+            "Exit": 36325,
+            "view": 229476,
+            "cart": 2440,
+            "purchase": 634,
+            "other": 8617
+          }
+        },
+        "validation": {
+          "interactions": 65731,
+          "sessions": 9081,
+          "groups": 9081,
+          "exit_rate": 0.1381539912674385,
+          "mean_session_length": 7.238299746723929,
+          "median_session_length": 3.0,
+          "non_product_interactions": 46490,
+          "current_action_counts": {
+            "view": 63162,
+            "cart": 585,
+            "purchase": 135,
+            "other": 1849
+          },
+          "next_action_counts": {
+            "Exit": 9081,
+            "view": 54257,
+            "cart": 577,
+            "purchase": 130,
+            "other": 1686
+          }
+        },
+        "test": {
+          "interactions": 105612,
+          "sessions": 15137,
+          "groups": 15137,
+          "exit_rate": 0.1433265159262205,
+          "mean_session_length": 6.9770760388452135,
+          "median_session_length": 2.0,
+          "non_product_interactions": 75388,
+          "current_action_counts": {
+            "view": 101289,
+            "cart": 1068,
+            "purchase": 231,
+            "other": 3024
+          },
+          "next_action_counts": {
+            "Exit": 15137,
+            "view": 86653,
+            "cart": 1062,
+            "purchase": 228,
+            "other": 2532
+          }
+        }
+      },
+      "exclusions": {
+        "split_timestamps_ms": {
+          "validation_start": 1551381172387,
+          "test_start": 1552695135305
+        },
+        "dropped": {
+          "left_edge": {
+            "sessions": 7,
+            "interactions": 108
+          },
+          "right_edge": {
+            "sessions": 3,
+            "interactions": 11
+          },
+          "edge_any": {
+            "sessions": 10,
+            "interactions": 119
+          },
+          "split_boundary": {
+            "sessions": 3,
+            "interactions": 42
+          },
+          "any_reason": {
+            "sessions": 13,
+            "interactions": 161
+          }
+        },
+        "splits": {
+          "train": {
+            "sessions": 36325,
+            "interactions": 277492
+          },
+          "validation": {
+            "sessions": 9081,
+            "interactions": 65731
+          },
+          "test": {
+            "sessions": 15137,
+            "interactions": 105612
+          }
+        }
+      },
+      "source_counts": {
+        "full_interactions": 36898823,
+        "full_sessions": 5010682,
+        "bucket_cutoff": 12,
+        "nominal_rate": 0.012,
+        "sampled_interactions": 448996,
+        "sampled_sessions": 60556,
+        "exact_session_rate": 0.012085380792474957,
+        "exact_interaction_rate": 0.012168301411673755,
+        "sampled_source_counts": {
+          "browsing": 439051,
+          "search": 9945
+        },
+        "sampled_sessions_with_browsing_and_search": 5775,
+        "sampled_session_timestamps_with_both_sources": 0,
+        "dataset_min_ts_ms": 1547528564513,
+        "dataset_max_ts_ms": 1555300798560
+      },
+      "interaction_retention_rate": 0.999641422195298,
+      "raw_action_counts": {
+        "pageview": 311804,
+        "detail": 117669,
+        "search": 9939,
+        "remove": 4295,
+        "add": 4107,
+        "purchase": 1021
+      },
+      "item_definition": "Browsing SKU; no item for search queries",
+      "distinct_retained_items": 15901,
+      "distinct_retained_groups": 60543,
+      "distinct_retained_sessions": 60543
+    }
+  },
+  "cross_platform_id_collisions": {
+    "group": 0,
+    "item": 0,
+    "session": 0
+  },
+  "common_features": [
+    "step_index",
+    "n_unique_items",
+    "item_repeat_count",
+    "consecutive_same_item",
+    "is_non_product"
+  ],
+  "action_aligned_features": [
+    "step_index",
+    "n_unique_items",
+    "item_repeat_count",
+    "consecutive_same_item",
+    "is_non_product",
+    "current_action",
+    "cum_cart_count",
+    "cum_purchase_count",
+    "secs_since_prev"
+  ],
+  "actions": [
+    "Exit",
+    "view",
+    "cart",
+    "purchase",
+    "other"
+  ],
+  "action_mapping": {
+    "rees46": {
+      "view": "view",
+      "cart": "cart",
+      "purchase": "purchase",
+      "no recognized flag": "other"
+    },
+    "otto": {
+      "clicks": "view",
+      "carts": "cart",
+      "orders": "purchase"
+    },
+    "coveo": {
+      "detail": "view",
+      "pageview": "view",
+      "add": "cart",
+      "purchase": "purchase",
+      "remove": "other",
+      "search": "other"
+    }
+  },
+  "lightgbm": {
+    "n_estimators": 200,
+    "num_leaves": 31,
+    "learning_rate": 0.05,
+    "min_child_samples": 50,
+    "random_state": 42,
+    "verbosity": -1,
+    "n_jobs": 4,
+    "class_weight": null
+  },
+  "policies": {
+    "prefix": "Current items count toward diversity; repeat counts prior occurrences of distinct current items. Consecutive means overlap with the immediately previous interaction. Empty item sets never match.",
+    "sampling": "Fixed seeded pandas group-key hash order. Ceil group fractions, nested within target training only. Volume control uses 10% of full target training interactions rounded down to a multiple of the source count. Take whole groups in hash order and fill the remainder with whole groups. Added volumes match exactly and are equal among sources.",
+    "weights": "No class reweighting. Equal domain weight sets total row weight equal across training platforms.",
+    "transfer": "Source only for fit and threshold (max source validation Exit F1; highest threshold breaks ties). No fitted preprocessing; action mapping fixed. Report 50% recall descriptively on target test.",
+    "time": "Historical domain transfer, not future prediction: UCI 2008, REES46 2019, Coveo shifted 2019 timestamps, OTTO 2022. Coveo real-time ordering versus REES46 is not knowable from shifted dates.",
+    "bootstrap": "1000 paired cluster resamples, seed 42. Aggregate intervals use independent platform draws.",
+    "scope": "Exploratory reuse of formal test windows; single training seed; MerRec not included."
+  },
+  "common_exit": {
+    "uci": {
+      "training": {
+        "1/local": {
+          "fitting": {
+            "uci": {
+              "interactions": 891,
+              "groups": 122,
+              "sessions": 122
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "1/pooled_natural": {
+          "fitting": {
+            "uci": {
+              "interactions": 891,
+              "groups": 122,
+              "sessions": 122
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "1/pooled_equal": {
+          "fitting": {
+            "uci": {
+              "interactions": 891,
+              "groups": 122,
+              "sessions": 122
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "platform_weight": "equal"
+        },
+        "1/equal_volume_local": {
+          "fitting": {
+            "uci": {
+              "interactions": 9276,
+              "groups": 1328,
+              "sessions": 1328
+            }
+          },
+          "platform_weight": "natural",
+          "added_interaction_budget": 8385,
+          "added_interactions": 8385
+        },
+        "1/equal_volume_external": {
+          "fitting": {
+            "uci": {
+              "interactions": 891,
+              "groups": 122,
+              "sessions": 122
+            },
+            "rees46": {
+              "interactions": 2795,
+              "groups": 232,
+              "sessions": 522
+            },
+            "otto": {
+              "interactions": 2795,
+              "groups": 180,
+              "sessions": 455
+            },
+            "coveo": {
+              "interactions": 2795,
+              "groups": 364,
+              "sessions": 364
+            }
+          },
+          "platform_weight": "natural",
+          "added_interaction_budget": 8385,
+          "added_interactions": 8385
+        },
+        "10/local": {
+          "fitting": {
+            "uci": {
+              "interactions": 8586,
+              "groups": 1215,
+              "sessions": 1215
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "10/pooled_natural": {
+          "fitting": {
+            "uci": {
+              "interactions": 8586,
+              "groups": 1215,
+              "sessions": 1215
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "10/pooled_equal": {
+          "fitting": {
+            "uci": {
+              "interactions": 8586,
+              "groups": 1215,
+              "sessions": 1215
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "platform_weight": "equal"
+        },
+        "10/equal_volume_local": {
+          "fitting": {
+            "uci": {
+              "interactions": 16971,
+              "groups": 2394,
+              "sessions": 2394
+            }
+          },
+          "platform_weight": "natural",
+          "added_interaction_budget": 8385,
+          "added_interactions": 8385
+        },
+        "10/equal_volume_external": {
+          "fitting": {
+            "uci": {
+              "interactions": 8586,
+              "groups": 1215,
+              "sessions": 1215
+            },
+            "rees46": {
+              "interactions": 2795,
+              "groups": 232,
+              "sessions": 522
+            },
+            "otto": {
+              "interactions": 2795,
+              "groups": 180,
+              "sessions": 455
+            },
+            "coveo": {
+              "interactions": 2795,
+              "groups": 364,
+              "sessions": 364
+            }
+          },
+          "platform_weight": "natural",
+          "added_interaction_budget": 8385,
+          "added_interactions": 8385
+        },
+        "100/local": {
+          "fitting": {
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "100/pooled_natural": {
+          "fitting": {
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "100/pooled_equal": {
+          "fitting": {
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "platform_weight": "equal"
+        }
+      },
+      "held_out": {
+        "transfer/rees46": {
+          "fitting": {
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            }
+          },
+          "threshold_validation": {
+            "rees46": {
+              "interactions": 130308,
+              "groups": 13698,
+              "sessions": 23547
+            }
+          },
+          "platform_weight": "natural",
+          "threshold": 0.1893360816573102,
+          "validation_exit_f1": 0.37152612355089726,
+          "source_threshold_on_test": {
+            "threshold": 0.1893360816573102,
+            "tp": 2500,
+            "fp": 10507,
+            "recall": 0.35739814152966404,
+            "fpr": 0.2479001510003775
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.16565316078294262,
+            "tp": 3751,
+            "fp": 17211,
+            "recall": 0.5362401715511079,
+            "fpr": 0.4060730464326161
+          }
+        },
+        "transfer/otto": {
+          "fitting": {
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            }
+          },
+          "threshold_validation": {
+            "otto": {
+              "interactions": 322359,
+              "groups": 38672,
+              "sessions": 65520
+            }
+          },
+          "platform_weight": "natural",
+          "threshold": 0.2109884976249787,
+          "validation_exit_f1": 0.4379215575475818,
+          "source_threshold_on_test": {
+            "threshold": 0.2109884976249787,
+            "tp": 2503,
+            "fp": 10500,
+            "recall": 0.3578270192994996,
+            "fpr": 0.24773499433748583
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.17136929757074523,
+            "tp": 3756,
+            "fp": 17291,
+            "recall": 0.5369549678341673,
+            "fpr": 0.40796055115137786
+          }
+        },
+        "transfer/coveo": {
+          "fitting": {
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "threshold_validation": {
+            "coveo": {
+              "interactions": 65731,
+              "groups": 9081,
+              "sessions": 9081
+            }
+          },
+          "platform_weight": "natural",
+          "threshold": 0.16435384146344326,
+          "validation_exit_f1": 0.41483333333333333,
+          "source_threshold_on_test": {
+            "threshold": 0.16435384146344326,
+            "tp": 1074,
+            "fp": 5052,
+            "recall": 0.15353824160114368,
+            "fpr": 0.11919592298980747
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.03736904557472894,
+            "tp": 3595,
+            "fp": 24295,
+            "recall": 0.5139385275196569,
+            "fpr": 0.5732115892789732
+          }
+        },
+        "transfer/pooled_natural": {
+          "fitting": {
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "threshold_validation": {
+            "rees46": {
+              "interactions": 130308,
+              "groups": 13698,
+              "sessions": 23547
+            },
+            "otto": {
+              "interactions": 322359,
+              "groups": 38672,
+              "sessions": 65520
+            },
+            "coveo": {
+              "interactions": 65731,
+              "groups": 9081,
+              "sessions": 9081
+            }
+          },
+          "platform_weight": "natural",
+          "threshold": 0.21104392987731604,
+          "validation_exit_f1": 0.41559986870178894,
+          "source_threshold_on_test": {
+            "threshold": 0.21104392987731604,
+            "tp": 2500,
+            "fp": 10495,
+            "recall": 0.35739814152966404,
+            "fpr": 0.24761702529256324
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.1706178772613747,
+            "tp": 3771,
+            "fp": 17227,
+            "recall": 0.5390993566833453,
+            "fpr": 0.40645054737636843
+          }
+        },
+        "transfer/pooled_equal": {
+          "fitting": {
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "threshold_validation": {
+            "rees46": {
+              "interactions": 130308,
+              "groups": 13698,
+              "sessions": 23547
+            },
+            "otto": {
+              "interactions": 322359,
+              "groups": 38672,
+              "sessions": 65520
+            },
+            "coveo": {
+              "interactions": 65731,
+              "groups": 9081,
+              "sessions": 9081
+            }
+          },
+          "platform_weight": "equal",
+          "threshold": 0.20390575047807338,
+          "validation_exit_f1": 0.3981999618029186,
+          "source_threshold_on_test": {
+            "threshold": 0.20390575047807338,
+            "tp": 2494,
+            "fp": 10481,
+            "recall": 0.3565403859899928,
+            "fpr": 0.24728671196677993
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.1692972567555376,
+            "tp": 3777,
+            "fp": 17235,
+            "recall": 0.5399571122230165,
+            "fpr": 0.4066392978482446
+          }
+        }
+      },
+      "exit_ap": {
+        "1/local": 0.16190867135829,
+        "1/pooled_natural": 0.1793507534912374,
+        "1/pooled_equal": 0.17549442297815715,
+        "1/equal_volume_local": 0.18275403100015053,
+        "1/equal_volume_external": 0.17966905639066333,
+        "10/local": 0.1830592220358559,
+        "10/pooled_natural": 0.17944034039180085,
+        "10/pooled_equal": 0.18020014839627152,
+        "10/equal_volume_local": 0.18631270543547868,
+        "10/equal_volume_external": 0.1856891113785518,
+        "100/local": 0.19226731533605174,
+        "100/pooled_natural": 0.17956240521385183,
+        "100/pooled_equal": 0.18164112773348207,
+        "transfer/rees46": 0.17955806487651668,
+        "transfer/otto": 0.17926087969328502,
+        "transfer/coveo": 0.1476739059358138,
+        "transfer/pooled_natural": 0.1793977853483599,
+        "transfer/pooled_equal": 0.1794013162216543
+      },
+      "contrasts": {
+        "1/pooled_natural_minus_local": {
+          "difference": 0.0174420821329474,
+          "ci_95": [
+            0.012907320184079474,
+            0.022049360461523285
+          ]
+        },
+        "1/pooled_equal_minus_local": {
+          "difference": 0.013585751619867137,
+          "ci_95": [
+            0.010039593757778952,
+            0.017469791566382047
+          ]
+        },
+        "1/equal_volume_local_minus_local": {
+          "difference": 0.020845359641860517,
+          "ci_95": [
+            0.01638975929020959,
+            0.02549919378030073
+          ]
+        },
+        "1/equal_volume_external_minus_local": {
+          "difference": 0.017760385032373316,
+          "ci_95": [
+            0.013718315520311055,
+            0.022063832210592105
+          ]
+        },
+        "1/equal_volume_external_minus_equal_volume_local": {
+          "difference": -0.003084974609487201,
+          "ci_95": [
+            -0.0063064807251353395,
+            -0.00022205177374581765
+          ]
+        },
+        "1/pooled_natural_minus_equal_volume_local": {
+          "difference": -0.003403277508913116,
+          "ci_95": [
+            -0.00700137777698172,
+            -1.4032225694016665e-05
+          ]
+        },
+        "1/pooled_equal_minus_equal_volume_local": {
+          "difference": -0.00725960802199338,
+          "ci_95": [
+            -0.010587593356351031,
+            -0.003909443077932802
+          ]
+        },
+        "10/pooled_natural_minus_local": {
+          "difference": -0.0036188816440550498,
+          "ci_95": [
+            -0.007378254324773457,
+            -0.0001980068916108452
+          ]
+        },
+        "10/pooled_equal_minus_local": {
+          "difference": -0.002859073639584375,
+          "ci_95": [
+            -0.0060222381331908655,
+            0.00020554696334923236
+          ]
+        },
+        "10/equal_volume_local_minus_local": {
+          "difference": 0.0032534833996227808,
+          "ci_95": [
+            0.0008501833699982323,
+            0.005656266892369267
+          ]
+        },
+        "10/equal_volume_external_minus_local": {
+          "difference": 0.002629889342695896,
+          "ci_95": [
+            0.00032983589410907487,
+            0.004911424182894368
+          ]
+        },
+        "10/equal_volume_external_minus_equal_volume_local": {
+          "difference": -0.000623594056926885,
+          "ci_95": [
+            -0.0032687194536291236,
+            0.0022598902121398878
+          ]
+        },
+        "10/pooled_natural_minus_equal_volume_local": {
+          "difference": -0.0068723650436778305,
+          "ci_95": [
+            -0.010543536280579042,
+            -0.0034132015742615257
+          ]
+        },
+        "10/pooled_equal_minus_equal_volume_local": {
+          "difference": -0.006112557039207156,
+          "ci_95": [
+            -0.009503601595018918,
+            -0.0029634337928053714
+          ]
+        },
+        "100/pooled_natural_minus_local": {
+          "difference": -0.012704910122199903,
+          "ci_95": [
+            -0.016698356728462455,
+            -0.009335941226330906
+          ]
+        },
+        "100/pooled_equal_minus_local": {
+          "difference": -0.01062618760256967,
+          "ci_95": [
+            -0.014276484833390522,
+            -0.0076150223871418905
+          ]
+        },
+        "transfer/rees46_minus_local100": {
+          "difference": -0.012709250459535054,
+          "ci_95": [
+            -0.0167592540084225,
+            -0.009355101841959531
+          ]
+        },
+        "transfer/otto_minus_local100": {
+          "difference": -0.013006435642766712,
+          "ci_95": [
+            -0.01701254455696639,
+            -0.009593446710849083
+          ]
+        },
+        "transfer/coveo_minus_local100": {
+          "difference": -0.04459340940023793,
+          "ci_95": [
+            -0.05012657342067648,
+            -0.039079806583544534
+          ]
+        },
+        "transfer/pooled_natural_minus_local100": {
+          "difference": -0.012869529987691836,
+          "ci_95": [
+            -0.016847170842287883,
+            -0.009505380178856625
+          ]
+        },
+        "transfer/pooled_equal_minus_local100": {
+          "difference": -0.012865999114397425,
+          "ci_95": [
+            -0.016871433455233547,
+            -0.009481332835580636
+          ]
+        }
+      },
+      "test_groups": 6995,
+      "resamples": 1000,
+      "seed": 42
+    },
+    "rees46": {
+      "training": {
+        "1/local": {
+          "fitting": {
+            "rees46": {
+              "interactions": 2758,
+              "groups": 231,
+              "sessions": 520
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "1/pooled_natural": {
+          "fitting": {
+            "rees46": {
+              "interactions": 2758,
+              "groups": 231,
+              "sessions": 520
+            },
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "1/pooled_equal": {
+          "fitting": {
+            "rees46": {
+              "interactions": 2758,
+              "groups": 231,
+              "sessions": 520
+            },
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "platform_weight": "equal"
+        },
+        "1/equal_volume_local": {
+          "fitting": {
+            "rees46": {
+              "interactions": 31741,
+              "groups": 2476,
+              "sessions": 5452
+            }
+          },
+          "platform_weight": "natural",
+          "added_interaction_budget": 28983,
+          "added_interactions": 28983
+        },
+        "1/equal_volume_external": {
+          "fitting": {
+            "rees46": {
+              "interactions": 2758,
+              "groups": 231,
+              "sessions": 520
+            },
+            "uci": {
+              "interactions": 9661,
+              "groups": 1379,
+              "sessions": 1379
+            },
+            "otto": {
+              "interactions": 9661,
+              "groups": 710,
+              "sessions": 1911
+            },
+            "coveo": {
+              "interactions": 9661,
+              "groups": 1345,
+              "sessions": 1345
+            }
+          },
+          "platform_weight": "natural",
+          "added_interaction_budget": 28983,
+          "added_interactions": 28983
+        },
+        "10/local": {
+          "fitting": {
+            "rees46": {
+              "interactions": 29593,
+              "groups": 2308,
+              "sessions": 5072
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "10/pooled_natural": {
+          "fitting": {
+            "rees46": {
+              "interactions": 29593,
+              "groups": 2308,
+              "sessions": 5072
+            },
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "10/pooled_equal": {
+          "fitting": {
+            "rees46": {
+              "interactions": 29593,
+              "groups": 2308,
+              "sessions": 5072
+            },
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "platform_weight": "equal"
+        },
+        "10/equal_volume_local": {
+          "fitting": {
+            "rees46": {
+              "interactions": 58576,
+              "groups": 4486,
+              "sessions": 10028
+            }
+          },
+          "platform_weight": "natural",
+          "added_interaction_budget": 28983,
+          "added_interactions": 28983
+        },
+        "10/equal_volume_external": {
+          "fitting": {
+            "rees46": {
+              "interactions": 29593,
+              "groups": 2308,
+              "sessions": 5072
+            },
+            "uci": {
+              "interactions": 9661,
+              "groups": 1379,
+              "sessions": 1379
+            },
+            "otto": {
+              "interactions": 9661,
+              "groups": 710,
+              "sessions": 1911
+            },
+            "coveo": {
+              "interactions": 9661,
+              "groups": 1345,
+              "sessions": 1345
+            }
+          },
+          "platform_weight": "natural",
+          "added_interaction_budget": 28983,
+          "added_interactions": 28983
+        },
+        "100/local": {
+          "fitting": {
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "100/pooled_natural": {
+          "fitting": {
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "100/pooled_equal": {
+          "fitting": {
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "platform_weight": "equal"
+        }
+      },
+      "held_out": {
+        "transfer/uci": {
+          "fitting": {
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            }
+          },
+          "threshold_validation": {
+            "uci": {
+              "interactions": 32242,
+              "groups": 4884,
+              "sessions": 4884
+            }
+          },
+          "platform_weight": "natural",
+          "threshold": 0.13679395817298676,
+          "validation_exit_f1": 0.2863328159464096,
+          "source_threshold_on_test": {
+            "threshold": 0.13679395817298676,
+            "tp": 83995,
+            "fp": 337144,
+            "recall": 0.8035338460949757,
+            "fpr": 0.5936344491946219
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.21902730824343675,
+            "tp": 54520,
+            "fp": 173431,
+            "recall": 0.5215627750353958,
+            "fpr": 0.30537282632427826
+          }
+        },
+        "transfer/otto": {
+          "fitting": {
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            }
+          },
+          "threshold_validation": {
+            "otto": {
+              "interactions": 322359,
+              "groups": 38672,
+              "sessions": 65520
+            }
+          },
+          "platform_weight": "natural",
+          "threshold": 0.2109884976249787,
+          "validation_exit_f1": 0.4379215575475818,
+          "source_threshold_on_test": {
+            "threshold": 0.2109884976249787,
+            "tp": 60586,
+            "fp": 190443,
+            "recall": 0.5795928519496422,
+            "fpr": 0.3353271166266384
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.2575407798876849,
+            "tp": 55059,
+            "fp": 164732,
+            "recall": 0.5267190908047297,
+            "fpr": 0.29005585175690046
+          }
+        },
+        "transfer/coveo": {
+          "fitting": {
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "threshold_validation": {
+            "coveo": {
+              "interactions": 65731,
+              "groups": 9081,
+              "sessions": 9081
+            }
+          },
+          "platform_weight": "natural",
+          "threshold": 0.16435384146344326,
+          "validation_exit_f1": 0.41483333333333333,
+          "source_threshold_on_test": {
+            "threshold": 0.16435384146344326,
+            "tp": 19150,
+            "fp": 78841,
+            "recall": 0.18319748976390005,
+            "fpr": 0.1388211969038547
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.02293269425834565,
+            "tp": 52274,
+            "fp": 346762,
+            "recall": 0.5000765315884131,
+            "fpr": 0.6105695752308375
+          }
+        },
+        "transfer/pooled_natural": {
+          "fitting": {
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "threshold_validation": {
+            "uci": {
+              "interactions": 32242,
+              "groups": 4884,
+              "sessions": 4884
+            },
+            "otto": {
+              "interactions": 322359,
+              "groups": 38672,
+              "sessions": 65520
+            },
+            "coveo": {
+              "interactions": 65731,
+              "groups": 9081,
+              "sessions": 9081
+            }
+          },
+          "platform_weight": "natural",
+          "threshold": 0.20343625510715493,
+          "validation_exit_f1": 0.42046890054598013,
+          "source_threshold_on_test": {
+            "threshold": 0.20343625510715493,
+            "tp": 60549,
+            "fp": 189820,
+            "recall": 0.5792388933532315,
+            "fpr": 0.3342301543142489
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.25199936024896114,
+            "tp": 55379,
+            "fp": 166075,
+            "recall": 0.5297803543412544,
+            "fpr": 0.29242057147686695
+          }
+        },
+        "transfer/pooled_equal": {
+          "fitting": {
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "threshold_validation": {
+            "uci": {
+              "interactions": 32242,
+              "groups": 4884,
+              "sessions": 4884
+            },
+            "otto": {
+              "interactions": 322359,
+              "groups": 38672,
+              "sessions": 65520
+            },
+            "coveo": {
+              "interactions": 65731,
+              "groups": 9081,
+              "sessions": 9081
+            }
+          },
+          "platform_weight": "equal",
+          "threshold": 0.16729159132207577,
+          "validation_exit_f1": 0.3669212305335667,
+          "source_threshold_on_test": {
+            "threshold": 0.16729159132207577,
+            "tp": 69283,
+            "fp": 235515,
+            "recall": 0.6627922550032526,
+            "fpr": 0.4146887303409563
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.20900590777628805,
+            "tp": 59400,
+            "fp": 184693,
+            "recall": 0.5682470439673976,
+            "fpr": 0.3252026651077946
+          }
+        }
+      },
+      "exit_ap": {
+        "1/local": 0.2229393031714476,
+        "1/pooled_natural": 0.24363795690896767,
+        "1/pooled_equal": 0.23161920351609389,
+        "1/equal_volume_local": 0.2367121816266357,
+        "1/equal_volume_external": 0.22786317774885953,
+        "10/local": 0.23630430823256426,
+        "10/pooled_natural": 0.24363786810131122,
+        "10/pooled_equal": 0.24091314513278472,
+        "10/equal_volume_local": 0.23937418555233286,
+        "10/equal_volume_external": 0.23874626630383236,
+        "100/local": 0.24256634748452038,
+        "100/pooled_natural": 0.24306838287777524,
+        "100/pooled_equal": 0.2421487217433056,
+        "transfer/uci": 0.21831968619449835,
+        "transfer/otto": 0.24285303204284336,
+        "transfer/coveo": 0.16078634833100405,
+        "transfer/pooled_natural": 0.2436376815999562,
+        "transfer/pooled_equal": 0.23569979142044675
+      },
+      "contrasts": {
+        "1/pooled_natural_minus_local": {
+          "difference": 0.020698653737520056,
+          "ci_95": [
+            0.019866659138869192,
+            0.02150951982821291
+          ]
+        },
+        "1/pooled_equal_minus_local": {
+          "difference": 0.008679900344646274,
+          "ci_95": [
+            0.008062834819538943,
+            0.009247485798545698
+          ]
+        },
+        "1/equal_volume_local_minus_local": {
+          "difference": 0.013772878455188098,
+          "ci_95": [
+            0.012849447176180629,
+            0.014703487630329507
+          ]
+        },
+        "1/equal_volume_external_minus_local": {
+          "difference": 0.004923874577411919,
+          "ci_95": [
+            0.003894404971577111,
+            0.0059944941973754055
+          ]
+        },
+        "1/equal_volume_external_minus_equal_volume_local": {
+          "difference": -0.00884900387777618,
+          "ci_95": [
+            -0.010028192210346822,
+            -0.007601234212834555
+          ]
+        },
+        "1/pooled_natural_minus_equal_volume_local": {
+          "difference": 0.0069257752823319585,
+          "ci_95": [
+            0.0062107710896657075,
+            0.007579960912252906
+          ]
+        },
+        "1/pooled_equal_minus_equal_volume_local": {
+          "difference": -0.005092978110541824,
+          "ci_95": [
+            -0.006005221343767934,
+            -0.00426368003692041
+          ]
+        },
+        "10/pooled_natural_minus_local": {
+          "difference": 0.007333559868746953,
+          "ci_95": [
+            0.006555925678624198,
+            0.008083794464815016
+          ]
+        },
+        "10/pooled_equal_minus_local": {
+          "difference": 0.004608836900220459,
+          "ci_95": [
+            0.0038630358279525905,
+            0.005386608427939432
+          ]
+        },
+        "10/equal_volume_local_minus_local": {
+          "difference": 0.003069877319768599,
+          "ci_95": [
+            0.0024184049168471658,
+            0.0037261617581418093
+          ]
+        },
+        "10/equal_volume_external_minus_local": {
+          "difference": 0.0024419580712680966,
+          "ci_95": [
+            0.0018276325346754975,
+            0.0030784863325822053
+          ]
+        },
+        "10/equal_volume_external_minus_equal_volume_local": {
+          "difference": -0.0006279192485005025,
+          "ci_95": [
+            -0.0012967514189669814,
+            1.0887601806304886e-05
+          ]
+        },
+        "10/pooled_natural_minus_equal_volume_local": {
+          "difference": 0.004263682548978354,
+          "ci_95": [
+            0.003828881989869941,
+            0.004691328140974745
+          ]
+        },
+        "10/pooled_equal_minus_equal_volume_local": {
+          "difference": 0.0015389595804518597,
+          "ci_95": [
+            0.0010137625938371566,
+            0.002043661700194583
+          ]
+        },
+        "100/pooled_natural_minus_local": {
+          "difference": 0.0005020353932548571,
+          "ci_95": [
+            0.00031596214306562205,
+            0.0007004253654194853
+          ]
+        },
+        "100/pooled_equal_minus_local": {
+          "difference": -0.0004176257412147888,
+          "ci_95": [
+            -0.001056671820253624,
+            0.00021539948281740348
+          ]
+        },
+        "transfer/uci_minus_local100": {
+          "difference": -0.024246661290022037,
+          "ci_95": [
+            -0.02568370514966773,
+            -0.022762080720305552
+          ]
+        },
+        "transfer/otto_minus_local100": {
+          "difference": 0.00028668455832298045,
+          "ci_95": [
+            8.855526534322922e-05,
+            0.0005051653636912741
+          ]
+        },
+        "transfer/coveo_minus_local100": {
+          "difference": -0.08177999915351633,
+          "ci_95": [
+            -0.08406292373046653,
+            -0.07961309363326542
+          ]
+        },
+        "transfer/pooled_natural_minus_local100": {
+          "difference": 0.001071334115435807,
+          "ci_95": [
+            0.0006374299973242222,
+            0.0015111974887377746
+          ]
+        },
+        "transfer/pooled_equal_minus_local100": {
+          "difference": -0.006866556064073631,
+          "ci_95": [
+            -0.007897418268263491,
+            -0.005797681907317637
+          ]
+        }
+      },
+      "test_groups": 36958,
+      "resamples": 1000,
+      "seed": 42
+    },
+    "otto": {
+      "training": {
+        "1/local": {
+          "fitting": {
+            "otto": {
+              "interactions": 12451,
+              "groups": 967,
+              "sessions": 2626
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "1/pooled_natural": {
+          "fitting": {
+            "otto": {
+              "interactions": 12451,
+              "groups": 967,
+              "sessions": 2626
+            },
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "1/pooled_equal": {
+          "fitting": {
+            "otto": {
+              "interactions": 12451,
+              "groups": 967,
+              "sessions": 2626
+            },
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "platform_weight": "equal"
+        },
+        "1/equal_volume_local": {
+          "fitting": {
+            "otto": {
+              "interactions": 142033,
+              "groups": 10491,
+              "sessions": 28640
+            }
+          },
+          "platform_weight": "natural",
+          "added_interaction_budget": 129582,
+          "added_interactions": 129582
+        },
+        "1/equal_volume_external": {
+          "fitting": {
+            "otto": {
+              "interactions": 12451,
+              "groups": 967,
+              "sessions": 2626
+            },
+            "uci": {
+              "interactions": 43194,
+              "groups": 6260,
+              "sessions": 6260
+            },
+            "rees46": {
+              "interactions": 43194,
+              "groups": 3295,
+              "sessions": 7357
+            },
+            "coveo": {
+              "interactions": 43194,
+              "groups": 5771,
+              "sessions": 5771
+            }
+          },
+          "platform_weight": "natural",
+          "added_interaction_budget": 129582,
+          "added_interactions": 129582
+        },
+        "10/local": {
+          "fitting": {
+            "otto": {
+              "interactions": 130833,
+              "groups": 9670,
+              "sessions": 26472
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "10/pooled_natural": {
+          "fitting": {
+            "otto": {
+              "interactions": 130833,
+              "groups": 9670,
+              "sessions": 26472
+            },
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "10/pooled_equal": {
+          "fitting": {
+            "otto": {
+              "interactions": 130833,
+              "groups": 9670,
+              "sessions": 26472
+            },
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "platform_weight": "equal"
+        },
+        "10/equal_volume_local": {
+          "fitting": {
+            "otto": {
+              "interactions": 260415,
+              "groups": 19435,
+              "sessions": 52622
+            }
+          },
+          "platform_weight": "natural",
+          "added_interaction_budget": 129582,
+          "added_interactions": 129582
+        },
+        "10/equal_volume_external": {
+          "fitting": {
+            "otto": {
+              "interactions": 130833,
+              "groups": 9670,
+              "sessions": 26472
+            },
+            "uci": {
+              "interactions": 43194,
+              "groups": 6260,
+              "sessions": 6260
+            },
+            "rees46": {
+              "interactions": 43194,
+              "groups": 3295,
+              "sessions": 7357
+            },
+            "coveo": {
+              "interactions": 43194,
+              "groups": 5771,
+              "sessions": 5771
+            }
+          },
+          "platform_weight": "natural",
+          "added_interaction_budget": 129582,
+          "added_interactions": 129582
+        },
+        "100/local": {
+          "fitting": {
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "100/pooled_natural": {
+          "fitting": {
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            },
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "100/pooled_equal": {
+          "fitting": {
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            },
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "platform_weight": "equal"
+        }
+      },
+      "held_out": {
+        "transfer/uci": {
+          "fitting": {
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            }
+          },
+          "threshold_validation": {
+            "uci": {
+              "interactions": 32242,
+              "groups": 4884,
+              "sessions": 4884
+            }
+          },
+          "platform_weight": "natural",
+          "threshold": 0.13679395817298676,
+          "validation_exit_f1": 0.2863328159464096,
+          "source_threshold_on_test": {
+            "threshold": 0.13679395817298676,
+            "tp": 93811,
+            "fp": 269453,
+            "recall": 0.8565259073270942,
+            "fpr": 0.6219485735389161
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.21902730824343675,
+            "tp": 59794,
+            "fp": 122985,
+            "recall": 0.5459392832686601,
+            "fpr": 0.28387268026959656
+          }
+        },
+        "transfer/rees46": {
+          "fitting": {
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            }
+          },
+          "threshold_validation": {
+            "rees46": {
+              "interactions": 130308,
+              "groups": 13698,
+              "sessions": 23547
+            }
+          },
+          "platform_weight": "natural",
+          "threshold": 0.1893360816573102,
+          "validation_exit_f1": 0.37152612355089726,
+          "source_threshold_on_test": {
+            "threshold": 0.1893360816573102,
+            "tp": 70442,
+            "fp": 145431,
+            "recall": 0.6431590960967816,
+            "fpr": 0.33568230080324996
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.20834530624952075,
+            "tp": 67423,
+            "fp": 134577,
+            "recall": 0.6155946131020315,
+            "fpr": 0.31062921244575753
+          }
+        },
+        "transfer/coveo": {
+          "fitting": {
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "threshold_validation": {
+            "coveo": {
+              "interactions": 65731,
+              "groups": 9081,
+              "sessions": 9081
+            }
+          },
+          "platform_weight": "natural",
+          "threshold": 0.16435384146344326,
+          "validation_exit_f1": 0.41483333333333333,
+          "source_threshold_on_test": {
+            "threshold": 0.16435384146344326,
+            "tp": 22908,
+            "fp": 68966,
+            "recall": 0.2091577265464506,
+            "fpr": 0.15918659403563845
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.012551049286286402,
+            "tp": 59437,
+            "fp": 327448,
+            "recall": 0.5426797534809404,
+            "fpr": 0.7558120210506878
+          }
+        },
+        "transfer/pooled_natural": {
+          "fitting": {
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "threshold_validation": {
+            "uci": {
+              "interactions": 32242,
+              "groups": 4884,
+              "sessions": 4884
+            },
+            "rees46": {
+              "interactions": 130308,
+              "groups": 13698,
+              "sessions": 23547
+            },
+            "coveo": {
+              "interactions": 65731,
+              "groups": 9081,
+              "sessions": 9081
+            }
+          },
+          "platform_weight": "natural",
+          "threshold": 0.17938973190102103,
+          "validation_exit_f1": 0.3589093538644774,
+          "source_threshold_on_test": {
+            "threshold": 0.17938973190102103,
+            "tp": 72906,
+            "fp": 156704,
+            "recall": 0.6656562428669254,
+            "fpr": 0.36170252054288615
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.20612093046655905,
+            "tp": 54768,
+            "fp": 98571,
+            "recall": 0.500050216845469,
+            "fpr": 0.2275205428861601
+          }
+        },
+        "transfer/pooled_equal": {
+          "fitting": {
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "threshold_validation": {
+            "uci": {
+              "interactions": 32242,
+              "groups": 4884,
+              "sessions": 4884
+            },
+            "rees46": {
+              "interactions": 130308,
+              "groups": 13698,
+              "sessions": 23547
+            },
+            "coveo": {
+              "interactions": 65731,
+              "groups": 9081,
+              "sessions": 9081
+            }
+          },
+          "platform_weight": "equal",
+          "threshold": 0.16056211240676838,
+          "validation_exit_f1": 0.340803741103232,
+          "source_threshold_on_test": {
+            "threshold": 0.16056211240676838,
+            "tp": 81442,
+            "fp": 195778,
+            "recall": 0.7435927870349235,
+            "fpr": 0.45189271535407627
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.21033893865858388,
+            "tp": 54865,
+            "fp": 99973,
+            "recall": 0.5009358593928327,
+            "fpr": 0.23075662450373927
+          }
+        }
+      },
+      "exit_ap": {
+        "1/local": 0.3250934174548861,
+        "1/pooled_natural": 0.32975803924026204,
+        "1/pooled_equal": 0.32737120689534965,
+        "1/equal_volume_local": 0.33156690142684087,
+        "1/equal_volume_external": 0.321215019490955,
+        "10/local": 0.3319713587478418,
+        "10/pooled_natural": 0.33063914582989146,
+        "10/pooled_equal": 0.3302220675462962,
+        "10/equal_volume_local": 0.3325047244130941,
+        "10/equal_volume_external": 0.3308696761347126,
+        "100/local": 0.33272621163780747,
+        "100/pooled_natural": 0.33269406380225547,
+        "100/pooled_equal": 0.33055667490801727,
+        "transfer/uci": 0.2950346765334523,
+        "transfer/rees46": 0.33191938200952115,
+        "transfer/coveo": 0.2086061026267218,
+        "transfer/pooled_natural": 0.32715129607181453,
+        "transfer/pooled_equal": 0.3201814387530563
+      },
+      "contrasts": {
+        "1/pooled_natural_minus_local": {
+          "difference": 0.004664621785375911,
+          "ci_95": [
+            0.004038226357810303,
+            0.005245249994853566
+          ]
+        },
+        "1/pooled_equal_minus_local": {
+          "difference": 0.002277789440463529,
+          "ci_95": [
+            0.0018489563942106504,
+            0.0027192898882565666
+          ]
+        },
+        "1/equal_volume_local_minus_local": {
+          "difference": 0.006473483971954741,
+          "ci_95": [
+            0.005911843112645624,
+            0.00700616584462857
+          ]
+        },
+        "1/equal_volume_external_minus_local": {
+          "difference": -0.003878397963931135,
+          "ci_95": [
+            -0.004800765934750833,
+            -0.002873893545219784
+          ]
+        },
+        "1/equal_volume_external_minus_equal_volume_local": {
+          "difference": -0.010351881935885876,
+          "ci_95": [
+            -0.011337115902331472,
+            -0.009279634971726205
+          ]
+        },
+        "1/pooled_natural_minus_equal_volume_local": {
+          "difference": -0.0018088621865788301,
+          "ci_95": [
+            -0.0022999010053923103,
+            -0.0012762551477478027
+          ]
+        },
+        "1/pooled_equal_minus_equal_volume_local": {
+          "difference": -0.004195694531491212,
+          "ci_95": [
+            -0.004734592191098057,
+            -0.0036628737979268492
+          ]
+        },
+        "10/pooled_natural_minus_local": {
+          "difference": -0.0013322129179503261,
+          "ci_95": [
+            -0.001873421549410234,
+            -0.0007532666235800389
+          ]
+        },
+        "10/pooled_equal_minus_local": {
+          "difference": -0.0017492912015455997,
+          "ci_95": [
+            -0.002295628400957775,
+            -0.0011633743282289223
+          ]
+        },
+        "10/equal_volume_local_minus_local": {
+          "difference": 0.0005333656652523056,
+          "ci_95": [
+            0.0002654548297981174,
+            0.0007884913807335552
+          ]
+        },
+        "10/equal_volume_external_minus_local": {
+          "difference": -0.0011016826131292068,
+          "ci_95": [
+            -0.001628124461214933,
+            -0.0005388691056620641
+          ]
+        },
+        "10/equal_volume_external_minus_equal_volume_local": {
+          "difference": -0.0016350482783815123,
+          "ci_95": [
+            -0.002112139941232637,
+            -0.0011237663514506585
+          ]
+        },
+        "10/pooled_natural_minus_equal_volume_local": {
+          "difference": -0.0018655785832026317,
+          "ci_95": [
+            -0.0023456951381097906,
+            -0.0013379855580090627
+          ]
+        },
+        "10/pooled_equal_minus_equal_volume_local": {
+          "difference": -0.0022826568667979052,
+          "ci_95": [
+            -0.0028156633840048075,
+            -0.001720340619069072
+          ]
+        },
+        "100/pooled_natural_minus_local": {
+          "difference": -3.214783555199885e-05,
+          "ci_95": [
+            -8.628584236880372e-05,
+            2.3797155160537592e-05
+          ]
+        },
+        "100/pooled_equal_minus_local": {
+          "difference": -0.0021695367297902,
+          "ci_95": [
+            -0.0026268403647302123,
+            -0.0016830713981897966
+          ]
+        },
+        "transfer/uci_minus_local100": {
+          "difference": -0.03769153510435519,
+          "ci_95": [
+            -0.039292398390541966,
+            -0.036083010000581395
+          ]
+        },
+        "transfer/rees46_minus_local100": {
+          "difference": -0.0008068296282863208,
+          "ci_95": [
+            -0.0009391505091793734,
+            -0.0006550099760277553
+          ]
+        },
+        "transfer/coveo_minus_local100": {
+          "difference": -0.12412010901108567,
+          "ci_95": [
+            -0.12676946082243623,
+            -0.12139560453148651
+          ]
+        },
+        "transfer/pooled_natural_minus_local100": {
+          "difference": -0.005574915565992933,
+          "ci_95": [
+            -0.006276381219392392,
+            -0.004780996193612182
+          ]
+        },
+        "transfer/pooled_equal_minus_local100": {
+          "difference": -0.012544772884751143,
+          "ci_95": [
+            -0.013567287563639676,
+            -0.011486429000294562
+          ]
+        }
+      },
+      "test_groups": 54336,
+      "resamples": 1000,
+      "seed": 42
+    },
+    "coveo": {
+      "training": {
+        "1/local": {
+          "fitting": {
+            "coveo": {
+              "interactions": 2795,
+              "groups": 364,
+              "sessions": 364
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "1/pooled_natural": {
+          "fitting": {
+            "coveo": {
+              "interactions": 2795,
+              "groups": 364,
+              "sessions": 364
+            },
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "1/pooled_equal": {
+          "fitting": {
+            "coveo": {
+              "interactions": 2795,
+              "groups": 364,
+              "sessions": 364
+            },
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            }
+          },
+          "platform_weight": "equal"
+        },
+        "1/equal_volume_local": {
+          "fitting": {
+            "coveo": {
+              "interactions": 30542,
+              "groups": 4127,
+              "sessions": 4127
+            }
+          },
+          "platform_weight": "natural",
+          "added_interaction_budget": 27747,
+          "added_interactions": 27747
+        },
+        "1/equal_volume_external": {
+          "fitting": {
+            "coveo": {
+              "interactions": 2795,
+              "groups": 364,
+              "sessions": 364
+            },
+            "uci": {
+              "interactions": 9249,
+              "groups": 1323,
+              "sessions": 1323
+            },
+            "rees46": {
+              "interactions": 9249,
+              "groups": 741,
+              "sessions": 1616
+            },
+            "otto": {
+              "interactions": 9249,
+              "groups": 676,
+              "sessions": 1817
+            }
+          },
+          "platform_weight": "natural",
+          "added_interaction_budget": 27747,
+          "added_interactions": 27747
+        },
+        "10/local": {
+          "fitting": {
+            "coveo": {
+              "interactions": 26807,
+              "groups": 3633,
+              "sessions": 3633
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "10/pooled_natural": {
+          "fitting": {
+            "coveo": {
+              "interactions": 26807,
+              "groups": 3633,
+              "sessions": 3633
+            },
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "10/pooled_equal": {
+          "fitting": {
+            "coveo": {
+              "interactions": 26807,
+              "groups": 3633,
+              "sessions": 3633
+            },
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            }
+          },
+          "platform_weight": "equal"
+        },
+        "10/equal_volume_local": {
+          "fitting": {
+            "coveo": {
+              "interactions": 54554,
+              "groups": 7195,
+              "sessions": 7195
+            }
+          },
+          "platform_weight": "natural",
+          "added_interaction_budget": 27747,
+          "added_interactions": 27747
+        },
+        "10/equal_volume_external": {
+          "fitting": {
+            "coveo": {
+              "interactions": 26807,
+              "groups": 3633,
+              "sessions": 3633
+            },
+            "uci": {
+              "interactions": 9249,
+              "groups": 1323,
+              "sessions": 1323
+            },
+            "rees46": {
+              "interactions": 9249,
+              "groups": 741,
+              "sessions": 1616
+            },
+            "otto": {
+              "interactions": 9249,
+              "groups": 676,
+              "sessions": 1817
+            }
+          },
+          "platform_weight": "natural",
+          "added_interaction_budget": 27747,
+          "added_interactions": 27747
+        },
+        "100/local": {
+          "fitting": {
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "100/pooled_natural": {
+          "fitting": {
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            },
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            }
+          },
+          "platform_weight": "natural"
+        },
+        "100/pooled_equal": {
+          "fitting": {
+            "coveo": {
+              "interactions": 277492,
+              "groups": 36325,
+              "sessions": 36325
+            },
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            }
+          },
+          "platform_weight": "equal"
+        }
+      },
+      "held_out": {
+        "transfer/uci": {
+          "fitting": {
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            }
+          },
+          "threshold_validation": {
+            "uci": {
+              "interactions": 32242,
+              "groups": 4884,
+              "sessions": 4884
+            }
+          },
+          "platform_weight": "natural",
+          "threshold": 0.13679395817298676,
+          "validation_exit_f1": 0.2863328159464096,
+          "source_threshold_on_test": {
+            "threshold": 0.13679395817298676,
+            "tp": 12063,
+            "fp": 50514,
+            "recall": 0.7969214507498183,
+            "fpr": 0.558319977894446
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.26527387085748116,
+            "tp": 7630,
+            "fp": 25422,
+            "recall": 0.5040628922507763,
+            "fpr": 0.2809836971539099
+          }
+        },
+        "transfer/rees46": {
+          "fitting": {
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            }
+          },
+          "threshold_validation": {
+            "rees46": {
+              "interactions": 130308,
+              "groups": 13698,
+              "sessions": 23547
+            }
+          },
+          "platform_weight": "natural",
+          "threshold": 0.1893360816573102,
+          "validation_exit_f1": 0.37152612355089726,
+          "source_threshold_on_test": {
+            "threshold": 0.1893360816573102,
+            "tp": 10599,
+            "fp": 40422,
+            "recall": 0.7002047961947546,
+            "fpr": 0.4467753523072672
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.2544397473693829,
+            "tp": 9699,
+            "fp": 33583,
+            "recall": 0.6407478364272974,
+            "fpr": 0.3711854103343465
+          }
+        },
+        "transfer/otto": {
+          "fitting": {
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            }
+          },
+          "threshold_validation": {
+            "otto": {
+              "interactions": 322359,
+              "groups": 38672,
+              "sessions": 65520
+            }
+          },
+          "platform_weight": "natural",
+          "threshold": 0.2109884976249787,
+          "validation_exit_f1": 0.4379215575475818,
+          "source_threshold_on_test": {
+            "threshold": 0.2109884976249787,
+            "tp": 11174,
+            "fp": 44090,
+            "recall": 0.7381911871572967,
+            "fpr": 0.48731693838076817
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.3419383428945267,
+            "tp": 7928,
+            "fp": 20710,
+            "recall": 0.5237497522626676,
+            "fpr": 0.22890301188173529
+          }
+        },
+        "transfer/pooled_natural": {
+          "fitting": {
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            }
+          },
+          "threshold_validation": {
+            "uci": {
+              "interactions": 32242,
+              "groups": 4884,
+              "sessions": 4884
+            },
+            "rees46": {
+              "interactions": 130308,
+              "groups": 13698,
+              "sessions": 23547
+            },
+            "otto": {
+              "interactions": 322359,
+              "groups": 38672,
+              "sessions": 65520
+            }
+          },
+          "platform_weight": "natural",
+          "threshold": 0.20415681268346525,
+          "validation_exit_f1": 0.4109212763266969,
+          "source_threshold_on_test": {
+            "threshold": 0.20415681268346525,
+            "tp": 11063,
+            "fp": 43352,
+            "recall": 0.7308581621193103,
+            "fpr": 0.479159988947223
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.31796949661379326,
+            "tp": 7879,
+            "fp": 20573,
+            "recall": 0.5205126511197727,
+            "fpr": 0.22738878143133462
+          }
+        },
+        "transfer/pooled_equal": {
+          "fitting": {
+            "uci": {
+              "interactions": 83853,
+              "groups": 12147,
+              "sessions": 12147
+            },
+            "rees46": {
+              "interactions": 289835,
+              "groups": 23078,
+              "sessions": 51612
+            },
+            "otto": {
+              "interactions": 1295833,
+              "groups": 96699,
+              "sessions": 262731
+            }
+          },
+          "threshold_validation": {
+            "uci": {
+              "interactions": 32242,
+              "groups": 4884,
+              "sessions": 4884
+            },
+            "rees46": {
+              "interactions": 130308,
+              "groups": 13698,
+              "sessions": 23547
+            },
+            "otto": {
+              "interactions": 322359,
+              "groups": 38672,
+              "sessions": 65520
+            }
+          },
+          "platform_weight": "equal",
+          "threshold": 0.18710668204142944,
+          "validation_exit_f1": 0.3655985107054184,
+          "source_threshold_on_test": {
+            "threshold": 0.18710668204142944,
+            "tp": 10806,
+            "fp": 41276,
+            "recall": 0.7138798969412697,
+            "fpr": 0.45621442387399835
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.2903173465449499,
+            "tp": 7879,
+            "fp": 20573,
+            "recall": 0.5205126511197727,
+            "fpr": 0.22738878143133462
+          }
+        }
+      },
+      "exit_ap": {
+        "1/local": 0.3434827685938539,
+        "1/pooled_natural": 0.3356599926382143,
+        "1/pooled_equal": 0.31723731784302384,
+        "1/equal_volume_local": 0.3726578903346555,
+        "1/equal_volume_external": 0.32764174002993257,
+        "10/local": 0.371869892064393,
+        "10/pooled_natural": 0.3432795720564671,
+        "10/pooled_equal": 0.34074611688291623,
+        "10/equal_volume_local": 0.371467928220559,
+        "10/equal_volume_external": 0.357544038001671,
+        "100/local": 0.3782029844666409,
+        "100/pooled_natural": 0.34726711068430677,
+        "100/pooled_equal": 0.3494258914453868,
+        "transfer/uci": 0.23633965389214642,
+        "transfer/rees46": 0.19517310899800255,
+        "transfer/otto": 0.22149805110711884,
+        "transfer/pooled_natural": 0.22137835343327222,
+        "transfer/pooled_equal": 0.2213120863671502
+      },
+      "contrasts": {
+        "1/pooled_natural_minus_local": {
+          "difference": -0.007822775955639627,
+          "ci_95": [
+            -0.011331119737185317,
+            -0.0036431774047933963
+          ]
+        },
+        "1/pooled_equal_minus_local": {
+          "difference": -0.02624545075083007,
+          "ci_95": [
+            -0.028774897385351036,
+            -0.023784220376850764
+          ]
+        },
+        "1/equal_volume_local_minus_local": {
+          "difference": 0.029175121740801613,
+          "ci_95": [
+            0.02578643710112387,
+            0.032669741526742915
+          ]
+        },
+        "1/equal_volume_external_minus_local": {
+          "difference": -0.015841028563921333,
+          "ci_95": [
+            -0.018752155389887108,
+            -0.013048394678683836
+          ]
+        },
+        "1/equal_volume_external_minus_equal_volume_local": {
+          "difference": -0.045016150304722946,
+          "ci_95": [
+            -0.048739151072834594,
+            -0.04142213880303149
+          ]
+        },
+        "1/pooled_natural_minus_equal_volume_local": {
+          "difference": -0.03699789769644124,
+          "ci_95": [
+            -0.03887955444888085,
+            -0.03509208669473265
+          ]
+        },
+        "1/pooled_equal_minus_equal_volume_local": {
+          "difference": -0.05542057249163168,
+          "ci_95": [
+            -0.05918779379076415,
+            -0.05201006379421969
+          ]
+        },
+        "10/pooled_natural_minus_local": {
+          "difference": -0.02859032000792594,
+          "ci_95": [
+            -0.030107618898132175,
+            -0.026947179333916084
+          ]
+        },
+        "10/pooled_equal_minus_local": {
+          "difference": -0.031123775181476798,
+          "ci_95": [
+            -0.03417207814559769,
+            -0.028420530907850197
+          ]
+        },
+        "10/equal_volume_local_minus_local": {
+          "difference": -0.00040196384383400785,
+          "ci_95": [
+            -0.0033898550076650684,
+            0.0019967158071862497
+          ]
+        },
+        "10/equal_volume_external_minus_local": {
+          "difference": -0.014325854062722021,
+          "ci_95": [
+            -0.015422426849033744,
+            -0.013223011351775503
+          ]
+        },
+        "10/equal_volume_external_minus_equal_volume_local": {
+          "difference": -0.013923890218888013,
+          "ci_95": [
+            -0.01623568173794296,
+            -0.011023898284552996
+          ]
+        },
+        "10/pooled_natural_minus_equal_volume_local": {
+          "difference": -0.028188356164091932,
+          "ci_95": [
+            -0.03148498488566213,
+            -0.024072991028679793
+          ]
+        },
+        "10/pooled_equal_minus_equal_volume_local": {
+          "difference": -0.03072181133764279,
+          "ci_95": [
+            -0.03288059456171941,
+            -0.028945324161923643
+          ]
+        },
+        "100/pooled_natural_minus_local": {
+          "difference": -0.030935873782334145,
+          "ci_95": [
+            -0.032016341183453714,
+            -0.029812177459353145
+          ]
+        },
+        "100/pooled_equal_minus_local": {
+          "difference": -0.028777093021254085,
+          "ci_95": [
+            -0.029824781635682196,
+            -0.027677380234773834
+          ]
+        },
+        "transfer/uci_minus_local100": {
+          "difference": -0.1418633305744945,
+          "ci_95": [
+            -0.14740569420187874,
+            -0.1365167361036862
+          ]
+        },
+        "transfer/rees46_minus_local100": {
+          "difference": -0.18302987546863836,
+          "ci_95": [
+            -0.18957889124674443,
+            -0.17687614337903157
+          ]
+        },
+        "transfer/otto_minus_local100": {
+          "difference": -0.15670493335952207,
+          "ci_95": [
+            -0.16226650730795467,
+            -0.15130445432860073
+          ]
+        },
+        "transfer/pooled_natural_minus_local100": {
+          "difference": -0.1568246310333687,
+          "ci_95": [
+            -0.1625749061915132,
+            -0.15152118616325053
+          ]
+        },
+        "transfer/pooled_equal_minus_local100": {
+          "difference": -0.15689089809949072,
+          "ci_95": [
+            -0.16265710517966125,
+            -0.15157276656651203
+          ]
+        }
+      },
+      "test_groups": 15137,
+      "resamples": 1000,
+      "seed": 42
+    }
+  },
+  "common_exit_equal_platform_mean": {
+    "exit_ap": {
+      "1/equal_volume_external": 0.2640972484151026,
+      "1/equal_volume_local": 0.28092275109707066,
+      "1/local": 0.26335604014461944,
+      "1/pooled_equal": 0.2629305378081561,
+      "1/pooled_natural": 0.27210168556967035,
+      "10/equal_volume_external": 0.2782122729546919,
+      "10/equal_volume_local": 0.2824148859053662,
+      "10/local": 0.28080119527016373,
+      "10/pooled_equal": 0.27302036948956715,
+      "10/pooled_natural": 0.2742492315948677,
+      "100/local": 0.2864407147312551,
+      "100/pooled_equal": 0.27594310395754795,
+      "100/pooled_natural": 0.2756479906445473,
+      "transfer/pooled_equal": 0.23914865819057687,
+      "transfer/pooled_natural": 0.24289127911335073
+    },
+    "contrasts": {
+      "1/equal_volume_external_minus_equal_volume_local": {
+        "difference": -0.01682550268196805,
+        "ci_95": [
+          -0.018085284494436173,
+          -0.015504986008535233
+        ]
+      },
+      "1/equal_volume_external_minus_local": {
+        "difference": 0.0007412082704831915,
+        "ci_95": [
+          -0.00046810207040482647,
+          0.002102778983504072
+        ]
+      },
+      "1/equal_volume_local_minus_local": {
+        "difference": 0.017566710952451242,
+        "ci_95": [
+          0.016151535421821503,
+          0.018972510400356725
+        ]
+      },
+      "1/pooled_equal_minus_equal_volume_local": {
+        "difference": -0.017992213288914524,
+        "ci_95": [
+          -0.019385060394011316,
+          -0.016843209292348445
+        ]
+      },
+      "1/pooled_equal_minus_local": {
+        "difference": -0.00042550233646328206,
+        "ci_95": [
+          -0.0014928043158475492,
+          0.0006449699218711191
+        ]
+      },
+      "1/pooled_natural_minus_equal_volume_local": {
+        "difference": -0.008821065527400307,
+        "ci_95": [
+          -0.009833573053952618,
+          -0.007784269311753412
+        ]
+      },
+      "1/pooled_natural_minus_local": {
+        "difference": 0.008745645425050935,
+        "ci_95": [
+          0.007248486246293437,
+          0.010180421743773954
+        ]
+      },
+      "10/equal_volume_external_minus_equal_volume_local": {
+        "difference": -0.004202612950674228,
+        "ci_95": [
+          -0.005150683058350073,
+          -0.0031887403988556493
+        ]
+      },
+      "10/equal_volume_external_minus_local": {
+        "difference": -0.002588922315471809,
+        "ci_95": [
+          -0.00328911515203703,
+          -0.0019016188666733942
+        ]
+      },
+      "10/equal_volume_local_minus_local": {
+        "difference": 0.0016136906352024194,
+        "ci_95": [
+          0.0006715129705147408,
+          0.002530675885244281
+        ]
+      },
+      "10/pooled_equal_minus_equal_volume_local": {
+        "difference": -0.009394516415798998,
+        "ci_95": [
+          -0.010365700774972321,
+          -0.008406803350157022
+        ]
+      },
+      "10/pooled_equal_minus_local": {
+        "difference": -0.007780825780596579,
+        "ci_95": [
+          -0.00894074552719002,
+          -0.006764856407828507
+        ]
+      },
+      "10/pooled_natural_minus_equal_volume_local": {
+        "difference": -0.00816565431049851,
+        "ci_95": [
+          -0.009458845290084285,
+          -0.006800327409321696
+        ]
+      },
+      "10/pooled_natural_minus_local": {
+        "difference": -0.006551963675296091,
+        "ci_95": [
+          -0.007593499144543216,
+          -0.005557440348346896
+        ]
+      },
+      "100/pooled_equal_minus_local": {
+        "difference": -0.010497610773707186,
+        "ci_95": [
+          -0.011451953126008607,
+          -0.009689509370233695
+        ]
+      },
+      "100/pooled_natural_minus_local": {
+        "difference": -0.010792724086707797,
+        "ci_95": [
+          -0.011822013566627106,
+          -0.009907858325084595
+        ]
+      },
+      "transfer/pooled_equal_minus_local100": {
+        "difference": -0.04729205654067823,
+        "ci_95": [
+          -0.04906212403873213,
+          -0.04575695488351014
+        ]
+      },
+      "transfer/pooled_natural_minus_local100": {
+        "difference": -0.04354943561790441,
+        "ci_95": [
+          -0.04528359075248597,
+          -0.04203007605152752
+        ]
+      }
+    }
+  },
+  "action_aligned": {
+    "rees46": {
+      "exit_ap": {
+        "1/local/unified": 0.21463441413895756,
+        "1/local/independent": 0.21960938543716285,
+        "1/pooled/unified": 0.24626542966848491,
+        "1/pooled/independent": 0.2459506811886123,
+        "10/local/unified": 0.24695501187430896,
+        "10/local/independent": 0.251964270442258,
+        "10/pooled/unified": 0.2601995495210701,
+        "10/pooled/independent": 0.2602152480562988,
+        "100/local/unified": 0.2627182780368159,
+        "100/local/independent": 0.262998081850216,
+        "100/pooled/unified": 0.2600505201047511,
+        "100/pooled/independent": 0.26118501412262307,
+        "transfer/heldout/unified": 0.2542373671092655,
+        "transfer/heldout/independent": 0.2553602259893142
+      },
+      "contrasts": {
+        "1/unified": {
+          "difference": 0.03163101552952735,
+          "ci_95": [
+            0.03041434173843128,
+            0.032823805712225596
+          ]
+        },
+        "1/independent": {
+          "difference": 0.026341295751449445,
+          "ci_95": [
+            0.025237115999031848,
+            0.027432807501925886
+          ]
+        },
+        "1/difference_in_differences": {
+          "difference": -0.005289719778077906,
+          "ci_95": [
+            -0.005956076898122128,
+            -0.004608142346314311
+          ]
+        },
+        "10/unified": {
+          "difference": 0.013244537646761145,
+          "ci_95": [
+            0.012164014790760392,
+            0.014372113612589747
+          ]
+        },
+        "10/independent": {
+          "difference": 0.008250977614040811,
+          "ci_95": [
+            0.007470377538350355,
+            0.00905515494325979
+          ]
+        },
+        "10/difference_in_differences": {
+          "difference": -0.0049935600327203344,
+          "ci_95": [
+            -0.0057745068793739335,
+            -0.004149970546863647
+          ]
+        },
+        "100/unified": {
+          "difference": -0.002667757932064807,
+          "ci_95": [
+            -0.0035038593766004724,
+            -0.0018556417847778715
+          ]
+        },
+        "100/independent": {
+          "difference": -0.0018130677275929319,
+          "ci_95": [
+            -0.0025236583719613222,
+            -0.001095682361265546
+          ]
+        },
+        "100/difference_in_differences": {
+          "difference": 0.0008546902044718752,
+          "ci_95": [
+            0.0003823429203768963,
+            0.0013147091704450707
+          ]
+        },
+        "transfer_independent_minus_unified": {
+          "difference": 0.001122858880048705,
+          "ci_95": [
+            0.0008307883247617803,
+            0.0014497852250275139
+          ]
+        },
+        "transfer/unified": {
+          "difference": -0.008480910927550434,
+          "ci_95": [
+            -0.009692199415955192,
+            -0.007200696755731188
+          ]
+        },
+        "transfer/independent": {
+          "difference": -0.007637855860901821,
+          "ci_95": [
+            -0.00884523986110671,
+            -0.0065112334973992155
+          ]
+        },
+        "transfer/difference_in_differences": {
+          "difference": 0.0008430550666486125,
+          "ci_95": [
+            0.0003839608456518512,
+            0.0013237020879237765
+          ]
+        }
+      },
+      "test_groups": 36958,
+      "resamples": 1000,
+      "seed": 42,
+      "training": {
+        "1/local": {
+          "rees46": {
+            "interactions": 2758,
+            "groups": 231,
+            "sessions": 520
+          }
+        },
+        "1/pooled": {
+          "rees46": {
+            "interactions": 2758,
+            "groups": 231,
+            "sessions": 520
+          },
+          "otto": {
+            "interactions": 1295833,
+            "groups": 96699,
+            "sessions": 262731
+          },
+          "coveo": {
+            "interactions": 277492,
+            "groups": 36325,
+            "sessions": 36325
+          }
+        },
+        "10/local": {
+          "rees46": {
+            "interactions": 29593,
+            "groups": 2308,
+            "sessions": 5072
+          }
+        },
+        "10/pooled": {
+          "rees46": {
+            "interactions": 29593,
+            "groups": 2308,
+            "sessions": 5072
+          },
+          "otto": {
+            "interactions": 1295833,
+            "groups": 96699,
+            "sessions": 262731
+          },
+          "coveo": {
+            "interactions": 277492,
+            "groups": 36325,
+            "sessions": 36325
+          }
+        },
+        "100/local": {
+          "rees46": {
+            "interactions": 289835,
+            "groups": 23078,
+            "sessions": 51612
+          }
+        },
+        "100/pooled": {
+          "rees46": {
+            "interactions": 289835,
+            "groups": 23078,
+            "sessions": 51612
+          },
+          "otto": {
+            "interactions": 1295833,
+            "groups": 96699,
+            "sessions": 262731
+          },
+          "coveo": {
+            "interactions": 277492,
+            "groups": 36325,
+            "sessions": 36325
+          }
+        },
+        "transfer/heldout": {
+          "otto": {
+            "interactions": 1295833,
+            "groups": 96699,
+            "sessions": 262731
+          },
+          "coveo": {
+            "interactions": 277492,
+            "groups": 36325,
+            "sessions": 36325
+          }
+        }
+      },
+      "held_out": {
+        "transfer/heldout/unified": {
+          "threshold": 0.20731226185107537,
+          "validation_exit_f1": 0.4299083649479435,
+          "threshold_validation": {
+            "otto": {
+              "interactions": 322359,
+              "groups": 38672,
+              "sessions": 65520
+            },
+            "coveo": {
+              "interactions": 65731,
+              "groups": 9081,
+              "sessions": 9081
+            }
+          },
+          "source_threshold_on_test": {
+            "threshold": 0.20731226185107537,
+            "tp": 61496,
+            "fp": 184173,
+            "recall": 0.5882983201316343,
+            "fpr": 0.3242870625356557
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.24958866344691036,
+            "tp": 52559,
+            "fp": 144775,
+            "recall": 0.5028029694256304,
+            "fpr": 0.2549160815027151
+          }
+        },
+        "transfer/heldout/independent": {
+          "threshold": 0.20277276437906727,
+          "validation_exit_f1": 0.4296931722649388,
+          "threshold_validation": {
+            "otto": {
+              "interactions": 322359,
+              "groups": 38672,
+              "sessions": 65520
+            },
+            "coveo": {
+              "interactions": 65731,
+              "groups": 9081,
+              "sessions": 9081
+            }
+          },
+          "source_threshold_on_test": {
+            "threshold": 0.20277276437906727,
+            "tp": 61914,
+            "fp": 186590,
+            "recall": 0.5922970956262197,
+            "fpr": 0.32854285372192443
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.2465375875967018,
+            "tp": 52961,
+            "fp": 146077,
+            "recall": 0.5066486817433896,
+            "fpr": 0.2572086094814168
+          }
+        }
+      },
+      "fixed_local_stage2": {
+        "training": {
+          "rees46": {
+            "interactions": 238223,
+            "groups": 17019,
+            "sessions": 36201
+          }
+        },
+        "fit_seconds": 1.865941649000888,
+        "validation": {
+          "rees46": {
+            "interactions": 130308,
+            "groups": 13698,
+            "sessions": 23547
+          }
+        },
+        "results": {
+          "1/local/independent": {
+            "threshold": 0.18833582364043755,
+            "validation_exit_f1": 0.34860819967825285,
+            "macro_f1": 0.2823499550492435,
+            "class_f1": {
+              "Exit": 0.3195464898302253,
+              "view": 0.7140769489283739,
+              "cart": 0.04433738077411374,
+              "purchase": 0.33378895571350464,
+              "other": 0.0
+            },
+            "exit_fit_seconds": 0.10263731499981077
+          },
+          "1/pooled/independent": {
+            "threshold": 0.20024024813466507,
+            "validation_exit_f1": 0.3688669701568032,
+            "macro_f1": 0.2881937308327795,
+            "class_f1": {
+              "Exit": 0.34198136164035364,
+              "view": 0.7396555592297984,
+              "cart": 0.04662353285430959,
+              "purchase": 0.3127082004394358,
+              "other": 0.0
+            },
+            "exit_fit_seconds": 3.873326986000393
+          },
+          "10/local/independent": {
+            "threshold": 0.18229966213905027,
+            "validation_exit_f1": 0.37215209164105556,
+            "macro_f1": 0.2950703717457668,
+            "class_f1": {
+              "Exit": 0.34200334514465375,
+              "view": 0.7421642785614236,
+              "cart": 0.04749545808460939,
+              "purchase": 0.3436887769381472,
+              "other": 0.0
+            },
+            "exit_fit_seconds": 0.1814231890002702
+          },
+          "10/pooled/independent": {
+            "threshold": 0.18285178055403653,
+            "validation_exit_f1": 0.377558355086445,
+            "macro_f1": 0.2942681122878159,
+            "class_f1": {
+              "Exit": 0.3499793344578367,
+              "view": 0.7451161872454606,
+              "cart": 0.046334806342604624,
+              "purchase": 0.32991023339317777,
+              "other": 0.0
+            },
+            "exit_fit_seconds": 3.9503584140002204
+          },
+          "100/local/independent": {
+            "threshold": 0.18719763034297263,
+            "validation_exit_f1": 0.3800523855990961,
+            "macro_f1": 0.30266627606480706,
+            "class_f1": {
+              "Exit": 0.3519098238178296,
+              "view": 0.7502838175921497,
+              "cart": 0.04887059662313251,
+              "purchase": 0.3622671422909235,
+              "other": 0.0
+            },
+            "exit_fit_seconds": 0.7795780679989548
+          },
+          "100/pooled/independent": {
+            "threshold": 0.2030803997664386,
+            "validation_exit_f1": 0.38009947616275996,
+            "macro_f1": 0.30457527348011704,
+            "class_f1": {
+              "Exit": 0.3522649047145555,
+              "view": 0.7601597662933156,
+              "cart": 0.049292353531755026,
+              "purchase": 0.361159342860959,
+              "other": 0.0
+            },
+            "exit_fit_seconds": 5.509883643999274
+          }
+        }
+      }
+    },
+    "otto": {
+      "exit_ap": {
+        "1/local/unified": 0.34523367571217617,
+        "1/local/independent": 0.3460548110989995,
+        "1/pooled/unified": 0.34777578769028344,
+        "1/pooled/independent": 0.3473759672445792,
+        "10/local/unified": 0.3604473051592549,
+        "10/local/independent": 0.3604145942526723,
+        "10/pooled/unified": 0.3571454528525764,
+        "10/pooled/independent": 0.3565625730255425,
+        "100/local/unified": 0.36278420895830654,
+        "100/local/independent": 0.36283310666837904,
+        "100/pooled/unified": 0.3599238936284669,
+        "100/pooled/independent": 0.3589258912589435,
+        "transfer/heldout/unified": 0.346603218170583,
+        "transfer/heldout/independent": 0.34750450664676896
+      },
+      "contrasts": {
+        "1/unified": {
+          "difference": 0.0025421119781072754,
+          "ci_95": [
+            0.0015078616391607416,
+            0.0035307800441339893
+          ]
+        },
+        "1/independent": {
+          "difference": 0.001321156145579705,
+          "ci_95": [
+            9.856484857315995e-05,
+            0.00264575527246903
+          ]
+        },
+        "1/difference_in_differences": {
+          "difference": -0.0012209558325275705,
+          "ci_95": [
+            -0.0021199249386027936,
+            -0.00029842444930332934
+          ]
+        },
+        "10/unified": {
+          "difference": -0.00330185230667851,
+          "ci_95": [
+            -0.004269903088489094,
+            -0.002334624793678514
+          ]
+        },
+        "10/independent": {
+          "difference": -0.0038520212271297982,
+          "ci_95": [
+            -0.004699498064303477,
+            -0.00298110792988152
+          ]
+        },
+        "10/difference_in_differences": {
+          "difference": -0.0005501689204512883,
+          "ci_95": [
+            -0.0012887727814749478,
+            0.0002004824440460517
+          ]
+        },
+        "100/unified": {
+          "difference": -0.0028603153298396577,
+          "ci_95": [
+            -0.0035273028035091416,
+            -0.0021809045990318745
+          ]
+        },
+        "100/independent": {
+          "difference": -0.0039072154094355604,
+          "ci_95": [
+            -0.004629028521152321,
+            -0.0031761323530943146
+          ]
+        },
+        "100/difference_in_differences": {
+          "difference": -0.0010469000795959027,
+          "ci_95": [
+            -0.0015306400337610853,
+            -0.0005300693168306962
+          ]
+        },
+        "transfer_independent_minus_unified": {
+          "difference": 0.0009012884761859796,
+          "ci_95": [
+            0.0003255999962224296,
+            0.0015016851229226538
+          ]
+        },
+        "transfer/unified": {
+          "difference": -0.01618099078772356,
+          "ci_95": [
+            -0.017294705419140237,
+            -0.014885898764130427
+          ]
+        },
+        "transfer/independent": {
+          "difference": -0.015328600021610073,
+          "ci_95": [
+            -0.016364900640617235,
+            -0.0141468436994045
+          ]
+        },
+        "transfer/difference_in_differences": {
+          "difference": 0.0008523907661134866,
+          "ci_95": [
+            0.00018132061527430937,
+            0.0015392019351102833
+          ]
+        }
+      },
+      "test_groups": 54336,
+      "resamples": 1000,
+      "seed": 42,
+      "training": {
+        "1/local": {
+          "otto": {
+            "interactions": 12451,
+            "groups": 967,
+            "sessions": 2626
+          }
+        },
+        "1/pooled": {
+          "otto": {
+            "interactions": 12451,
+            "groups": 967,
+            "sessions": 2626
+          },
+          "rees46": {
+            "interactions": 289835,
+            "groups": 23078,
+            "sessions": 51612
+          },
+          "coveo": {
+            "interactions": 277492,
+            "groups": 36325,
+            "sessions": 36325
+          }
+        },
+        "10/local": {
+          "otto": {
+            "interactions": 130833,
+            "groups": 9670,
+            "sessions": 26472
+          }
+        },
+        "10/pooled": {
+          "otto": {
+            "interactions": 130833,
+            "groups": 9670,
+            "sessions": 26472
+          },
+          "rees46": {
+            "interactions": 289835,
+            "groups": 23078,
+            "sessions": 51612
+          },
+          "coveo": {
+            "interactions": 277492,
+            "groups": 36325,
+            "sessions": 36325
+          }
+        },
+        "100/local": {
+          "otto": {
+            "interactions": 1295833,
+            "groups": 96699,
+            "sessions": 262731
+          }
+        },
+        "100/pooled": {
+          "otto": {
+            "interactions": 1295833,
+            "groups": 96699,
+            "sessions": 262731
+          },
+          "rees46": {
+            "interactions": 289835,
+            "groups": 23078,
+            "sessions": 51612
+          },
+          "coveo": {
+            "interactions": 277492,
+            "groups": 36325,
+            "sessions": 36325
+          }
+        },
+        "transfer/heldout": {
+          "rees46": {
+            "interactions": 289835,
+            "groups": 23078,
+            "sessions": 51612
+          },
+          "coveo": {
+            "interactions": 277492,
+            "groups": 36325,
+            "sessions": 36325
+          }
+        }
+      },
+      "held_out": {
+        "transfer/heldout/unified": {
+          "threshold": 0.18555684745499493,
+          "validation_exit_f1": 0.38703607615703156,
+          "threshold_validation": {
+            "rees46": {
+              "interactions": 130308,
+              "groups": 13698,
+              "sessions": 23547
+            },
+            "coveo": {
+              "interactions": 65731,
+              "groups": 9081,
+              "sessions": 9081
+            }
+          },
+          "source_threshold_on_test": {
+            "threshold": 0.18555684745499493,
+            "tp": 72383,
+            "fp": 145624,
+            "recall": 0.6608810773795937,
+            "fpr": 0.3361277813682947
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.23637432292846186,
+            "tp": 54771,
+            "fp": 89611,
+            "recall": 0.5000776078520885,
+            "fpr": 0.20683916535869265
+          }
+        },
+        "transfer/heldout/independent": {
+          "threshold": 0.18127589068186858,
+          "validation_exit_f1": 0.38746024433120163,
+          "threshold_validation": {
+            "rees46": {
+              "interactions": 130308,
+              "groups": 13698,
+              "sessions": 23547
+            },
+            "coveo": {
+              "interactions": 65731,
+              "groups": 9081,
+              "sessions": 9081
+            }
+          },
+          "source_threshold_on_test": {
+            "threshold": 0.18127589068186858,
+            "tp": 72135,
+            "fp": 146389,
+            "recall": 0.6586167541657156,
+            "fpr": 0.33789354630228047
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.2352360576958275,
+            "tp": 55067,
+            "fp": 90338,
+            "recall": 0.5027801871718786,
+            "fpr": 0.20851721909334317
+          }
+        }
+      },
+      "fixed_local_stage2": {
+        "training": {
+          "otto": {
+            "interactions": 1033102,
+            "groups": 80317,
+            "sessions": 163424
+          }
+        },
+        "fit_seconds": 6.870173806000821,
+        "validation": {
+          "otto": {
+            "interactions": 322359,
+            "groups": 38672,
+            "sessions": 65520
+          }
+        },
+        "results": {
+          "1/local/independent": {
+            "threshold": 0.2271728860703212,
+            "validation_exit_f1": 0.4388620342396777,
+            "macro_f1": 0.3139105714025828,
+            "class_f1": {
+              "Exit": 0.43467940628567997,
+              "view": 0.7020976270088278,
+              "cart": 0.03229418615067634,
+              "purchase": 0.4004816375677303,
+              "other": 0.0
+            },
+            "exit_fit_seconds": 0.14169538299938722
+          },
+          "1/pooled/independent": {
+            "threshold": 0.20909359688784468,
+            "validation_exit_f1": 0.4469292768759224,
+            "macro_f1": 0.319125509747103,
+            "class_f1": {
+              "Exit": 0.443521809568983,
+              "view": 0.7150712932852089,
+              "cart": 0.032821385393811846,
+              "purchase": 0.40421306048751127,
+              "other": 0.0
+            },
+            "exit_fit_seconds": 1.4706761960005679
+          },
+          "10/local/independent": {
+            "threshold": 0.23486666753678237,
+            "validation_exit_f1": 0.4516675733355652,
+            "macro_f1": 0.32884357446386275,
+            "class_f1": {
+              "Exit": 0.4483813224952906,
+              "view": 0.7210079543936728,
+              "cart": 0.032988675529295915,
+              "purchase": 0.44183991990105426,
+              "other": 0.0
+            },
+            "exit_fit_seconds": 0.4705779949999851
+          },
+          "10/pooled/independent": {
+            "threshold": 0.2007920117003276,
+            "validation_exit_f1": 0.45170910171601913,
+            "macro_f1": 0.31302006388769194,
+            "class_f1": {
+              "Exit": 0.44732399535139766,
+              "view": 0.7151485104535483,
+              "cart": 0.03325054261484415,
+              "purchase": 0.36937727101866935,
+              "other": 0.0
+            },
+            "exit_fit_seconds": 1.848375447001672
+          },
+          "100/local/independent": {
+            "threshold": 0.21686392458807122,
+            "validation_exit_f1": 0.4523172350842254,
+            "macro_f1": 0.3310088489498629,
+            "class_f1": {
+              "Exit": 0.449438202247191,
+              "view": 0.7187172763665104,
+              "cart": 0.03325277479412818,
+              "purchase": 0.4536359913414848,
+              "other": 0.0
+            },
+            "exit_fit_seconds": 3.3847001809990616
+          },
+          "100/pooled/independent": {
+            "threshold": 0.19671214173495283,
+            "validation_exit_f1": 0.45213878448518324,
+            "macro_f1": 0.3194717073153018,
+            "class_f1": {
+              "Exit": 0.4474314043935379,
+              "view": 0.7144974765846862,
+              "cart": 0.03342880157522599,
+              "purchase": 0.40200085402305863,
+              "other": 0.0
+            },
+            "exit_fit_seconds": 4.852119740999115
+          }
+        }
+      }
+    },
+    "coveo": {
+      "exit_ap": {
+        "1/local/unified": 0.3698851121211703,
+        "1/local/independent": 0.3770391025639725,
+        "1/pooled/unified": 0.3327996481812098,
+        "1/pooled/independent": 0.3354742865566309,
+        "10/local/unified": 0.40506110988398963,
+        "10/local/independent": 0.4043778409355009,
+        "10/pooled/unified": 0.3798392891025334,
+        "10/pooled/independent": 0.3787551242326982,
+        "100/local/unified": 0.4236115847414036,
+        "100/local/independent": 0.42195793969044665,
+        "100/pooled/unified": 0.39480989643279873,
+        "100/pooled/independent": 0.39307661380964326,
+        "transfer/heldout/unified": 0.3163004777309829,
+        "transfer/heldout/independent": 0.2676926630148038
+      },
+      "contrasts": {
+        "1/unified": {
+          "difference": -0.03708546393996054,
+          "ci_95": [
+            -0.0417605655718305,
+            -0.032588032539746146
+          ]
+        },
+        "1/independent": {
+          "difference": -0.041564816007341576,
+          "ci_95": [
+            -0.0470300048111292,
+            -0.036097491925231956
+          ]
+        },
+        "1/difference_in_differences": {
+          "difference": -0.004479352067381037,
+          "ci_95": [
+            -0.007015357550333032,
+            -0.002030646866303905
+          ]
+        },
+        "10/unified": {
+          "difference": -0.02522182078145624,
+          "ci_95": [
+            -0.028390909867679764,
+            -0.02299323725030678
+          ]
+        },
+        "10/independent": {
+          "difference": -0.025622716702802695,
+          "ci_95": [
+            -0.02771137840895382,
+            -0.023905623304265555
+          ]
+        },
+        "10/difference_in_differences": {
+          "difference": -0.0004008959213464558,
+          "ci_95": [
+            -0.001762902915722697,
+            0.0013377677727942087
+          ]
+        },
+        "100/unified": {
+          "difference": -0.028801688308604856,
+          "ci_95": [
+            -0.031805615541396486,
+            -0.025718697744743804
+          ]
+        },
+        "100/independent": {
+          "difference": -0.028881325880803388,
+          "ci_95": [
+            -0.0319991448648476,
+            -0.025856318297091858
+          ]
+        },
+        "100/difference_in_differences": {
+          "difference": -7.963757219853207e-05,
+          "ci_95": [
+            -0.0006706259472183701,
+            0.0004990534105904871
+          ]
+        },
+        "transfer_independent_minus_unified": {
+          "difference": -0.04860781471617909,
+          "ci_95": [
+            -0.0521523987201788,
+            -0.04519831345061544
+          ]
+        },
+        "transfer/unified": {
+          "difference": -0.10731110701042068,
+          "ci_95": [
+            -0.11162968335759774,
+            -0.10263492899271065
+          ]
+        },
+        "transfer/independent": {
+          "difference": -0.15426527667564283,
+          "ci_95": [
+            -0.15984237519889147,
+            -0.14862974876972487
+          ]
+        },
+        "transfer/difference_in_differences": {
+          "difference": -0.046954169665222145,
+          "ci_95": [
+            -0.050668171379474256,
+            -0.04339113762100369
+          ]
+        }
+      },
+      "test_groups": 15137,
+      "resamples": 1000,
+      "seed": 42,
+      "training": {
+        "1/local": {
+          "coveo": {
+            "interactions": 2795,
+            "groups": 364,
+            "sessions": 364
+          }
+        },
+        "1/pooled": {
+          "coveo": {
+            "interactions": 2795,
+            "groups": 364,
+            "sessions": 364
+          },
+          "rees46": {
+            "interactions": 289835,
+            "groups": 23078,
+            "sessions": 51612
+          },
+          "otto": {
+            "interactions": 1295833,
+            "groups": 96699,
+            "sessions": 262731
+          }
+        },
+        "10/local": {
+          "coveo": {
+            "interactions": 26807,
+            "groups": 3633,
+            "sessions": 3633
+          }
+        },
+        "10/pooled": {
+          "coveo": {
+            "interactions": 26807,
+            "groups": 3633,
+            "sessions": 3633
+          },
+          "rees46": {
+            "interactions": 289835,
+            "groups": 23078,
+            "sessions": 51612
+          },
+          "otto": {
+            "interactions": 1295833,
+            "groups": 96699,
+            "sessions": 262731
+          }
+        },
+        "100/local": {
+          "coveo": {
+            "interactions": 277492,
+            "groups": 36325,
+            "sessions": 36325
+          }
+        },
+        "100/pooled": {
+          "coveo": {
+            "interactions": 277492,
+            "groups": 36325,
+            "sessions": 36325
+          },
+          "rees46": {
+            "interactions": 289835,
+            "groups": 23078,
+            "sessions": 51612
+          },
+          "otto": {
+            "interactions": 1295833,
+            "groups": 96699,
+            "sessions": 262731
+          }
+        },
+        "transfer/heldout": {
+          "rees46": {
+            "interactions": 289835,
+            "groups": 23078,
+            "sessions": 51612
+          },
+          "otto": {
+            "interactions": 1295833,
+            "groups": 96699,
+            "sessions": 262731
+          }
+        }
+      },
+      "held_out": {
+        "transfer/heldout/unified": {
+          "threshold": 0.21505931337515458,
+          "validation_exit_f1": 0.4164669979024726,
+          "threshold_validation": {
+            "rees46": {
+              "interactions": 130308,
+              "groups": 13698,
+              "sessions": 23547
+            },
+            "otto": {
+              "interactions": 322359,
+              "groups": 38672,
+              "sessions": 65520
+            }
+          },
+          "source_threshold_on_test": {
+            "threshold": 0.21505931337515458,
+            "tp": 10196,
+            "fp": 33995,
+            "recall": 0.6735812908766599,
+            "fpr": 0.37573915446255873
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.33072649354881795,
+            "tp": 7735,
+            "fp": 18413,
+            "recall": 0.5109995375569796,
+            "fpr": 0.20351478308925117
+          }
+        },
+        "transfer/heldout/independent": {
+          "threshold": 0.21507403044130874,
+          "validation_exit_f1": 0.4165251409699407,
+          "threshold_validation": {
+            "rees46": {
+              "interactions": 130308,
+              "groups": 13698,
+              "sessions": 23547
+            },
+            "otto": {
+              "interactions": 322359,
+              "groups": 38672,
+              "sessions": 65520
+            }
+          },
+          "source_threshold_on_test": {
+            "threshold": 0.21507403044130874,
+            "tp": 10310,
+            "fp": 34781,
+            "recall": 0.6811125057805377,
+            "fpr": 0.3844266371925946
+          },
+          "test_at_50pct_recall": {
+            "threshold": 0.3410586387437951,
+            "tp": 7926,
+            "fp": 17393,
+            "recall": 0.5236176256854066,
+            "fpr": 0.19224095053882287
+          }
+        }
+      },
+      "fixed_local_stage2": {
+        "training": {
+          "coveo": {
+            "interactions": 241167,
+            "groups": 28837,
+            "sessions": 28837
+          }
+        },
+        "fit_seconds": 2.580824628999835,
+        "validation": {
+          "coveo": {
+            "interactions": 65731,
+            "groups": 9081,
+            "sessions": 9081
+          }
+        },
+        "results": {
+          "1/local/independent": {
+            "threshold": 0.44218816230555413,
+            "validation_exit_f1": 0.39183787953158966,
+            "macro_f1": 0.3129357216891683,
+            "class_f1": {
+              "Exit": 0.4216046578849568,
+              "view": 0.9052664960741859,
+              "cart": 0.001876172607879925,
+              "purchase": 0.17891373801916932,
+              "other": 0.05701754385964912
+            },
+            "exit_fit_seconds": 0.10446463799962658
+          },
+          "1/pooled/independent": {
+            "threshold": 0.5635315844233362,
+            "validation_exit_f1": 0.3876011900643465,
+            "macro_f1": 0.31020272486977707,
+            "class_f1": {
+              "Exit": 0.4158705638440587,
+              "view": 0.9031515735951609,
+              "cart": 0.001876172607879925,
+              "purchase": 0.17307692307692307,
+              "other": 0.057038391224862886
+            },
+            "exit_fit_seconds": 3.696246640998652
+          },
+          "10/local/independent": {
+            "threshold": 0.21343348436995022,
+            "validation_exit_f1": 0.4261058500389457,
+            "macro_f1": 0.3061053358950046,
+            "class_f1": {
+              "Exit": 0.4475113569030219,
+              "view": 0.8565958238552814,
+              "cart": 0.0,
+              "purchase": 0.16938110749185667,
+              "other": 0.057038391224862886
+            },
+            "exit_fit_seconds": 0.16816265099987504
+          },
+          "10/pooled/independent": {
+            "threshold": 0.3210300785352565,
+            "validation_exit_f1": 0.4057413639173133,
+            "macro_f1": 0.3145061772463943,
+            "class_f1": {
+              "Exit": 0.4348986773449824,
+              "view": 0.905640721977323,
+              "cart": 0.001876172607879925,
+              "purchase": 0.17307692307692307,
+              "other": 0.057038391224862886
+            },
+            "exit_fit_seconds": 3.8813286690001405
+          },
+          "100/local/independent": {
+            "threshold": 0.20386356698154792,
+            "validation_exit_f1": 0.4336529792639947,
+            "macro_f1": 0.30413858257327414,
+            "class_f1": {
+              "Exit": 0.45384634405677404,
+              "view": 0.8577822038779036,
+              "cart": 0.001876172607879925,
+              "purchase": 0.15017064846416384,
+              "other": 0.05701754385964912
+            },
+            "exit_fit_seconds": 0.8234492669998872
+          },
+          "100/pooled/independent": {
+            "threshold": 0.3250595308554253,
+            "validation_exit_f1": 0.403700826329543,
+            "macro_f1": 0.3147330377030729,
+            "class_f1": {
+              "Exit": 0.4334726648181103,
+              "view": 0.9071052588426283,
+              "cart": 0.001876172607879925,
+              "purchase": 0.17419354838709677,
+              "other": 0.05701754385964912
+            },
+            "exit_fit_seconds": 5.026722381999207
+          }
+        }
+      }
+    }
+  },
+  "action_equal_platform_mean": {
+    "exit_ap": {
+      "1/local/independent": 0.31423443303337834,
+      "1/local/unified": 0.309917733990768,
+      "1/pooled/independent": 0.3096003116632741,
+      "1/pooled/unified": 0.3089469551799927,
+      "10/local/independent": 0.3389189018768104,
+      "10/local/unified": 0.3374878089725178,
+      "10/pooled/independent": 0.3318443151048465,
+      "10/pooled/unified": 0.3323947638253933,
+      "100/local/independent": 0.34926304273634723,
+      "100/local/unified": 0.34970469057884196,
+      "100/pooled/independent": 0.3377291730637366,
+      "100/pooled/unified": 0.33826143672200554,
+      "transfer/heldout/independent": 0.29018579855029564,
+      "transfer/heldout/unified": 0.3057136876702771
+    },
+    "contrasts": {
+      "1/difference_in_differences": {
+        "difference": -0.003663342559328838,
+        "ci_95": [
+          -0.004558828071417773,
+          -0.002768401053073558
+        ]
+      },
+      "1/independent": {
+        "difference": -0.004634121370104142,
+        "ci_95": [
+          -0.006400724204808251,
+          -0.0027657436347027324
+        ]
+      },
+      "1/unified": {
+        "difference": -0.0009707788107753043,
+        "ci_95": [
+          -0.002487895805433187,
+          0.0006436082100781923
+        ]
+      },
+      "10/difference_in_differences": {
+        "difference": -0.0019815416248393594,
+        "ci_95": [
+          -0.002563494665231565,
+          -0.0012807060818352857
+        ]
+      },
+      "10/independent": {
+        "difference": -0.007074586771963894,
+        "ci_95": [
+          -0.007927056064239981,
+          -0.006366499136370815
+        ]
+      },
+      "10/unified": {
+        "difference": -0.005093045147124535,
+        "ci_95": [
+          -0.006286873299659757,
+          -0.004223312602044663
+        ]
+      },
+      "100/difference_in_differences": {
+        "difference": -9.061581577418654e-05,
+        "ci_95": [
+          -0.0003969087290296149,
+          0.00020338425921179176
+        ]
+      },
+      "100/independent": {
+        "difference": -0.011533869672610627,
+        "ci_95": [
+          -0.012604931954218008,
+          -0.010440165402174469
+        ]
+      },
+      "100/unified": {
+        "difference": -0.01144325385683644,
+        "ci_95": [
+          -0.012538748558252604,
+          -0.01035410333622927
+        ]
+      },
+      "transfer/difference_in_differences": {
+        "difference": -0.015086241277486681,
+        "ci_95": [
+          -0.016398765746547042,
+          -0.013808185467120771
+        ]
+      },
+      "transfer/independent": {
+        "difference": -0.05907724418605157,
+        "ci_95": [
+          -0.06101238245114294,
+          -0.0571563983393021
+        ]
+      },
+      "transfer/unified": {
+        "difference": -0.04399100290856489,
+        "ci_95": [
+          -0.045584173902269536,
+          -0.04230095420825817
+        ]
+      },
+      "transfer_independent_minus_unified": {
+        "difference": -0.015527889119981467,
+        "ci_95": [
+          -0.0167680932343961,
+          -0.014343472579133647
+        ]
+      }
+    }
+  },
+  "wall_seconds": 955.5757189369997
+}
