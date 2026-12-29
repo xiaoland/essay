@@ -1,0 +1,2927 @@
+{
+  "cohort": {
+    "bucket": 1,
+    "raw_rows": 1094697,
+    "unique_users": 53137,
+    "pilot_bucket": 0,
+    "pilot_unique_users": 53389,
+    "overlapping_users": 0
+  },
+  "merge": {
+    "raw_rows": 1094697,
+    "original_session_ids": 227257,
+    "original_session_ids_with_multiple_users": 0,
+    "exact_duplicate_rows_removed": 1228,
+    "interactions_after_merging": 1092762,
+    "rows_collapsed_by_same_user_timestamp": 707
+  },
+  "primary_gap_minutes": 60,
+  "policies": {
+    "input": "Formal REES46 bucket 1 and prefix features. Two label spaces on identical rows and features. Independent Exit is shared because both tasks have identical Exit labels.",
+    "sessionization": "Merge same-user same-second rows before reconstructing visits at gaps strictly above the stated threshold; use formal REES46 calendar splits and discard edge/crossing visits.",
+    "eligibility": "First cart interaction of each retained visit with no purchase earlier or at the same second.",
+    "window": "Follow the same user across all original merged interactions, including visits removed from scoring. Purchase at +24h counts; exclude carts whose deadline is beyond the inclusive split end. Coverage is limited to purchases observed on the platform.",
+    "ranking": "Separate Direct NP per gap, target and class weight, shared across label spaces. Ceiling Top-K; fixed score ties follow retained input order. 1000 paired user-cluster resamples reselect Top-K; seed 42."
+  },
+  "gaps": {
+    "60": {
+      "exclusions": {
+        "sessions_before_exclusion": 179718,
+        "dropped": {
+          "split_boundary": {
+            "sessions": 0,
+            "interactions": 0
+          },
+          "left_edge": {
+            "sessions": 3,
+            "interactions": 10
+          },
+          "right_edge": {
+            "sessions": 24,
+            "interactions": 145
+          },
+          "any_reason": {
+            "sessions": 27,
+            "interactions": 155
+          }
+        }
+      },
+      "features": [
+        "category",
+        "price",
+        "interaction_count",
+        "repeat_views",
+        "category_switches",
+        "has_view",
+        "has_cart",
+        "has_purchase",
+        "seconds_since_previous",
+        "cumulative_cart_count"
+      ],
+      "category_vocab": {
+        "electronics": 1,
+        "appliances": 2,
+        "computers": 3,
+        "apparel": 4,
+        "auto": 5,
+        "furniture": 6,
+        "construction": 7,
+        "kids": 8,
+        "accessories": 9,
+        "sport": 10,
+        "unknown": 11,
+        "multi_category": 12,
+        "other": 13
+      },
+      "prefix_audit": {
+        "sampled_interactions": 500,
+        "exact_matches": 500,
+        "seed": 42
+      },
+      "cart_cohorts": {
+        "train": {
+          "eligible_visits": 3273,
+          "window_24h_excluded_visits": 182,
+          "continue_no_order_visits": 1262,
+          "continue_no_order_rate": 0.8147191736604261,
+          "targets": {
+            "visit_non_purchase": {
+              "visits": 3273,
+              "non_purchase_visits": 1549,
+              "baseline_rate": 0.4732661167124962
+            },
+            "window_24h_non_purchase": {
+              "visits": 3091,
+              "non_purchase_visits": 1337,
+              "baseline_rate": 0.4325461015852475
+            }
+          }
+        },
+        "validation": {
+          "eligible_visits": 1537,
+          "window_24h_excluded_visits": 93,
+          "continue_no_order_visits": 614,
+          "continue_no_order_rate": 0.820855614973262,
+          "targets": {
+            "visit_non_purchase": {
+              "visits": 1537,
+              "non_purchase_visits": 748,
+              "baseline_rate": 0.4866623292127521
+            },
+            "window_24h_non_purchase": {
+              "visits": 1444,
+              "non_purchase_visits": 657,
+              "baseline_rate": 0.4549861495844875
+            }
+          }
+        },
+        "test": {
+          "eligible_visits": 14510,
+          "window_24h_excluded_visits": 430,
+          "continue_no_order_visits": 7200,
+          "continue_no_order_rate": 0.8152173913043478,
+          "targets": {
+            "visit_non_purchase": {
+              "visits": 14510,
+              "non_purchase_visits": 8832,
+              "baseline_rate": 0.60868366643694
+            },
+            "window_24h_non_purchase": {
+              "visits": 14080,
+              "non_purchase_visits": 7879,
+              "baseline_rate": 0.5595880681818182
+            }
+          }
+        }
+      },
+      "splits": {
+        "train": {
+          "visits": 51612,
+          "interactions": 289835,
+          "users": 23078,
+          "end_inclusive_utc": "2019-10-21T23:59:59+00:00",
+          "next_action_counts": {
+            "Exit": 51612,
+            "view": 227112,
+            "cart": 6056,
+            "purchase": 5055
+          }
+        },
+        "validation": {
+          "visits": 23547,
+          "interactions": 130308,
+          "users": 13698,
+          "end_inclusive_utc": "2019-10-31T23:59:59+00:00",
+          "next_action_counts": {
+            "Exit": 23547,
+            "view": 101965,
+            "cart": 2656,
+            "purchase": 2140
+          }
+        },
+        "test": {
+          "visits": 104532,
+          "interactions": 672464,
+          "users": 36958,
+          "end_inclusive_utc": "2019-11-30T23:59:59+00:00",
+          "next_action_counts": {
+            "Exit": 104532,
+            "view": 530283,
+            "cart": 28989,
+            "purchase": 8660
+          }
+        }
+      },
+      "weights": {
+        "unweighted": {
+          "test_exit_ap": {
+            "IndepExit": 0.265317525173438,
+            "next_action": 0.2653128466687305,
+            "next_category": 0.2582307951868354
+          },
+          "first_cart": {
+            "visit_non_purchase": {
+              "eligible_train_visits": 3273,
+              "eligible_test_visits": 14510,
+              "next_action": {
+                "baseline_rate": 0.60868366643694,
+                "ranking": {
+                  "5": {
+                    "UnifExit": {
+                      "selected_visits": 726,
+                      "hits": 490,
+                      "non_purchase_rate": 0.6749311294765841,
+                      "extra_hits_per_100": 6.624746303964402
+                    },
+                    "IndepExit": {
+                      "selected_visits": 726,
+                      "hits": 483,
+                      "non_purchase_rate": 0.6652892561983471,
+                      "extra_hits_per_100": 5.660558976140706
+                    },
+                    "DirectNP": {
+                      "selected_visits": 726,
+                      "hits": 475,
+                      "non_purchase_rate": 0.6542699724517906,
+                      "extra_hits_per_100": 4.558630601485058
+                    }
+                  },
+                  "10": {
+                    "UnifExit": {
+                      "selected_visits": 1451,
+                      "hits": 965,
+                      "non_purchase_rate": 0.6650585802894555,
+                      "extra_hits_per_100": 5.637491385251547
+                    },
+                    "IndepExit": {
+                      "selected_visits": 1451,
+                      "hits": 954,
+                      "non_purchase_rate": 0.6574776016540317,
+                      "extra_hits_per_100": 4.879393521709163
+                    },
+                    "DirectNP": {
+                      "selected_visits": 1451,
+                      "hits": 933,
+                      "non_purchase_rate": 0.6430048242591316,
+                      "extra_hits_per_100": 3.4321157822191584
+                    }
+                  },
+                  "20": {
+                    "UnifExit": {
+                      "selected_visits": 2902,
+                      "hits": 1882,
+                      "non_purchase_rate": 0.6485182632667126,
+                      "extra_hits_per_100": 3.983459682977253
+                    },
+                    "IndepExit": {
+                      "selected_visits": 2902,
+                      "hits": 1858,
+                      "non_purchase_rate": 0.6402481047553411,
+                      "extra_hits_per_100": 3.1564438318401056
+                    },
+                    "DirectNP": {
+                      "selected_visits": 2902,
+                      "hits": 1909,
+                      "non_purchase_rate": 0.6578221915920055,
+                      "extra_hits_per_100": 4.9138525155065444
+                    }
+                  }
+                },
+                "selected_overlap_counts": {
+                  "5": {
+                    "IndepExit vs UnifExit": 470,
+                    "DirectNP vs IndepExit": 66,
+                    "DirectNP vs UnifExit": 88
+                  },
+                  "10": {
+                    "IndepExit vs UnifExit": 973,
+                    "DirectNP vs IndepExit": 256,
+                    "DirectNP vs UnifExit": 344
+                  },
+                  "20": {
+                    "IndepExit vs UnifExit": 2109,
+                    "DirectNP vs IndepExit": 931,
+                    "DirectNP vs UnifExit": 1069
+                  }
+                },
+                "paired_user_bootstrap": {
+                  "test_users": 8242,
+                  "resamples": 1000,
+                  "seed": 42,
+                  "non_purchase_rate_differences": {
+                    "5": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.009641873278236957,
+                        "ci_95": [
+                          -0.0421826404980596,
+                          0.019178739876355225
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.011019283746556474,
+                        "ci_95": [
+                          -0.05933443552196496,
+                          0.04300485921845142
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.02066115702479343,
+                        "ci_95": [
+                          -0.06602931271640665,
+                          0.027797619047619043
+                        ]
+                      }
+                    },
+                    "10": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.007580978635423841,
+                        "ci_95": [
+                          -0.026843800996056585,
+                          0.014573213046495503
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.01447277739490005,
+                        "ci_95": [
+                          -0.04545686298745438,
+                          0.019961121597991183
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.02205375603032389,
+                        "ci_95": [
+                          -0.04948445356495629,
+                          0.011769952456120556
+                        ]
+                      }
+                    },
+                    "20": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.008270158511371473,
+                        "ci_95": [
+                          -0.024257332994606706,
+                          0.004142863531676763
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": 0.017574086836664393,
+                        "ci_95": [
+                          -0.00491317069895534,
+                          0.03899638009406613
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": 0.00930392832529292,
+                        "ci_95": [
+                          -0.01275928198651192,
+                          0.02820859279234677
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "next_category": {
+                "baseline_rate": 0.60868366643694,
+                "ranking": {
+                  "5": {
+                    "UnifExit": {
+                      "selected_visits": 726,
+                      "hits": 479,
+                      "non_purchase_rate": 0.6597796143250688,
+                      "extra_hits_per_100": 5.109594788812877
+                    },
+                    "IndepExit": {
+                      "selected_visits": 726,
+                      "hits": 483,
+                      "non_purchase_rate": 0.6652892561983471,
+                      "extra_hits_per_100": 5.660558976140706
+                    },
+                    "DirectNP": {
+                      "selected_visits": 726,
+                      "hits": 475,
+                      "non_purchase_rate": 0.6542699724517906,
+                      "extra_hits_per_100": 4.558630601485058
+                    }
+                  },
+                  "10": {
+                    "UnifExit": {
+                      "selected_visits": 1451,
+                      "hits": 971,
+                      "non_purchase_rate": 0.6691936595451413,
+                      "extra_hits_per_100": 6.050999310820126
+                    },
+                    "IndepExit": {
+                      "selected_visits": 1451,
+                      "hits": 954,
+                      "non_purchase_rate": 0.6574776016540317,
+                      "extra_hits_per_100": 4.879393521709163
+                    },
+                    "DirectNP": {
+                      "selected_visits": 1451,
+                      "hits": 933,
+                      "non_purchase_rate": 0.6430048242591316,
+                      "extra_hits_per_100": 3.4321157822191584
+                    }
+                  },
+                  "20": {
+                    "UnifExit": {
+                      "selected_visits": 2902,
+                      "hits": 1937,
+                      "non_purchase_rate": 0.6674707098552722,
+                      "extra_hits_per_100": 5.8787043418332185
+                    },
+                    "IndepExit": {
+                      "selected_visits": 2902,
+                      "hits": 1858,
+                      "non_purchase_rate": 0.6402481047553411,
+                      "extra_hits_per_100": 3.1564438318401056
+                    },
+                    "DirectNP": {
+                      "selected_visits": 2902,
+                      "hits": 1909,
+                      "non_purchase_rate": 0.6578221915920055,
+                      "extra_hits_per_100": 4.9138525155065444
+                    }
+                  }
+                },
+                "selected_overlap_counts": {
+                  "5": {
+                    "IndepExit vs UnifExit": 187,
+                    "DirectNP vs IndepExit": 66,
+                    "DirectNP vs UnifExit": 83
+                  },
+                  "10": {
+                    "IndepExit vs UnifExit": 556,
+                    "DirectNP vs IndepExit": 256,
+                    "DirectNP vs UnifExit": 294
+                  },
+                  "20": {
+                    "IndepExit vs UnifExit": 1653,
+                    "DirectNP vs IndepExit": 931,
+                    "DirectNP vs UnifExit": 878
+                  }
+                },
+                "paired_user_bootstrap": {
+                  "test_users": 8242,
+                  "resamples": 1000,
+                  "seed": 42,
+                  "non_purchase_rate_differences": {
+                    "5": {
+                      "IndepExit - UnifExit": {
+                        "difference": 0.005509641873278293,
+                        "ci_95": [
+                          -0.043144407931174515,
+                          0.04689403373712212
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.011019283746556474,
+                        "ci_95": [
+                          -0.05933443552196496,
+                          0.04300485921845142
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.0055096418732781816,
+                        "ci_95": [
+                          -0.049595420528434936,
+                          0.04466254383086355
+                        ]
+                      }
+                    },
+                    "10": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.011716057891109632,
+                        "ci_95": [
+                          -0.0417352070488413,
+                          0.015895229888518256
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.01447277739490005,
+                        "ci_95": [
+                          -0.04545686298745438,
+                          0.019961121597991183
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.026188835286009682,
+                        "ci_95": [
+                          -0.05895247808864637,
+                          0.006298209110676913
+                        ]
+                      }
+                    },
+                    "20": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.02722260509993113,
+                        "ci_95": [
+                          -0.044211404163539754,
+                          -0.009478465193056052
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": 0.017574086836664393,
+                        "ci_95": [
+                          -0.00491317069895534,
+                          0.03899638009406613
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.009648518263266737,
+                        "ci_95": [
+                          -0.031904653871840626,
+                          0.011434734188806719
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "window_24h_non_purchase": {
+              "eligible_train_visits": 3091,
+              "eligible_test_visits": 14080,
+              "next_action": {
+                "baseline_rate": 0.5595880681818182,
+                "ranking": {
+                  "5": {
+                    "UnifExit": {
+                      "selected_visits": 704,
+                      "hits": 448,
+                      "non_purchase_rate": 0.6363636363636364,
+                      "extra_hits_per_100": 7.677556818181818
+                    },
+                    "IndepExit": {
+                      "selected_visits": 704,
+                      "hits": 438,
+                      "non_purchase_rate": 0.6221590909090909,
+                      "extra_hits_per_100": 6.257102272727277
+                    },
+                    "DirectNP": {
+                      "selected_visits": 704,
+                      "hits": 430,
+                      "non_purchase_rate": 0.6107954545454546,
+                      "extra_hits_per_100": 5.120738636363642
+                    }
+                  },
+                  "10": {
+                    "UnifExit": {
+                      "selected_visits": 1408,
+                      "hits": 875,
+                      "non_purchase_rate": 0.6214488636363636,
+                      "extra_hits_per_100": 6.1860795454545485
+                    },
+                    "IndepExit": {
+                      "selected_visits": 1408,
+                      "hits": 861,
+                      "non_purchase_rate": 0.6115056818181818,
+                      "extra_hits_per_100": 5.19176136363636
+                    },
+                    "DirectNP": {
+                      "selected_visits": 1408,
+                      "hits": 853,
+                      "non_purchase_rate": 0.6058238636363636,
+                      "extra_hits_per_100": 4.6235795454545485
+                    }
+                  },
+                  "20": {
+                    "UnifExit": {
+                      "selected_visits": 2816,
+                      "hits": 1711,
+                      "non_purchase_rate": 0.6075994318181818,
+                      "extra_hits_per_100": 4.80113636363636
+                    },
+                    "IndepExit": {
+                      "selected_visits": 2816,
+                      "hits": 1673,
+                      "non_purchase_rate": 0.5941051136363636,
+                      "extra_hits_per_100": 3.451704545454548
+                    },
+                    "DirectNP": {
+                      "selected_visits": 2816,
+                      "hits": 1696,
+                      "non_purchase_rate": 0.6022727272727273,
+                      "extra_hits_per_100": 4.268465909090913
+                    }
+                  }
+                },
+                "selected_overlap_counts": {
+                  "5": {
+                    "IndepExit vs UnifExit": 458,
+                    "DirectNP vs IndepExit": 42,
+                    "DirectNP vs UnifExit": 57
+                  },
+                  "10": {
+                    "IndepExit vs UnifExit": 942,
+                    "DirectNP vs IndepExit": 193,
+                    "DirectNP vs UnifExit": 293
+                  },
+                  "20": {
+                    "IndepExit vs UnifExit": 2038,
+                    "DirectNP vs IndepExit": 843,
+                    "DirectNP vs UnifExit": 976
+                  }
+                },
+                "paired_user_bootstrap": {
+                  "test_users": 8063,
+                  "resamples": 1000,
+                  "seed": 42,
+                  "non_purchase_rate_differences": {
+                    "5": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.014204545454545414,
+                        "ci_95": [
+                          -0.043791530238828924,
+                          0.016854525197933002
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.011363636363636354,
+                        "ci_95": [
+                          -0.05682426079626513,
+                          0.0418543011133962
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.025568181818181768,
+                        "ci_95": [
+                          -0.07193255268845572,
+                          0.025831513941737817
+                        ]
+                      }
+                    },
+                    "10": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.009943181818181879,
+                        "ci_95": [
+                          -0.02861277783105952,
+                          0.01538209455061296
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.005681818181818121,
+                        "ci_95": [
+                          -0.041028642149929254,
+                          0.029983432400502105
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.015625,
+                        "ci_95": [
+                          -0.045137183474543346,
+                          0.021894205838574904
+                        ]
+                      }
+                    },
+                    "20": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.013494318181818121,
+                        "ci_95": [
+                          -0.028210598034370767,
+                          -0.0006939437635183838
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": 0.008167613636363646,
+                        "ci_95": [
+                          -0.012759645570466669,
+                          0.032571450608200395
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.005326704545454475,
+                        "ci_95": [
+                          -0.025347011917216323,
+                          0.017157571051757324
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "next_category": {
+                "baseline_rate": 0.5595880681818182,
+                "ranking": {
+                  "5": {
+                    "UnifExit": {
+                      "selected_visits": 704,
+                      "hits": 433,
+                      "non_purchase_rate": 0.6150568181818182,
+                      "extra_hits_per_100": 5.546875000000007
+                    },
+                    "IndepExit": {
+                      "selected_visits": 704,
+                      "hits": 438,
+                      "non_purchase_rate": 0.6221590909090909,
+                      "extra_hits_per_100": 6.257102272727277
+                    },
+                    "DirectNP": {
+                      "selected_visits": 704,
+                      "hits": 430,
+                      "non_purchase_rate": 0.6107954545454546,
+                      "extra_hits_per_100": 5.120738636363642
+                    }
+                  },
+                  "10": {
+                    "UnifExit": {
+                      "selected_visits": 1408,
+                      "hits": 880,
+                      "non_purchase_rate": 0.625,
+                      "extra_hits_per_100": 6.541193181818183
+                    },
+                    "IndepExit": {
+                      "selected_visits": 1408,
+                      "hits": 861,
+                      "non_purchase_rate": 0.6115056818181818,
+                      "extra_hits_per_100": 5.19176136363636
+                    },
+                    "DirectNP": {
+                      "selected_visits": 1408,
+                      "hits": 853,
+                      "non_purchase_rate": 0.6058238636363636,
+                      "extra_hits_per_100": 4.6235795454545485
+                    }
+                  },
+                  "20": {
+                    "UnifExit": {
+                      "selected_visits": 2816,
+                      "hits": 1745,
+                      "non_purchase_rate": 0.6196732954545454,
+                      "extra_hits_per_100": 6.008522727272725
+                    },
+                    "IndepExit": {
+                      "selected_visits": 2816,
+                      "hits": 1673,
+                      "non_purchase_rate": 0.5941051136363636,
+                      "extra_hits_per_100": 3.451704545454548
+                    },
+                    "DirectNP": {
+                      "selected_visits": 2816,
+                      "hits": 1696,
+                      "non_purchase_rate": 0.6022727272727273,
+                      "extra_hits_per_100": 4.268465909090913
+                    }
+                  }
+                },
+                "selected_overlap_counts": {
+                  "5": {
+                    "IndepExit vs UnifExit": 185,
+                    "DirectNP vs IndepExit": 42,
+                    "DirectNP vs UnifExit": 86
+                  },
+                  "10": {
+                    "IndepExit vs UnifExit": 535,
+                    "DirectNP vs IndepExit": 193,
+                    "DirectNP vs UnifExit": 227
+                  },
+                  "20": {
+                    "IndepExit vs UnifExit": 1600,
+                    "DirectNP vs IndepExit": 843,
+                    "DirectNP vs UnifExit": 846
+                  }
+                },
+                "paired_user_bootstrap": {
+                  "test_users": 8063,
+                  "resamples": 1000,
+                  "seed": 42,
+                  "non_purchase_rate_differences": {
+                    "5": {
+                      "IndepExit - UnifExit": {
+                        "difference": 0.007102272727272707,
+                        "ci_95": [
+                          -0.044164282308059126,
+                          0.05250074497884266
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.011363636363636354,
+                        "ci_95": [
+                          -0.05682426079626513,
+                          0.0418543011133962
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.0042613636363636465,
+                        "ci_95": [
+                          -0.056899004267425335,
+                          0.04930064374602788
+                        ]
+                      }
+                    },
+                    "10": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.013494318181818232,
+                        "ci_95": [
+                          -0.044797222817452235,
+                          0.02041250850943644
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.005681818181818121,
+                        "ci_95": [
+                          -0.041028642149929254,
+                          0.029983432400502105
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.019176136363636354,
+                        "ci_95": [
+                          -0.05504142282347057,
+                          0.01726288092838839
+                        ]
+                      }
+                    },
+                    "20": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.025568181818181768,
+                        "ci_95": [
+                          -0.04494666551546857,
+                          -0.006051118875170506
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": 0.008167613636363646,
+                        "ci_95": [
+                          -0.012759645570466669,
+                          0.032571450608200395
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.01740056818181812,
+                        "ci_95": [
+                          -0.03824709957662064,
+                          0.00561633756288009
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "balanced": {
+          "test_exit_ap": {
+            "IndepExit": 0.26492578359659563,
+            "next_action": 0.23073098718538396,
+            "next_category": 0.2405787985758385
+          },
+          "first_cart": {
+            "visit_non_purchase": {
+              "eligible_train_visits": 3273,
+              "eligible_test_visits": 14510,
+              "next_action": {
+                "baseline_rate": 0.60868366643694,
+                "ranking": {
+                  "5": {
+                    "UnifExit": {
+                      "selected_visits": 726,
+                      "hits": 489,
+                      "non_purchase_rate": 0.6735537190082644,
+                      "extra_hits_per_100": 6.487005257132439
+                    },
+                    "IndepExit": {
+                      "selected_visits": 726,
+                      "hits": 478,
+                      "non_purchase_rate": 0.6584022038567493,
+                      "extra_hits_per_100": 4.971853741980925
+                    },
+                    "DirectNP": {
+                      "selected_visits": 726,
+                      "hits": 470,
+                      "non_purchase_rate": 0.6473829201101928,
+                      "extra_hits_per_100": 3.8699253673252776
+                    }
+                  },
+                  "10": {
+                    "UnifExit": {
+                      "selected_visits": 1451,
+                      "hits": 957,
+                      "non_purchase_rate": 0.6595451412818746,
+                      "extra_hits_per_100": 5.086147484493453
+                    },
+                    "IndepExit": {
+                      "selected_visits": 1451,
+                      "hits": 966,
+                      "non_purchase_rate": 0.6657477601654032,
+                      "extra_hits_per_100": 5.706409372846311
+                    },
+                    "DirectNP": {
+                      "selected_visits": 1451,
+                      "hits": 945,
+                      "non_purchase_rate": 0.6512749827705031,
+                      "extra_hits_per_100": 4.259131633356306
+                    }
+                  },
+                  "20": {
+                    "UnifExit": {
+                      "selected_visits": 2902,
+                      "hits": 1927,
+                      "non_purchase_rate": 0.6640248104755341,
+                      "extra_hits_per_100": 5.534114403859403
+                    },
+                    "IndepExit": {
+                      "selected_visits": 2902,
+                      "hits": 1893,
+                      "non_purchase_rate": 0.6523087525844246,
+                      "extra_hits_per_100": 4.36250861474845
+                    },
+                    "DirectNP": {
+                      "selected_visits": 2902,
+                      "hits": 1912,
+                      "non_purchase_rate": 0.658855961405927,
+                      "extra_hits_per_100": 5.01722949689869
+                    }
+                  }
+                },
+                "selected_overlap_counts": {
+                  "5": {
+                    "IndepExit vs UnifExit": 301,
+                    "DirectNP vs IndepExit": 93,
+                    "DirectNP vs UnifExit": 193
+                  },
+                  "10": {
+                    "IndepExit vs UnifExit": 693,
+                    "DirectNP vs IndepExit": 265,
+                    "DirectNP vs UnifExit": 480
+                  },
+                  "20": {
+                    "IndepExit vs UnifExit": 1643,
+                    "DirectNP vs IndepExit": 964,
+                    "DirectNP vs UnifExit": 1322
+                  }
+                },
+                "paired_user_bootstrap": {
+                  "test_users": 8242,
+                  "resamples": 1000,
+                  "seed": 42,
+                  "non_purchase_rate_differences": {
+                    "5": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.015151515151515138,
+                        "ci_95": [
+                          -0.04801427592960533,
+                          0.026068507419360298
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.011019283746556474,
+                        "ci_95": [
+                          -0.06336900042554142,
+                          0.0346308613492388
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.026170798898071612,
+                        "ci_95": [
+                          -0.06906316147421358,
+                          0.019102210694348597
+                        ]
+                      }
+                    },
+                    "10": {
+                      "IndepExit - UnifExit": {
+                        "difference": 0.006202618883528577,
+                        "ci_95": [
+                          -0.01988458678340756,
+                          0.029837308004163617
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.01447277739490005,
+                        "ci_95": [
+                          -0.04748689921048995,
+                          0.017906471342763568
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.008270158511371473,
+                        "ci_95": [
+                          -0.03738165328434151,
+                          0.018673494052175048
+                        ]
+                      }
+                    },
+                    "20": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.011716057891109521,
+                        "ci_95": [
+                          -0.02800168532492156,
+                          0.005791433906155121
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": 0.006547208821502393,
+                        "ci_95": [
+                          -0.015166148810385138,
+                          0.02716092399019236
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.005168849069607129,
+                        "ci_95": [
+                          -0.023348340616397425,
+                          0.013132992966958527
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "next_category": {
+                "baseline_rate": 0.60868366643694,
+                "ranking": {
+                  "5": {
+                    "UnifExit": {
+                      "selected_visits": 726,
+                      "hits": 478,
+                      "non_purchase_rate": 0.6584022038567493,
+                      "extra_hits_per_100": 4.971853741980925
+                    },
+                    "IndepExit": {
+                      "selected_visits": 726,
+                      "hits": 478,
+                      "non_purchase_rate": 0.6584022038567493,
+                      "extra_hits_per_100": 4.971853741980925
+                    },
+                    "DirectNP": {
+                      "selected_visits": 726,
+                      "hits": 470,
+                      "non_purchase_rate": 0.6473829201101928,
+                      "extra_hits_per_100": 3.8699253673252776
+                    }
+                  },
+                  "10": {
+                    "UnifExit": {
+                      "selected_visits": 1451,
+                      "hits": 958,
+                      "non_purchase_rate": 0.6602343211578222,
+                      "extra_hits_per_100": 5.155065472088216
+                    },
+                    "IndepExit": {
+                      "selected_visits": 1451,
+                      "hits": 966,
+                      "non_purchase_rate": 0.6657477601654032,
+                      "extra_hits_per_100": 5.706409372846311
+                    },
+                    "DirectNP": {
+                      "selected_visits": 1451,
+                      "hits": 945,
+                      "non_purchase_rate": 0.6512749827705031,
+                      "extra_hits_per_100": 4.259131633356306
+                    }
+                  },
+                  "20": {
+                    "UnifExit": {
+                      "selected_visits": 2902,
+                      "hits": 1862,
+                      "non_purchase_rate": 0.6416264645072364,
+                      "extra_hits_per_100": 3.294279807029632
+                    },
+                    "IndepExit": {
+                      "selected_visits": 2902,
+                      "hits": 1893,
+                      "non_purchase_rate": 0.6523087525844246,
+                      "extra_hits_per_100": 4.36250861474845
+                    },
+                    "DirectNP": {
+                      "selected_visits": 2902,
+                      "hits": 1912,
+                      "non_purchase_rate": 0.658855961405927,
+                      "extra_hits_per_100": 5.01722949689869
+                    }
+                  }
+                },
+                "selected_overlap_counts": {
+                  "5": {
+                    "IndepExit vs UnifExit": 376,
+                    "DirectNP vs IndepExit": 93,
+                    "DirectNP vs UnifExit": 94
+                  },
+                  "10": {
+                    "IndepExit vs UnifExit": 823,
+                    "DirectNP vs IndepExit": 265,
+                    "DirectNP vs UnifExit": 298
+                  },
+                  "20": {
+                    "IndepExit vs UnifExit": 1834,
+                    "DirectNP vs IndepExit": 964,
+                    "DirectNP vs UnifExit": 904
+                  }
+                },
+                "paired_user_bootstrap": {
+                  "test_users": 8242,
+                  "resamples": 1000,
+                  "seed": 42,
+                  "non_purchase_rate_differences": {
+                    "5": {
+                      "IndepExit - UnifExit": {
+                        "difference": 0.0,
+                        "ci_95": [
+                          -0.03571921862667717,
+                          0.03830500534077914
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.011019283746556474,
+                        "ci_95": [
+                          -0.06336900042554142,
+                          0.0346308613492388
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.011019283746556474,
+                        "ci_95": [
+                          -0.0617305148555148,
+                          0.03967851315040717
+                        ]
+                      }
+                    },
+                    "10": {
+                      "IndepExit - UnifExit": {
+                        "difference": 0.005513439007580945,
+                        "ci_95": [
+                          -0.01867577746613263,
+                          0.028068780706938
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.01447277739490005,
+                        "ci_95": [
+                          -0.04748689921048995,
+                          0.017906471342763568
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.008959338387319105,
+                        "ci_95": [
+                          -0.0407815770050764,
+                          0.024360887329174997
+                        ]
+                      }
+                    },
+                    "20": {
+                      "IndepExit - UnifExit": {
+                        "difference": 0.010682288077188185,
+                        "ci_95": [
+                          -0.004103878116343435,
+                          0.025639430268178377
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": 0.006547208821502393,
+                        "ci_95": [
+                          -0.015166148810385138,
+                          0.02716092399019236
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": 0.017229496898690577,
+                        "ci_95": [
+                          -0.005135668680967995,
+                          0.03770923942451312
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "window_24h_non_purchase": {
+              "eligible_train_visits": 3091,
+              "eligible_test_visits": 14080,
+              "next_action": {
+                "baseline_rate": 0.5595880681818182,
+                "ranking": {
+                  "5": {
+                    "UnifExit": {
+                      "selected_visits": 704,
+                      "hits": 442,
+                      "non_purchase_rate": 0.6278409090909091,
+                      "extra_hits_per_100": 6.82528409090909
+                    },
+                    "IndepExit": {
+                      "selected_visits": 704,
+                      "hits": 436,
+                      "non_purchase_rate": 0.6193181818181818,
+                      "extra_hits_per_100": 5.97301136363636
+                    },
+                    "DirectNP": {
+                      "selected_visits": 704,
+                      "hits": 431,
+                      "non_purchase_rate": 0.6122159090909091,
+                      "extra_hits_per_100": 5.26278409090909
+                    }
+                  },
+                  "10": {
+                    "UnifExit": {
+                      "selected_visits": 1408,
+                      "hits": 862,
+                      "non_purchase_rate": 0.6122159090909091,
+                      "extra_hits_per_100": 5.26278409090909
+                    },
+                    "IndepExit": {
+                      "selected_visits": 1408,
+                      "hits": 874,
+                      "non_purchase_rate": 0.6207386363636364,
+                      "extra_hits_per_100": 6.115056818181818
+                    },
+                    "DirectNP": {
+                      "selected_visits": 1408,
+                      "hits": 840,
+                      "non_purchase_rate": 0.5965909090909091,
+                      "extra_hits_per_100": 3.7002840909090895
+                    }
+                  },
+                  "20": {
+                    "UnifExit": {
+                      "selected_visits": 2816,
+                      "hits": 1737,
+                      "non_purchase_rate": 0.6168323863636364,
+                      "extra_hits_per_100": 5.724431818181818
+                    },
+                    "IndepExit": {
+                      "selected_visits": 2816,
+                      "hits": 1708,
+                      "non_purchase_rate": 0.6065340909090909,
+                      "extra_hits_per_100": 4.694602272727277
+                    },
+                    "DirectNP": {
+                      "selected_visits": 2816,
+                      "hits": 1709,
+                      "non_purchase_rate": 0.6068892045454546,
+                      "extra_hits_per_100": 4.730113636363642
+                    }
+                  }
+                },
+                "selected_overlap_counts": {
+                  "5": {
+                    "IndepExit vs UnifExit": 294,
+                    "DirectNP vs IndepExit": 25,
+                    "DirectNP vs UnifExit": 144
+                  },
+                  "10": {
+                    "IndepExit vs UnifExit": 674,
+                    "DirectNP vs IndepExit": 177,
+                    "DirectNP vs UnifExit": 369
+                  },
+                  "20": {
+                    "IndepExit vs UnifExit": 1598,
+                    "DirectNP vs IndepExit": 831,
+                    "DirectNP vs UnifExit": 1130
+                  }
+                },
+                "paired_user_bootstrap": {
+                  "test_users": 8063,
+                  "resamples": 1000,
+                  "seed": 42,
+                  "non_purchase_rate_differences": {
+                    "5": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.008522727272727293,
+                        "ci_95": [
+                          -0.0426788254419834,
+                          0.03561380567443337
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.007102272727272707,
+                        "ci_95": [
+                          -0.06281234841802143,
+                          0.03765887739796314
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.015625,
+                        "ci_95": [
+                          -0.06358996433403027,
+                          0.03491987392949765
+                        ]
+                      }
+                    },
+                    "10": {
+                      "IndepExit - UnifExit": {
+                        "difference": 0.008522727272727293,
+                        "ci_95": [
+                          -0.018388204158335676,
+                          0.03385908127681484
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.024147727272727293,
+                        "ci_95": [
+                          -0.05917463341137317,
+                          0.010720266114920886
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.015625,
+                        "ci_95": [
+                          -0.05032249907695504,
+                          0.016422053396012742
+                        ]
+                      }
+                    },
+                    "20": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.010298295454545414,
+                        "ci_95": [
+                          -0.028343094673371764,
+                          0.006749288636295911
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": 0.00035511363636364646,
+                        "ci_95": [
+                          -0.021317616662336804,
+                          0.022964168746664522
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.009943181818181768,
+                        "ci_95": [
+                          -0.030226092627313624,
+                          0.011934900542495467
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "next_category": {
+                "baseline_rate": 0.5595880681818182,
+                "ranking": {
+                  "5": {
+                    "UnifExit": {
+                      "selected_visits": 704,
+                      "hits": 449,
+                      "non_purchase_rate": 0.6377840909090909,
+                      "extra_hits_per_100": 7.819602272727277
+                    },
+                    "IndepExit": {
+                      "selected_visits": 704,
+                      "hits": 436,
+                      "non_purchase_rate": 0.6193181818181818,
+                      "extra_hits_per_100": 5.97301136363636
+                    },
+                    "DirectNP": {
+                      "selected_visits": 704,
+                      "hits": 431,
+                      "non_purchase_rate": 0.6122159090909091,
+                      "extra_hits_per_100": 5.26278409090909
+                    }
+                  },
+                  "10": {
+                    "UnifExit": {
+                      "selected_visits": 1408,
+                      "hits": 884,
+                      "non_purchase_rate": 0.6278409090909091,
+                      "extra_hits_per_100": 6.82528409090909
+                    },
+                    "IndepExit": {
+                      "selected_visits": 1408,
+                      "hits": 874,
+                      "non_purchase_rate": 0.6207386363636364,
+                      "extra_hits_per_100": 6.115056818181818
+                    },
+                    "DirectNP": {
+                      "selected_visits": 1408,
+                      "hits": 840,
+                      "non_purchase_rate": 0.5965909090909091,
+                      "extra_hits_per_100": 3.7002840909090895
+                    }
+                  },
+                  "20": {
+                    "UnifExit": {
+                      "selected_visits": 2816,
+                      "hits": 1695,
+                      "non_purchase_rate": 0.6019176136363636,
+                      "extra_hits_per_100": 4.2329545454545485
+                    },
+                    "IndepExit": {
+                      "selected_visits": 2816,
+                      "hits": 1708,
+                      "non_purchase_rate": 0.6065340909090909,
+                      "extra_hits_per_100": 4.694602272727277
+                    },
+                    "DirectNP": {
+                      "selected_visits": 2816,
+                      "hits": 1709,
+                      "non_purchase_rate": 0.6068892045454546,
+                      "extra_hits_per_100": 4.730113636363642
+                    }
+                  }
+                },
+                "selected_overlap_counts": {
+                  "5": {
+                    "IndepExit vs UnifExit": 366,
+                    "DirectNP vs IndepExit": 25,
+                    "DirectNP vs UnifExit": 42
+                  },
+                  "10": {
+                    "IndepExit vs UnifExit": 800,
+                    "DirectNP vs IndepExit": 177,
+                    "DirectNP vs UnifExit": 209
+                  },
+                  "20": {
+                    "IndepExit vs UnifExit": 1771,
+                    "DirectNP vs IndepExit": 831,
+                    "DirectNP vs UnifExit": 774
+                  }
+                },
+                "paired_user_bootstrap": {
+                  "test_users": 8063,
+                  "resamples": 1000,
+                  "seed": 42,
+                  "non_purchase_rate_differences": {
+                    "5": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.01846590909090917,
+                        "ci_95": [
+                          -0.05135888032424559,
+                          0.02401556886949391
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.007102272727272707,
+                        "ci_95": [
+                          -0.06281234841802143,
+                          0.03765887739796314
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.02556818181818188,
+                        "ci_95": [
+                          -0.07824101190974261,
+                          0.028223987188189775
+                        ]
+                      }
+                    },
+                    "10": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.007102272727272707,
+                        "ci_95": [
+                          -0.030459235410562623,
+                          0.01874560652487383
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.024147727272727293,
+                        "ci_95": [
+                          -0.05917463341137317,
+                          0.010720266114920886
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.03125,
+                        "ci_95": [
+                          -0.06477214807519513,
+                          0.0043220946915351055
+                        ]
+                      }
+                    },
+                    "20": {
+                      "IndepExit - UnifExit": {
+                        "difference": 0.004616477272727293,
+                        "ci_95": [
+                          -0.012059651408155611,
+                          0.02060489078564965
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": 0.00035511363636364646,
+                        "ci_95": [
+                          -0.021317616662336804,
+                          0.022964168746664522
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": 0.004971590909090939,
+                        "ci_95": [
+                          -0.01672137107432795,
+                          0.027421526239299714
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "30": {
+      "exclusions": {
+        "sessions_before_exclusion": 187418,
+        "dropped": {
+          "split_boundary": {
+            "sessions": 0,
+            "interactions": 0
+          },
+          "left_edge": {
+            "sessions": 3,
+            "interactions": 10
+          },
+          "right_edge": {
+            "sessions": 12,
+            "interactions": 58
+          },
+          "any_reason": {
+            "sessions": 15,
+            "interactions": 68
+          }
+        }
+      },
+      "features": [
+        "category",
+        "price",
+        "interaction_count",
+        "repeat_views",
+        "category_switches",
+        "has_view",
+        "has_cart",
+        "has_purchase",
+        "seconds_since_previous",
+        "cumulative_cart_count"
+      ],
+      "category_vocab": {
+        "electronics": 1,
+        "appliances": 2,
+        "computers": 3,
+        "apparel": 4,
+        "auto": 5,
+        "furniture": 6,
+        "construction": 7,
+        "kids": 8,
+        "accessories": 9,
+        "sport": 10,
+        "unknown": 11,
+        "multi_category": 12,
+        "other": 13
+      },
+      "prefix_audit": {
+        "sampled_interactions": 500,
+        "exact_matches": 500,
+        "seed": 42
+      },
+      "cart_cohorts": {
+        "train": {
+          "eligible_visits": 3337,
+          "window_24h_excluded_visits": 185,
+          "continue_no_order_visits": 1291,
+          "continue_no_order_rate": 0.8088972431077694,
+          "targets": {
+            "visit_non_purchase": {
+              "visits": 3337,
+              "non_purchase_visits": 1596,
+              "baseline_rate": 0.47827389871141746
+            },
+            "window_24h_non_purchase": {
+              "visits": 3152,
+              "non_purchase_visits": 1353,
+              "baseline_rate": 0.429251269035533
+            }
+          }
+        },
+        "validation": {
+          "eligible_visits": 1572,
+          "window_24h_excluded_visits": 96,
+          "continue_no_order_visits": 619,
+          "continue_no_order_rate": 0.8028534370946823,
+          "targets": {
+            "visit_non_purchase": {
+              "visits": 1572,
+              "non_purchase_visits": 771,
+              "baseline_rate": 0.4904580152671756
+            },
+            "window_24h_non_purchase": {
+              "visits": 1476,
+              "non_purchase_visits": 665,
+              "baseline_rate": 0.4505420054200542
+            }
+          }
+        },
+        "test": {
+          "eligible_visits": 15014,
+          "window_24h_excluded_visits": 440,
+          "continue_no_order_visits": 7411,
+          "continue_no_order_rate": 0.803099263112267,
+          "targets": {
+            "visit_non_purchase": {
+              "visits": 15014,
+              "non_purchase_visits": 9228,
+              "baseline_rate": 0.6146263487411749
+            },
+            "window_24h_non_purchase": {
+              "visits": 14574,
+              "non_purchase_visits": 8114,
+              "baseline_rate": 0.5567448881569919
+            }
+          }
+        }
+      },
+      "splits": {
+        "train": {
+          "visits": 53500,
+          "interactions": 289835,
+          "users": 23078,
+          "end_inclusive_utc": "2019-10-21T23:59:59+00:00",
+          "next_action_counts": {
+            "Exit": 53500,
+            "view": 225230,
+            "cart": 6051,
+            "purchase": 5054
+          }
+        },
+        "validation": {
+          "visits": 24387,
+          "interactions": 130308,
+          "users": 13698,
+          "end_inclusive_utc": "2019-10-31T23:59:59+00:00",
+          "next_action_counts": {
+            "Exit": 24387,
+            "view": 101128,
+            "cart": 2654,
+            "purchase": 2139
+          }
+        },
+        "test": {
+          "visits": 109516,
+          "interactions": 672551,
+          "users": 36962,
+          "end_inclusive_utc": "2019-11-30T23:59:59+00:00",
+          "next_action_counts": {
+            "Exit": 109516,
+            "view": 525427,
+            "cart": 28950,
+            "purchase": 8658
+          }
+        }
+      },
+      "weights": {
+        "unweighted": {
+          "test_exit_ap": {
+            "IndepExit": 0.2724592416541929,
+            "next_action": 0.2719425072242738,
+            "next_category": 0.26526065573648905
+          },
+          "first_cart": {
+            "visit_non_purchase": {
+              "eligible_train_visits": 3337,
+              "eligible_test_visits": 15014,
+              "next_action": {
+                "baseline_rate": 0.6146263487411749,
+                "ranking": {
+                  "5": {
+                    "UnifExit": {
+                      "selected_visits": 751,
+                      "hits": 512,
+                      "non_purchase_rate": 0.681757656458056,
+                      "extra_hits_per_100": 6.713130771688103
+                    },
+                    "IndepExit": {
+                      "selected_visits": 751,
+                      "hits": 519,
+                      "non_purchase_rate": 0.6910785619174434,
+                      "extra_hits_per_100": 7.645221317626849
+                    },
+                    "DirectNP": {
+                      "selected_visits": 751,
+                      "hits": 507,
+                      "non_purchase_rate": 0.6750998668442078,
+                      "extra_hits_per_100": 6.047351810303281
+                    }
+                  },
+                  "10": {
+                    "UnifExit": {
+                      "selected_visits": 1502,
+                      "hits": 1007,
+                      "non_purchase_rate": 0.670439414114514,
+                      "extra_hits_per_100": 5.581306537333908
+                    },
+                    "IndepExit": {
+                      "selected_visits": 1502,
+                      "hits": 1014,
+                      "non_purchase_rate": 0.6750998668442078,
+                      "extra_hits_per_100": 6.047351810303281
+                    },
+                    "DirectNP": {
+                      "selected_visits": 1502,
+                      "hits": 997,
+                      "non_purchase_rate": 0.6637816245006658,
+                      "extra_hits_per_100": 4.915527575949086
+                    }
+                  },
+                  "20": {
+                    "UnifExit": {
+                      "selected_visits": 3003,
+                      "hits": 2002,
+                      "non_purchase_rate": 0.6666666666666666,
+                      "extra_hits_per_100": 5.204031792549168
+                    },
+                    "IndepExit": {
+                      "selected_visits": 3003,
+                      "hits": 1995,
+                      "non_purchase_rate": 0.6643356643356644,
+                      "extra_hits_per_100": 4.970931559448943
+                    },
+                    "DirectNP": {
+                      "selected_visits": 3003,
+                      "hits": 1967,
+                      "non_purchase_rate": 0.655011655011655,
+                      "extra_hits_per_100": 4.03853062704801
+                    }
+                  }
+                },
+                "selected_overlap_counts": {
+                  "5": {
+                    "IndepExit vs UnifExit": 482,
+                    "DirectNP vs IndepExit": 75,
+                    "DirectNP vs UnifExit": 99
+                  },
+                  "10": {
+                    "IndepExit vs UnifExit": 978,
+                    "DirectNP vs IndepExit": 255,
+                    "DirectNP vs UnifExit": 375
+                  },
+                  "20": {
+                    "IndepExit vs UnifExit": 2325,
+                    "DirectNP vs IndepExit": 1012,
+                    "DirectNP vs UnifExit": 1113
+                  }
+                },
+                "paired_user_bootstrap": {
+                  "test_users": 8245,
+                  "resamples": 1000,
+                  "seed": 42,
+                  "non_purchase_rate_differences": {
+                    "5": {
+                      "IndepExit - UnifExit": {
+                        "difference": 0.009320905459387463,
+                        "ci_95": [
+                          -0.019583526991374174,
+                          0.041942467230294676
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.015978695073235683,
+                        "ci_95": [
+                          -0.061251664447403376,
+                          0.03329340442105759
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.0066577896138482195,
+                        "ci_95": [
+                          -0.047748532648569306,
+                          0.04178025298169583
+                        ]
+                      }
+                    },
+                    "10": {
+                      "IndepExit - UnifExit": {
+                        "difference": 0.0046604527296937315,
+                        "ci_95": [
+                          -0.016656118513830417,
+                          0.024899941006701242
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.011318242343541951,
+                        "ci_95": [
+                          -0.04213506664049561,
+                          0.02081856823266225
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.0066577896138482195,
+                        "ci_95": [
+                          -0.03612832247843685,
+                          0.023117248365865754
+                        ]
+                      }
+                    },
+                    "20": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.002331002331002252,
+                        "ci_95": [
+                          -0.013848001597037016,
+                          0.009177653354173617
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.009324009324009341,
+                        "ci_95": [
+                          -0.03070499589299059,
+                          0.01126828131844177
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.011655011655011593,
+                        "ci_95": [
+                          -0.03257075736482851,
+                          0.009067652598854616
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "next_category": {
+                "baseline_rate": 0.6146263487411749,
+                "ranking": {
+                  "5": {
+                    "UnifExit": {
+                      "selected_visits": 751,
+                      "hits": 505,
+                      "non_purchase_rate": 0.6724367509986684,
+                      "extra_hits_per_100": 5.781040225749345
+                    },
+                    "IndepExit": {
+                      "selected_visits": 751,
+                      "hits": 519,
+                      "non_purchase_rate": 0.6910785619174434,
+                      "extra_hits_per_100": 7.645221317626849
+                    },
+                    "DirectNP": {
+                      "selected_visits": 751,
+                      "hits": 507,
+                      "non_purchase_rate": 0.6750998668442078,
+                      "extra_hits_per_100": 6.047351810303281
+                    }
+                  },
+                  "10": {
+                    "UnifExit": {
+                      "selected_visits": 1502,
+                      "hits": 1018,
+                      "non_purchase_rate": 0.677762982689747,
+                      "extra_hits_per_100": 6.313663394857205
+                    },
+                    "IndepExit": {
+                      "selected_visits": 1502,
+                      "hits": 1014,
+                      "non_purchase_rate": 0.6750998668442078,
+                      "extra_hits_per_100": 6.047351810303281
+                    },
+                    "DirectNP": {
+                      "selected_visits": 1502,
+                      "hits": 997,
+                      "non_purchase_rate": 0.6637816245006658,
+                      "extra_hits_per_100": 4.915527575949086
+                    }
+                  },
+                  "20": {
+                    "UnifExit": {
+                      "selected_visits": 3003,
+                      "hits": 2016,
+                      "non_purchase_rate": 0.6713286713286714,
+                      "extra_hits_per_100": 5.670232258749641
+                    },
+                    "IndepExit": {
+                      "selected_visits": 3003,
+                      "hits": 1995,
+                      "non_purchase_rate": 0.6643356643356644,
+                      "extra_hits_per_100": 4.970931559448943
+                    },
+                    "DirectNP": {
+                      "selected_visits": 3003,
+                      "hits": 1967,
+                      "non_purchase_rate": 0.655011655011655,
+                      "extra_hits_per_100": 4.03853062704801
+                    }
+                  }
+                },
+                "selected_overlap_counts": {
+                  "5": {
+                    "IndepExit vs UnifExit": 211,
+                    "DirectNP vs IndepExit": 75,
+                    "DirectNP vs UnifExit": 73
+                  },
+                  "10": {
+                    "IndepExit vs UnifExit": 651,
+                    "DirectNP vs IndepExit": 255,
+                    "DirectNP vs UnifExit": 254
+                  },
+                  "20": {
+                    "IndepExit vs UnifExit": 1771,
+                    "DirectNP vs IndepExit": 1012,
+                    "DirectNP vs UnifExit": 966
+                  }
+                },
+                "paired_user_bootstrap": {
+                  "test_users": 8245,
+                  "resamples": 1000,
+                  "seed": 42,
+                  "non_purchase_rate_differences": {
+                    "5": {
+                      "IndepExit - UnifExit": {
+                        "difference": 0.018641810918775037,
+                        "ci_95": [
+                          -0.023937765957446802,
+                          0.060260913785010126
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.015978695073235683,
+                        "ci_95": [
+                          -0.061251664447403376,
+                          0.03329340442105759
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": 0.0026631158455393544,
+                        "ci_95": [
+                          -0.046128698607365806,
+                          0.049144997549907275
+                        ]
+                      }
+                    },
+                    "10": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.0026631158455392434,
+                        "ci_95": [
+                          -0.02794738063979001,
+                          0.0234979226589965
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.011318242343541951,
+                        "ci_95": [
+                          -0.04213506664049561,
+                          0.02081856823266225
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.013981358189081194,
+                        "ci_95": [
+                          -0.04768844007410425,
+                          0.020753225195841454
+                        ]
+                      }
+                    },
+                    "20": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.006993006993006978,
+                        "ci_95": [
+                          -0.02314162056784854,
+                          0.009195553389916991
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.009324009324009341,
+                        "ci_95": [
+                          -0.03070499589299059,
+                          0.01126828131844177
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.01631701631701632,
+                        "ci_95": [
+                          -0.037307035106122634,
+                          0.004068827453864005
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "window_24h_non_purchase": {
+              "eligible_train_visits": 3152,
+              "eligible_test_visits": 14574,
+              "next_action": {
+                "baseline_rate": 0.5567448881569919,
+                "ranking": {
+                  "5": {
+                    "UnifExit": {
+                      "selected_visits": 729,
+                      "hits": 451,
+                      "non_purchase_rate": 0.6186556927297668,
+                      "extra_hits_per_100": 6.191080457277498
+                    },
+                    "IndepExit": {
+                      "selected_visits": 729,
+                      "hits": 448,
+                      "non_purchase_rate": 0.6145404663923183,
+                      "extra_hits_per_100": 5.7795578235326435
+                    },
+                    "DirectNP": {
+                      "selected_visits": 729,
+                      "hits": 450,
+                      "non_purchase_rate": 0.6172839506172839,
+                      "extra_hits_per_100": 6.0539062460292055
+                    }
+                  },
+                  "10": {
+                    "UnifExit": {
+                      "selected_visits": 1458,
+                      "hits": 887,
+                      "non_purchase_rate": 0.6083676268861454,
+                      "extra_hits_per_100": 5.162273872915357
+                    },
+                    "IndepExit": {
+                      "selected_visits": 1458,
+                      "hits": 898,
+                      "non_purchase_rate": 0.6159122085048011,
+                      "extra_hits_per_100": 5.9167320347809245
+                    },
+                    "DirectNP": {
+                      "selected_visits": 1458,
+                      "hits": 898,
+                      "non_purchase_rate": 0.6159122085048011,
+                      "extra_hits_per_100": 5.9167320347809245
+                    }
+                  },
+                  "20": {
+                    "UnifExit": {
+                      "selected_visits": 2915,
+                      "hits": 1775,
+                      "non_purchase_rate": 0.6089193825042881,
+                      "extra_hits_per_100": 5.217449434729627
+                    },
+                    "IndepExit": {
+                      "selected_visits": 2915,
+                      "hits": 1766,
+                      "non_purchase_rate": 0.6058319039451114,
+                      "extra_hits_per_100": 4.908701578811958
+                    },
+                    "DirectNP": {
+                      "selected_visits": 2915,
+                      "hits": 1770,
+                      "non_purchase_rate": 0.6072041166380789,
+                      "extra_hits_per_100": 5.045922848108708
+                    }
+                  }
+                },
+                "selected_overlap_counts": {
+                  "5": {
+                    "IndepExit vs UnifExit": 468,
+                    "DirectNP vs IndepExit": 46,
+                    "DirectNP vs UnifExit": 52
+                  },
+                  "10": {
+                    "IndepExit vs UnifExit": 955,
+                    "DirectNP vs IndepExit": 188,
+                    "DirectNP vs UnifExit": 242
+                  },
+                  "20": {
+                    "IndepExit vs UnifExit": 2262,
+                    "DirectNP vs IndepExit": 863,
+                    "DirectNP vs UnifExit": 939
+                  }
+                },
+                "paired_user_bootstrap": {
+                  "test_users": 8065,
+                  "resamples": 1000,
+                  "seed": 42,
+                  "non_purchase_rate_differences": {
+                    "5": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.004115226337448541,
+                        "ci_95": [
+                          -0.035670214275578246,
+                          0.029790852511217183
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": 0.00274348422496562,
+                        "ci_95": [
+                          -0.04546528033370145,
+                          0.04788290088741019
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.001371742112482921,
+                        "ci_95": [
+                          -0.04827752905315308,
+                          0.046648908013592276
+                        ]
+                      }
+                    },
+                    "10": {
+                      "IndepExit - UnifExit": {
+                        "difference": 0.007544581618655677,
+                        "ci_95": [
+                          -0.01213164453423075,
+                          0.02961637025706588
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": 0.0,
+                        "ci_95": [
+                          -0.03470635995683706,
+                          0.03412577798937804
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": 0.007544581618655677,
+                        "ci_95": [
+                          -0.0215926382944834,
+                          0.04135373246421397
+                        ]
+                      }
+                    },
+                    "20": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.003087478559176682,
+                        "ci_95": [
+                          -0.015632828944048077,
+                          0.009000052693516855
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": 0.0013722126929675005,
+                        "ci_95": [
+                          -0.019781773896638308,
+                          0.022576606760892258
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.0017152658662091813,
+                        "ci_95": [
+                          -0.022649476992337405,
+                          0.018552728410619994
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "next_category": {
+                "baseline_rate": 0.5567448881569919,
+                "ranking": {
+                  "5": {
+                    "UnifExit": {
+                      "selected_visits": 729,
+                      "hits": 450,
+                      "non_purchase_rate": 0.6172839506172839,
+                      "extra_hits_per_100": 6.0539062460292055
+                    },
+                    "IndepExit": {
+                      "selected_visits": 729,
+                      "hits": 448,
+                      "non_purchase_rate": 0.6145404663923183,
+                      "extra_hits_per_100": 5.7795578235326435
+                    },
+                    "DirectNP": {
+                      "selected_visits": 729,
+                      "hits": 450,
+                      "non_purchase_rate": 0.6172839506172839,
+                      "extra_hits_per_100": 6.0539062460292055
+                    }
+                  },
+                  "10": {
+                    "UnifExit": {
+                      "selected_visits": 1458,
+                      "hits": 891,
+                      "non_purchase_rate": 0.6111111111111112,
+                      "extra_hits_per_100": 5.43662229541193
+                    },
+                    "IndepExit": {
+                      "selected_visits": 1458,
+                      "hits": 898,
+                      "non_purchase_rate": 0.6159122085048011,
+                      "extra_hits_per_100": 5.9167320347809245
+                    },
+                    "DirectNP": {
+                      "selected_visits": 1458,
+                      "hits": 898,
+                      "non_purchase_rate": 0.6159122085048011,
+                      "extra_hits_per_100": 5.9167320347809245
+                    }
+                  },
+                  "20": {
+                    "UnifExit": {
+                      "selected_visits": 2915,
+                      "hits": 1779,
+                      "non_purchase_rate": 0.6102915951972556,
+                      "extra_hits_per_100": 5.354670704026376
+                    },
+                    "IndepExit": {
+                      "selected_visits": 2915,
+                      "hits": 1766,
+                      "non_purchase_rate": 0.6058319039451114,
+                      "extra_hits_per_100": 4.908701578811958
+                    },
+                    "DirectNP": {
+                      "selected_visits": 2915,
+                      "hits": 1770,
+                      "non_purchase_rate": 0.6072041166380789,
+                      "extra_hits_per_100": 5.045922848108708
+                    }
+                  }
+                },
+                "selected_overlap_counts": {
+                  "5": {
+                    "IndepExit vs UnifExit": 207,
+                    "DirectNP vs IndepExit": 46,
+                    "DirectNP vs UnifExit": 72
+                  },
+                  "10": {
+                    "IndepExit vs UnifExit": 637,
+                    "DirectNP vs IndepExit": 188,
+                    "DirectNP vs UnifExit": 235
+                  },
+                  "20": {
+                    "IndepExit vs UnifExit": 1717,
+                    "DirectNP vs IndepExit": 863,
+                    "DirectNP vs UnifExit": 831
+                  }
+                },
+                "paired_user_bootstrap": {
+                  "test_users": 8065,
+                  "resamples": 1000,
+                  "seed": 42,
+                  "non_purchase_rate_differences": {
+                    "5": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.00274348422496562,
+                        "ci_95": [
+                          -0.04476187523254369,
+                          0.04823532238188383
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": 0.00274348422496562,
+                        "ci_95": [
+                          -0.04546528033370145,
+                          0.04788290088741019
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": 0.0,
+                        "ci_95": [
+                          -0.04661619306388923,
+                          0.05401755633750097
+                        ]
+                      }
+                    },
+                    "10": {
+                      "IndepExit - UnifExit": {
+                        "difference": 0.004801097393689946,
+                        "ci_95": [
+                          -0.023062007821996793,
+                          0.035160454656443144
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": 0.0,
+                        "ci_95": [
+                          -0.03470635995683706,
+                          0.03412577798937804
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": 0.004801097393689946,
+                        "ci_95": [
+                          -0.027567670334371006,
+                          0.039430077999212804
+                        ]
+                      }
+                    },
+                    "20": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.004459691252144182,
+                        "ci_95": [
+                          -0.02107565979931717,
+                          0.014757109821296185
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": 0.0013722126929675005,
+                        "ci_95": [
+                          -0.019781773896638308,
+                          0.022576606760892258
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.003087478559176682,
+                        "ci_95": [
+                          -0.023958834642012806,
+                          0.019161365927768098
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "balanced": {
+          "test_exit_ap": {
+            "IndepExit": 0.27247225349666876,
+            "next_action": 0.2383246460488336,
+            "next_category": 0.24801471136547218
+          },
+          "first_cart": {
+            "visit_non_purchase": {
+              "eligible_train_visits": 3337,
+              "eligible_test_visits": 15014,
+              "next_action": {
+                "baseline_rate": 0.6146263487411749,
+                "ranking": {
+                  "5": {
+                    "UnifExit": {
+                      "selected_visits": 751,
+                      "hits": 524,
+                      "non_purchase_rate": 0.6977363515312917,
+                      "extra_hits_per_100": 8.31100027901167
+                    },
+                    "IndepExit": {
+                      "selected_visits": 751,
+                      "hits": 518,
+                      "non_purchase_rate": 0.6897470039946738,
+                      "extra_hits_per_100": 7.512065525349887
+                    },
+                    "DirectNP": {
+                      "selected_visits": 751,
+                      "hits": 507,
+                      "non_purchase_rate": 0.6750998668442078,
+                      "extra_hits_per_100": 6.047351810303281
+                    }
+                  },
+                  "10": {
+                    "UnifExit": {
+                      "selected_visits": 1502,
+                      "hits": 1021,
+                      "non_purchase_rate": 0.6797603195739015,
+                      "extra_hits_per_100": 6.513397083272654
+                    },
+                    "IndepExit": {
+                      "selected_visits": 1502,
+                      "hits": 1016,
+                      "non_purchase_rate": 0.6764314247669774,
+                      "extra_hits_per_100": 6.180507602580243
+                    },
+                    "DirectNP": {
+                      "selected_visits": 1502,
+                      "hits": 1011,
+                      "non_purchase_rate": 0.6731025299600533,
+                      "extra_hits_per_100": 5.847618121887832
+                    }
+                  },
+                  "20": {
+                    "UnifExit": {
+                      "selected_visits": 3003,
+                      "hits": 1998,
+                      "non_purchase_rate": 0.6653346653346653,
+                      "extra_hits_per_100": 5.0708316593490395
+                    },
+                    "IndepExit": {
+                      "selected_visits": 3003,
+                      "hits": 1973,
+                      "non_purchase_rate": 0.657009657009657,
+                      "extra_hits_per_100": 4.238330826848202
+                    },
+                    "DirectNP": {
+                      "selected_visits": 3003,
+                      "hits": 1981,
+                      "non_purchase_rate": 0.6596736596736597,
+                      "extra_hits_per_100": 4.504731093248471
+                    }
+                  }
+                },
+                "selected_overlap_counts": {
+                  "5": {
+                    "IndepExit vs UnifExit": 289,
+                    "DirectNP vs IndepExit": 50,
+                    "DirectNP vs UnifExit": 168
+                  },
+                  "10": {
+                    "IndepExit vs UnifExit": 716,
+                    "DirectNP vs IndepExit": 235,
+                    "DirectNP vs UnifExit": 461
+                  },
+                  "20": {
+                    "IndepExit vs UnifExit": 1761,
+                    "DirectNP vs IndepExit": 949,
+                    "DirectNP vs UnifExit": 1267
+                  }
+                },
+                "paired_user_bootstrap": {
+                  "test_users": 8245,
+                  "resamples": 1000,
+                  "seed": 42,
+                  "non_purchase_rate_differences": {
+                    "5": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.007989347536617841,
+                        "ci_95": [
+                          -0.04521578014184389,
+                          0.02880150989791261
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.01464713715046606,
+                        "ci_95": [
+                          -0.06109508632138119,
+                          0.03413670049265232
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.022636484687083902,
+                        "ci_95": [
+                          -0.0647644034863322,
+                          0.021471475449211776
+                        ]
+                      }
+                    },
+                    "10": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.0033288948069241098,
+                        "ci_95": [
+                          -0.028628495339547255,
+                          0.026525334271639618
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.0033288948069241098,
+                        "ci_95": [
+                          -0.03738945834589489,
+                          0.028591910331384012
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.0066577896138482195,
+                        "ci_95": [
+                          -0.034142352622651854,
+                          0.02515141454362353
+                        ]
+                      }
+                    },
+                    "20": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.008325008325008376,
+                        "ci_95": [
+                          -0.025311124355053956,
+                          0.005949232813160704
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": 0.002664002664002685,
+                        "ci_95": [
+                          -0.01945249182998223,
+                          0.02295343732924536
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.005661005661005691,
+                        "ci_95": [
+                          -0.025676521680277904,
+                          0.011502375510883327
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "next_category": {
+                "baseline_rate": 0.6146263487411749,
+                "ranking": {
+                  "5": {
+                    "UnifExit": {
+                      "selected_visits": 751,
+                      "hits": 508,
+                      "non_purchase_rate": 0.6764314247669774,
+                      "extra_hits_per_100": 6.180507602580243
+                    },
+                    "IndepExit": {
+                      "selected_visits": 751,
+                      "hits": 518,
+                      "non_purchase_rate": 0.6897470039946738,
+                      "extra_hits_per_100": 7.512065525349887
+                    },
+                    "DirectNP": {
+                      "selected_visits": 751,
+                      "hits": 507,
+                      "non_purchase_rate": 0.6750998668442078,
+                      "extra_hits_per_100": 6.047351810303281
+                    }
+                  },
+                  "10": {
+                    "UnifExit": {
+                      "selected_visits": 1502,
+                      "hits": 998,
+                      "non_purchase_rate": 0.6644474034620506,
+                      "extra_hits_per_100": 4.982105472087561
+                    },
+                    "IndepExit": {
+                      "selected_visits": 1502,
+                      "hits": 1016,
+                      "non_purchase_rate": 0.6764314247669774,
+                      "extra_hits_per_100": 6.180507602580243
+                    },
+                    "DirectNP": {
+                      "selected_visits": 1502,
+                      "hits": 1011,
+                      "non_purchase_rate": 0.6731025299600533,
+                      "extra_hits_per_100": 5.847618121887832
+                    }
+                  },
+                  "20": {
+                    "UnifExit": {
+                      "selected_visits": 3003,
+                      "hits": 1930,
+                      "non_purchase_rate": 0.6426906426906427,
+                      "extra_hits_per_100": 2.8064293949467745
+                    },
+                    "IndepExit": {
+                      "selected_visits": 3003,
+                      "hits": 1973,
+                      "non_purchase_rate": 0.657009657009657,
+                      "extra_hits_per_100": 4.238330826848202
+                    },
+                    "DirectNP": {
+                      "selected_visits": 3003,
+                      "hits": 1981,
+                      "non_purchase_rate": 0.6596736596736597,
+                      "extra_hits_per_100": 4.504731093248471
+                    }
+                  }
+                },
+                "selected_overlap_counts": {
+                  "5": {
+                    "IndepExit vs UnifExit": 270,
+                    "DirectNP vs IndepExit": 50,
+                    "DirectNP vs UnifExit": 70
+                  },
+                  "10": {
+                    "IndepExit vs UnifExit": 793,
+                    "DirectNP vs IndepExit": 235,
+                    "DirectNP vs UnifExit": 233
+                  },
+                  "20": {
+                    "IndepExit vs UnifExit": 1837,
+                    "DirectNP vs IndepExit": 949,
+                    "DirectNP vs UnifExit": 806
+                  }
+                },
+                "paired_user_bootstrap": {
+                  "test_users": 8245,
+                  "resamples": 1000,
+                  "seed": 42,
+                  "non_purchase_rate_differences": {
+                    "5": {
+                      "IndepExit - UnifExit": {
+                        "difference": 0.013315579227696439,
+                        "ci_95": [
+                          -0.024260399213229488,
+                          0.052280750389511986
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.01464713715046606,
+                        "ci_95": [
+                          -0.06109508632138119,
+                          0.03413670049265232
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.0013315579227696217,
+                        "ci_95": [
+                          -0.04692321311143713,
+                          0.04883562785485295
+                        ]
+                      }
+                    },
+                    "10": {
+                      "IndepExit - UnifExit": {
+                        "difference": 0.011984021304926817,
+                        "ci_95": [
+                          -0.011273583825617084,
+                          0.03531287540589743
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.0033288948069241098,
+                        "ci_95": [
+                          -0.03738945834589489,
+                          0.028591910331384012
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": 0.008655126498002708,
+                        "ci_95": [
+                          -0.025796650055371004,
+                          0.04272864601941865
+                        ]
+                      }
+                    },
+                    "20": {
+                      "IndepExit - UnifExit": {
+                        "difference": 0.014319014319014278,
+                        "ci_95": [
+                          -0.00033727381949044677,
+                          0.03078430686025945
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": 0.002664002664002685,
+                        "ci_95": [
+                          -0.01945249182998223,
+                          0.02295343732924536
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": 0.016983016983016963,
+                        "ci_95": [
+                          -0.0050024644680217775,
+                          0.03921200072243901
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "window_24h_non_purchase": {
+              "eligible_train_visits": 3152,
+              "eligible_test_visits": 14574,
+              "next_action": {
+                "baseline_rate": 0.5567448881569919,
+                "ranking": {
+                  "5": {
+                    "UnifExit": {
+                      "selected_visits": 729,
+                      "hits": 463,
+                      "non_purchase_rate": 0.635116598079561,
+                      "extra_hits_per_100": 7.837170992256914
+                    },
+                    "IndepExit": {
+                      "selected_visits": 729,
+                      "hits": 461,
+                      "non_purchase_rate": 0.6323731138545954,
+                      "extra_hits_per_100": 7.562822569760352
+                    },
+                    "DirectNP": {
+                      "selected_visits": 729,
+                      "hits": 451,
+                      "non_purchase_rate": 0.6186556927297668,
+                      "extra_hits_per_100": 6.191080457277498
+                    }
+                  },
+                  "10": {
+                    "UnifExit": {
+                      "selected_visits": 1458,
+                      "hits": 900,
+                      "non_purchase_rate": 0.6172839506172839,
+                      "extra_hits_per_100": 6.0539062460292055
+                    },
+                    "IndepExit": {
+                      "selected_visits": 1458,
+                      "hits": 894,
+                      "non_purchase_rate": 0.6131687242798354,
+                      "extra_hits_per_100": 5.642383612284352
+                    },
+                    "DirectNP": {
+                      "selected_visits": 1458,
+                      "hits": 892,
+                      "non_purchase_rate": 0.6117969821673526,
+                      "extra_hits_per_100": 5.505209401036071
+                    }
+                  },
+                  "20": {
+                    "UnifExit": {
+                      "selected_visits": 2915,
+                      "hits": 1769,
+                      "non_purchase_rate": 0.606861063464837,
+                      "extra_hits_per_100": 5.011617530784518
+                    },
+                    "IndepExit": {
+                      "selected_visits": 2915,
+                      "hits": 1752,
+                      "non_purchase_rate": 0.6010291595197256,
+                      "extra_hits_per_100": 4.428427136273372
+                    },
+                    "DirectNP": {
+                      "selected_visits": 2915,
+                      "hits": 1784,
+                      "non_purchase_rate": 0.6120068610634648,
+                      "extra_hits_per_100": 5.5261972906472945
+                    }
+                  }
+                },
+                "selected_overlap_counts": {
+                  "5": {
+                    "IndepExit vs UnifExit": 280,
+                    "DirectNP vs IndepExit": 38,
+                    "DirectNP vs UnifExit": 129
+                  },
+                  "10": {
+                    "IndepExit vs UnifExit": 698,
+                    "DirectNP vs IndepExit": 215,
+                    "DirectNP vs UnifExit": 374
+                  },
+                  "20": {
+                    "IndepExit vs UnifExit": 1711,
+                    "DirectNP vs IndepExit": 898,
+                    "DirectNP vs UnifExit": 1131
+                  }
+                },
+                "paired_user_bootstrap": {
+                  "test_users": 8065,
+                  "resamples": 1000,
+                  "seed": 42,
+                  "non_purchase_rate_differences": {
+                    "5": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.00274348422496562,
+                        "ci_95": [
+                          -0.041328037361781984,
+                          0.03561888454011738
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.013717421124828544,
+                        "ci_95": [
+                          -0.06165469654114213,
+                          0.03572046038332343
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.016460905349794164,
+                        "ci_95": [
+                          -0.061320534030002656,
+                          0.03125106292517007
+                        ]
+                      }
+                    },
+                    "10": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.004115226337448541,
+                        "ci_95": [
+                          -0.030035156149760003,
+                          0.02327292879616244
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.00137174211248281,
+                        "ci_95": [
+                          -0.03577475859282247,
+                          0.031597222222222214
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.005486968449931351,
+                        "ci_95": [
+                          -0.03708791208791207,
+                          0.027355306547202172
+                        ]
+                      }
+                    },
+                    "20": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.005831903945111461,
+                        "ci_95": [
+                          -0.023826927769280755,
+                          0.0102873907750479
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": 0.010977701543739227,
+                        "ci_95": [
+                          -0.010329796843810454,
+                          0.033593911117664105
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": 0.005145797598627766,
+                        "ci_95": [
+                          -0.014812646251796591,
+                          0.025298995208633712
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "next_category": {
+                "baseline_rate": 0.5567448881569919,
+                "ranking": {
+                  "5": {
+                    "UnifExit": {
+                      "selected_visits": 729,
+                      "hits": 464,
+                      "non_purchase_rate": 0.6364883401920439,
+                      "extra_hits_per_100": 7.974345203505207
+                    },
+                    "IndepExit": {
+                      "selected_visits": 729,
+                      "hits": 461,
+                      "non_purchase_rate": 0.6323731138545954,
+                      "extra_hits_per_100": 7.562822569760352
+                    },
+                    "DirectNP": {
+                      "selected_visits": 729,
+                      "hits": 451,
+                      "non_purchase_rate": 0.6186556927297668,
+                      "extra_hits_per_100": 6.191080457277498
+                    }
+                  },
+                  "10": {
+                    "UnifExit": {
+                      "selected_visits": 1458,
+                      "hits": 900,
+                      "non_purchase_rate": 0.6172839506172839,
+                      "extra_hits_per_100": 6.0539062460292055
+                    },
+                    "IndepExit": {
+                      "selected_visits": 1458,
+                      "hits": 894,
+                      "non_purchase_rate": 0.6131687242798354,
+                      "extra_hits_per_100": 5.642383612284352
+                    },
+                    "DirectNP": {
+                      "selected_visits": 1458,
+                      "hits": 892,
+                      "non_purchase_rate": 0.6117969821673526,
+                      "extra_hits_per_100": 5.505209401036071
+                    }
+                  },
+                  "20": {
+                    "UnifExit": {
+                      "selected_visits": 2915,
+                      "hits": 1732,
+                      "non_purchase_rate": 0.5941680960548885,
+                      "extra_hits_per_100": 3.742320789789666
+                    },
+                    "IndepExit": {
+                      "selected_visits": 2915,
+                      "hits": 1752,
+                      "non_purchase_rate": 0.6010291595197256,
+                      "extra_hits_per_100": 4.428427136273372
+                    },
+                    "DirectNP": {
+                      "selected_visits": 2915,
+                      "hits": 1784,
+                      "non_purchase_rate": 0.6120068610634648,
+                      "extra_hits_per_100": 5.5261972906472945
+                    }
+                  }
+                },
+                "selected_overlap_counts": {
+                  "5": {
+                    "IndepExit vs UnifExit": 264,
+                    "DirectNP vs IndepExit": 38,
+                    "DirectNP vs UnifExit": 48
+                  },
+                  "10": {
+                    "IndepExit vs UnifExit": 776,
+                    "DirectNP vs IndepExit": 215,
+                    "DirectNP vs UnifExit": 200
+                  },
+                  "20": {
+                    "IndepExit vs UnifExit": 1785,
+                    "DirectNP vs IndepExit": 898,
+                    "DirectNP vs UnifExit": 753
+                  }
+                },
+                "paired_user_bootstrap": {
+                  "test_users": 8065,
+                  "resamples": 1000,
+                  "seed": 42,
+                  "non_purchase_rate_differences": {
+                    "5": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.004115226337448541,
+                        "ci_95": [
+                          -0.04775224281152551,
+                          0.03596828093235687
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.013717421124828544,
+                        "ci_95": [
+                          -0.06165469654114213,
+                          0.03572046038332343
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.017832647462277085,
+                        "ci_95": [
+                          -0.06630523904031381,
+                          0.03453277804135228
+                        ]
+                      }
+                    },
+                    "10": {
+                      "IndepExit - UnifExit": {
+                        "difference": -0.004115226337448541,
+                        "ci_95": [
+                          -0.030268173083990466,
+                          0.0219966188885893
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": -0.00137174211248281,
+                        "ci_95": [
+                          -0.03577475859282247,
+                          0.031597222222222214
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": -0.005486968449931351,
+                        "ci_95": [
+                          -0.03931374143819134,
+                          0.027911094220340122
+                        ]
+                      }
+                    },
+                    "20": {
+                      "IndepExit - UnifExit": {
+                        "difference": 0.006861063464837058,
+                        "ci_95": [
+                          -0.008352262374878185,
+                          0.02333682483367779
+                        ]
+                      },
+                      "DirectNP - IndepExit": {
+                        "difference": 0.010977701543739227,
+                        "ci_95": [
+                          -0.010329796843810454,
+                          0.033593911117664105
+                        ]
+                      },
+                      "DirectNP - UnifExit": {
+                        "difference": 0.017838765008576285,
+                        "ci_95": [
+                          -0.003525916172771747,
+                          0.040163794979630914
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "wall_seconds": 336.27101525999933
+}

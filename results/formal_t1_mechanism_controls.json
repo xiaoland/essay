@@ -1,0 +1,1340 @@
+{
+  "policies": {
+    "cohort": "REES46 formal bucket 1 / 60 min and Coveo formal 1.2% sample and chronological split.",
+    "estimation": "Unweighted LightGBM; one shared binary model per cohort. Positive gain is independent minus unified.",
+    "strata": "REES46 unknown is the exact unknown category, not other or multi_category. Coveo non-product means missing SKU, including search and missing-SKU product actions. AP is recomputed within each stratum; subgroup APs are not an additive decomposition of overall AP.",
+    "browsing_only": "Remove search rows after freezing the formal split and edge exclusions. Rebuild prefix features, train vocabulary and next-browsing-event labels. Search-only sessions disappear. Refit all models, including the shared binary head. Not a same-target causal contrast.",
+    "bootstrap": "1000 paired cluster resamples (REES46 user; Coveo session) within each reported subset, seed 42."
+  },
+  "rees46": {
+    "features": [
+      "category",
+      "price",
+      "interaction_count",
+      "repeat_views",
+      "category_switches",
+      "has_view",
+      "has_cart",
+      "has_purchase",
+      "seconds_since_previous",
+      "cumulative_cart_count"
+    ],
+    "classes_original": [
+      "Exit",
+      "electronics",
+      "appliances",
+      "computers",
+      "apparel",
+      "auto",
+      "furniture",
+      "construction",
+      "kids",
+      "accessories",
+      "sport",
+      "unknown",
+      "multi_category",
+      "other"
+    ],
+    "exit_class": 0,
+    "global_permutation": [
+      0,
+      8,
+      3,
+      13,
+      1,
+      12,
+      9,
+      5,
+      11,
+      2,
+      6,
+      7,
+      4,
+      10
+    ],
+    "global_permutation_seed": 123,
+    "lossless_rows_each_encoding": {
+      "train": 289835,
+      "validation": 130308,
+      "test": 672464
+    },
+    "target_counts_by_encoded_id": {
+      "train": {
+        "original": [
+          51612,
+          86381,
+          28840,
+          13521,
+          8997,
+          6594,
+          6275,
+          4861,
+          2701,
+          1765,
+          1134,
+          77017,
+          0,
+          137
+        ],
+        "global_perm": [
+          51612,
+          8997,
+          1765,
+          28840,
+          0,
+          4861,
+          1134,
+          77017,
+          86381,
+          6275,
+          137,
+          2701,
+          6594,
+          13521
+        ],
+        "relative": [
+          51612,
+          221171,
+          686,
+          724,
+          2605,
+          1955,
+          1292,
+          1113,
+          1224,
+          1349,
+          1993,
+          2734,
+          745,
+          632
+        ],
+        "stay_switch_3class": [
+          51612,
+          221171,
+          17052
+        ]
+      },
+      "validation": {
+        "original": [
+          23547,
+          37894,
+          12970,
+          6468,
+          4576,
+          2085,
+          4164,
+          1981,
+          1552,
+          1057,
+          406,
+          33535,
+          0,
+          73
+        ],
+        "global_perm": [
+          23547,
+          4576,
+          1057,
+          12970,
+          0,
+          1981,
+          406,
+          33535,
+          37894,
+          4164,
+          73,
+          1552,
+          2085,
+          6468
+        ],
+        "relative": [
+          23547,
+          99178,
+          292,
+          302,
+          1164,
+          778,
+          771,
+          420,
+          447,
+          831,
+          814,
+          1215,
+          275,
+          274
+        ],
+        "stay_switch_3class": [
+          23547,
+          99178,
+          7583
+        ]
+      },
+      "test": {
+        "original": [
+          104532,
+          198807,
+          76731,
+          33684,
+          28430,
+          9833,
+          17945,
+          8572,
+          5803,
+          3730,
+          2014,
+          181818,
+          2,
+          563
+        ],
+        "global_perm": [
+          104532,
+          28430,
+          3730,
+          76731,
+          2,
+          8572,
+          2014,
+          181818,
+          198807,
+          17945,
+          563,
+          5803,
+          9833,
+          33684
+        ],
+        "relative": [
+          104532,
+          528734,
+          1744,
+          1714,
+          5986,
+          4130,
+          3257,
+          2620,
+          2600,
+          3357,
+          4157,
+          6382,
+          1640,
+          1611
+        ],
+        "stay_switch_3class": [
+          104532,
+          528734,
+          39198
+        ]
+      }
+    },
+    "cluster_unit": "user_id",
+    "continues": 567932,
+    "special_to_special_count": 167252,
+    "special_to_special_share_among_continues": 0.2944930026834198,
+    "stay_same_share_among_continues": 0.9309811738024975,
+    "test": {
+      "all": {
+        "exit_ap": {
+          "independent": 0.265317525173438,
+          "original": 0.2582307951868354,
+          "global_perm": 0.2582307951868354,
+          "relative": 0.26496500418363195,
+          "stay_switch_3class": 0.26594953953114536
+        },
+        "contrasts": {
+          "gain/original": {
+            "difference": 0.007086729986602591,
+            "ci_95": [
+              0.005731272552980915,
+              0.008431246670759184
+            ]
+          },
+          "gain/global_perm": {
+            "difference": 0.007086729986602591,
+            "ci_95": [
+              0.005731272552980915,
+              0.008431246670759184
+            ]
+          },
+          "gain/relative": {
+            "difference": 0.00035252098980603774,
+            "ci_95": [
+              -0.00021073922377338737,
+              0.0009130503913602094
+            ]
+          },
+          "gain/stay_switch_3class": {
+            "difference": -0.0006320143577073778,
+            "ci_95": [
+              -0.0010854503860727948,
+              -0.00019652170214063127
+            ]
+          },
+          "gain_change/global_perm_minus_original": {
+            "difference": 0.0,
+            "ci_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "gain_change/relative_minus_original": {
+            "difference": -0.0067342089967965535,
+            "ci_95": [
+              -0.007958082283680981,
+              -0.005432552076764083
+            ]
+          },
+          "gain_change/stay_switch_3class_minus_original": {
+            "difference": -0.007718744344309969,
+            "ci_95": [
+              -0.009046982643727445,
+              -0.006347165595977652
+            ]
+          }
+        },
+        "test_groups": 36958,
+        "resamples": 1000,
+        "seed": 42,
+        "test_interactions": 672464,
+        "exits": 104532
+      },
+      "known_curr": {
+        "exit_ap": {
+          "independent": 0.26139427042951846,
+          "original": 0.2529037728734106,
+          "global_perm": 0.2529037728734106,
+          "relative": 0.2608027614711142,
+          "stay_switch_3class": 0.26216854116774707
+        },
+        "contrasts": {
+          "gain/original": {
+            "difference": 0.008490497556107868,
+            "ci_95": [
+              0.006795671205400915,
+              0.010262153786211786
+            ]
+          },
+          "gain/global_perm": {
+            "difference": 0.008490497556107868,
+            "ci_95": [
+              0.006795671205400915,
+              0.010262153786211786
+            ]
+          },
+          "gain/relative": {
+            "difference": 0.0005915089584042632,
+            "ci_95": [
+              -0.00010341850344453421,
+              0.001252572168823518
+            ]
+          },
+          "gain/stay_switch_3class": {
+            "difference": -0.0007742707382286107,
+            "ci_95": [
+              -0.0013319907118392663,
+              -0.00022498044652804761
+            ]
+          },
+          "gain_change/global_perm_minus_original": {
+            "difference": 0.0,
+            "ci_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "gain_change/relative_minus_original": {
+            "difference": -0.007898988597703605,
+            "ci_95": [
+              -0.009554784979315327,
+              -0.006321020183958604
+            ]
+          },
+          "gain_change/stay_switch_3class_minus_original": {
+            "difference": -0.009264768294336478,
+            "ci_95": [
+              -0.011042380074685984,
+              -0.007573432779521763
+            ]
+          }
+        },
+        "test_groups": 29696,
+        "resamples": 1000,
+        "seed": 42,
+        "test_interactions": 457552,
+        "exits": 71137
+      },
+      "unknown_curr": {
+        "exit_ap": {
+          "independent": 0.27243399860543094,
+          "original": 0.2707799860862808,
+          "global_perm": 0.2707799860862808,
+          "relative": 0.27318128085615706,
+          "stay_switch_3class": 0.27293030487221204
+        },
+        "contrasts": {
+          "gain/original": {
+            "difference": 0.0016540125191501498,
+            "ci_95": [
+              0.0005594082643083128,
+              0.0028326995104955214
+            ]
+          },
+          "gain/global_perm": {
+            "difference": 0.0016540125191501498,
+            "ci_95": [
+              0.0005594082643083128,
+              0.0028326995104955214
+            ]
+          },
+          "gain/relative": {
+            "difference": -0.0007472822507261223,
+            "ci_95": [
+              -0.0017096233870254704,
+              0.0002646165183135122
+            ]
+          },
+          "gain/stay_switch_3class": {
+            "difference": -0.0004963062667810991,
+            "ci_95": [
+              -0.0013227590954912425,
+              0.000311525653601144
+            ]
+          },
+          "gain_change/global_perm_minus_original": {
+            "difference": 0.0,
+            "ci_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "gain_change/relative_minus_original": {
+            "difference": -0.002401294769876272,
+            "ci_95": [
+              -0.003391604577875876,
+              -0.0013465389206131176
+            ]
+          },
+          "gain_change/stay_switch_3class_minus_original": {
+            "difference": -0.002150318785931249,
+            "ci_95": [
+              -0.0031929953398151037,
+              -0.0011334127660833763
+            ]
+          }
+        },
+        "test_groups": 19601,
+        "resamples": 1000,
+        "seed": 42,
+        "test_interactions": 214912,
+        "exits": 33395
+      }
+    },
+    "cohort": {
+      "bucket": 1,
+      "raw_rows": 1094697,
+      "unique_users": 53137,
+      "pilot_bucket": 0,
+      "pilot_unique_users": 53389,
+      "overlapping_users": 0
+    },
+    "merge": {
+      "raw_rows": 1094697,
+      "original_session_ids": 227257,
+      "original_session_ids_with_multiple_users": 0,
+      "exact_duplicate_rows_removed": 1228,
+      "interactions_after_merging": 1092762,
+      "rows_collapsed_by_same_user_timestamp": 707
+    },
+    "exclusions": {
+      "sessions_before_exclusion": 179718,
+      "dropped": {
+        "split_boundary": {
+          "sessions": 0,
+          "interactions": 0
+        },
+        "left_edge": {
+          "sessions": 3,
+          "interactions": 10
+        },
+        "right_edge": {
+          "sessions": 24,
+          "interactions": 145
+        },
+        "any_reason": {
+          "sessions": 27,
+          "interactions": 155
+        }
+      }
+    },
+    "prefix_audit": {
+      "sampled_interactions": 500,
+      "exact_matches": 500,
+      "seed": 42
+    }
+  },
+  "coveo": {
+    "sampling": {
+      "full_interactions": 36898823,
+      "full_sessions": 5010682,
+      "bucket_cutoff": 12,
+      "nominal_rate": 0.012,
+      "sampled_interactions": 448996,
+      "sampled_sessions": 60556,
+      "exact_session_rate": 0.012085380792474957,
+      "exact_interaction_rate": 0.012168301411673755,
+      "sampled_source_counts": {
+        "browsing": 439051,
+        "search": 9945
+      },
+      "sampled_sessions_with_browsing_and_search": 5775,
+      "sampled_session_timestamps_with_both_sources": 0,
+      "dataset_min_ts_ms": 1547528564513,
+      "dataset_max_ts_ms": 1555300798560
+    },
+    "split": {
+      "split_timestamps_ms": {
+        "validation_start": 1551381172387,
+        "test_start": 1552695135305
+      },
+      "dropped": {
+        "left_edge": {
+          "sessions": 7,
+          "interactions": 108
+        },
+        "right_edge": {
+          "sessions": 3,
+          "interactions": 11
+        },
+        "edge_any": {
+          "sessions": 10,
+          "interactions": 119
+        },
+        "split_boundary": {
+          "sessions": 3,
+          "interactions": 42
+        },
+        "any_reason": {
+          "sessions": 13,
+          "interactions": 161
+        }
+      },
+      "splits": {
+        "train": {
+          "sessions": 36325,
+          "interactions": 277492
+        },
+        "validation": {
+          "sessions": 9081,
+          "interactions": 65731
+        },
+        "test": {
+          "sessions": 15137,
+          "interactions": 105612
+        }
+      }
+    },
+    "full": {
+      "features": [
+        "category",
+        "current_action",
+        "interaction_count",
+        "repeat_sku_count",
+        "action_switch_count",
+        "seconds_since_previous",
+        "cumulative_adds",
+        "cumulative_purchases",
+        "price_bucket"
+      ],
+      "classes_original": [
+        "Exit",
+        "level1_rank_1",
+        "level1_rank_2",
+        "level1_rank_3",
+        "level1_rank_4",
+        "level1_rank_5",
+        "level1_rank_6",
+        "level1_rank_7",
+        "other",
+        "non_product",
+        "unknown"
+      ],
+      "exit_class": 0,
+      "global_permutation": [
+        0,
+        8,
+        5,
+        1,
+        3,
+        2,
+        6,
+        7,
+        9,
+        4,
+        10
+      ],
+      "global_permutation_seed": 123,
+      "lossless_rows_each_encoding": {
+        "train": 277492,
+        "validation": 65731,
+        "test": 105612
+      },
+      "target_counts_by_encoded_id": {
+        "train": {
+          "original": [
+            36325,
+            31067,
+            19925,
+            15498,
+            242,
+            85,
+            11,
+            3,
+            0,
+            170788,
+            3548
+          ],
+          "global_perm": [
+            36325,
+            15498,
+            85,
+            242,
+            170788,
+            19925,
+            11,
+            3,
+            31067,
+            0,
+            3548
+          ],
+          "relative": [
+            36325,
+            122127,
+            1688,
+            27108,
+            17557,
+            13479,
+            420,
+            13339,
+            17241,
+            26198,
+            2010
+          ],
+          "stay_switch_3class": [
+            36325,
+            122127,
+            119040
+          ]
+        },
+        "validation": {
+          "original": [
+            9081,
+            7901,
+            3621,
+            4896,
+            97,
+            76,
+            1,
+            5,
+            0,
+            39591,
+            462
+          ],
+          "global_perm": [
+            9081,
+            4896,
+            76,
+            97,
+            39591,
+            3621,
+            1,
+            5,
+            7901,
+            0,
+            462
+          ],
+          "relative": [
+            9081,
+            27459,
+            280,
+            6916,
+            3181,
+            4262,
+            165,
+            4254,
+            3126,
+            6695,
+            312
+          ],
+          "stay_switch_3class": [
+            9081,
+            27459,
+            29191
+          ]
+        },
+        "test": {
+          "original": [
+            15137,
+            12507,
+            5336,
+            7900,
+            219,
+            110,
+            16,
+            4,
+            0,
+            64020,
+            363
+          ],
+          "global_perm": [
+            15137,
+            7900,
+            110,
+            219,
+            64020,
+            5336,
+            16,
+            4,
+            12507,
+            0,
+            363
+          ],
+          "relative": [
+            15137,
+            44829,
+            254,
+            10972,
+            4666,
+            6920,
+            380,
+            6813,
+            4593,
+            10775,
+            273
+          ],
+          "stay_switch_3class": [
+            15137,
+            44829,
+            45646
+          ]
+        }
+      },
+      "cluster_unit": "session_id_hash",
+      "continues": 90475,
+      "special_to_special_count": 41427,
+      "special_to_special_share_among_continues": 0.4578833932025421,
+      "stay_same_share_among_continues": 0.4954849405913236,
+      "test": {
+        "all": {
+          "exit_ap": {
+            "independent": 0.42861555290470893,
+            "original": 0.1841244543709788,
+            "global_perm": 0.25421943989750106,
+            "relative": 0.42551028212975955,
+            "stay_switch_3class": 0.4285014950942575
+          },
+          "contrasts": {
+            "gain/original": {
+              "difference": 0.24449109853373013,
+              "ci_95": [
+                0.2369952453164801,
+                0.2526666469432933
+              ]
+            },
+            "gain/global_perm": {
+              "difference": 0.17439611300720786,
+              "ci_95": [
+                0.16742223971758172,
+                0.1820343851419728
+              ]
+            },
+            "gain/relative": {
+              "difference": 0.0031052707749493758,
+              "ci_95": [
+                0.0011612242682297103,
+                0.005063015111296421
+              ]
+            },
+            "gain/stay_switch_3class": {
+              "difference": 0.00011405781045142893,
+              "ci_95": [
+                -0.0008809436520794259,
+                0.0011627577682737505
+              ]
+            },
+            "gain_change/global_perm_minus_original": {
+              "difference": -0.07009498552652227,
+              "ci_95": [
+                -0.07649156794829647,
+                -0.06414225065320364
+              ]
+            },
+            "gain_change/relative_minus_original": {
+              "difference": -0.24138582775878076,
+              "ci_95": [
+                -0.2497928124197641,
+                -0.2336876026816835
+              ]
+            },
+            "gain_change/stay_switch_3class_minus_original": {
+              "difference": -0.2443770407232787,
+              "ci_95": [
+                -0.25263646474856666,
+                -0.2368385721015508
+              ]
+            }
+          },
+          "test_groups": 15137,
+          "resamples": 1000,
+          "seed": 42,
+          "test_interactions": 105612,
+          "exits": 15137
+        },
+        "product_curr": {
+          "exit_ap": {
+            "independent": 0.5372881269649997,
+            "original": 0.17771951579501916,
+            "global_perm": 0.20767118371682444,
+            "relative": 0.5328900145082269,
+            "stay_switch_3class": 0.5380974293503514
+          },
+          "contrasts": {
+            "gain/original": {
+              "difference": 0.35956861116998057,
+              "ci_95": [
+                0.34284368139020155,
+                0.3754541952970766
+              ]
+            },
+            "gain/global_perm": {
+              "difference": 0.32961694324817525,
+              "ci_95": [
+                0.309255148559738,
+                0.34756026977488774
+              ]
+            },
+            "gain/relative": {
+              "difference": 0.004398112456772796,
+              "ci_95": [
+                -0.0010406627981793342,
+                0.009474878600567742
+              ]
+            },
+            "gain/stay_switch_3class": {
+              "difference": -0.0008093023853517067,
+              "ci_95": [
+                -0.003105119121456448,
+                0.001348074272106331
+              ]
+            },
+            "gain_change/global_perm_minus_original": {
+              "difference": -0.029951667921805286,
+              "ci_95": [
+                -0.03897859131318458,
+                -0.022295337700018666
+              ]
+            },
+            "gain_change/relative_minus_original": {
+              "difference": -0.35517049871320777,
+              "ci_95": [
+                -0.3721532238808513,
+                -0.33816820524442914
+              ]
+            },
+            "gain_change/stay_switch_3class_minus_original": {
+              "difference": -0.3603779135553323,
+              "ci_95": [
+                -0.3759482804148013,
+                -0.3435880160132969
+              ]
+            }
+          },
+          "test_groups": 10329,
+          "resamples": 1000,
+          "seed": 42,
+          "test_interactions": 30224,
+          "exits": 4111
+        },
+        "non_product_curr": {
+          "exit_ap": {
+            "independent": 0.3690859561273747,
+            "original": 0.18587594183364992,
+            "global_perm": 0.2687201292170461,
+            "relative": 0.3690496866275637,
+            "stay_switch_3class": 0.3689907667867202
+          },
+          "contrasts": {
+            "gain/original": {
+              "difference": 0.1832100142937248,
+              "ci_95": [
+                0.17609845005144903,
+                0.191667159437372
+              ]
+            },
+            "gain/global_perm": {
+              "difference": 0.10036582691032864,
+              "ci_95": [
+                0.09373681569571213,
+                0.10669210655488864
+              ]
+            },
+            "gain/relative": {
+              "difference": 3.626949981100358e-05,
+              "ci_95": [
+                -0.0004951150792834438,
+                0.0006001136518944614
+              ]
+            },
+            "gain/stay_switch_3class": {
+              "difference": 9.518934065450013e-05,
+              "ci_95": [
+                -0.0003765249468934806,
+                0.000578849248601615
+              ]
+            },
+            "gain_change/global_perm_minus_original": {
+              "difference": -0.08284418738339616,
+              "ci_95": [
+                -0.09031162273931015,
+                -0.07554546679442835
+              ]
+            },
+            "gain_change/relative_minus_original": {
+              "difference": -0.1831737447939138,
+              "ci_95": [
+                -0.1916436831438522,
+                -0.17608993316552674
+              ]
+            },
+            "gain_change/stay_switch_3class_minus_original": {
+              "difference": -0.1831148249530703,
+              "ci_95": [
+                -0.19150742238012264,
+                -0.1759255612924792
+              ]
+            }
+          },
+          "test_groups": 15135,
+          "resamples": 1000,
+          "seed": 42,
+          "test_interactions": 75388,
+          "exits": 11026
+        }
+      },
+      "top_level1_train_counts": [
+        33584,
+        22522,
+        17569,
+        282,
+        94,
+        11,
+        4
+      ],
+      "prefix_audit": {
+        "sampled_interactions": 500,
+        "exact_matches": 500,
+        "seed": 42
+      }
+    },
+    "browsing_only": {
+      "features": [
+        "category",
+        "current_action",
+        "interaction_count",
+        "repeat_sku_count",
+        "action_switch_count",
+        "seconds_since_previous",
+        "cumulative_adds",
+        "cumulative_purchases",
+        "price_bucket"
+      ],
+      "classes_original": [
+        "Exit",
+        "level1_rank_1",
+        "level1_rank_2",
+        "level1_rank_3",
+        "level1_rank_4",
+        "level1_rank_5",
+        "level1_rank_6",
+        "level1_rank_7",
+        "other",
+        "non_product",
+        "unknown"
+      ],
+      "exit_class": 0,
+      "global_permutation": [
+        0,
+        8,
+        5,
+        1,
+        3,
+        2,
+        6,
+        7,
+        9,
+        4,
+        10
+      ],
+      "global_permutation_seed": 123,
+      "lossless_rows_each_encoding": {
+        "train": 271612,
+        "validation": 64336,
+        "test": 102948
+      },
+      "target_counts_by_encoded_id": {
+        "train": {
+          "original": [
+            35878,
+            31066,
+            19924,
+            15497,
+            242,
+            85,
+            11,
+            3,
+            0,
+            165358,
+            3548
+          ],
+          "global_perm": [
+            35878,
+            15497,
+            85,
+            242,
+            165358,
+            19924,
+            11,
+            3,
+            31066,
+            0,
+            3548
+          ],
+          "relative": [
+            35878,
+            116699,
+            1688,
+            27107,
+            17556,
+            13478,
+            420,
+            13338,
+            17240,
+            26198,
+            2010
+          ],
+          "stay_switch_3class": [
+            35878,
+            116699,
+            119035
+          ]
+        },
+        "validation": {
+          "original": [
+            8974,
+            7901,
+            3621,
+            4896,
+            97,
+            76,
+            1,
+            5,
+            0,
+            38303,
+            462
+          ],
+          "global_perm": [
+            8974,
+            4896,
+            76,
+            97,
+            38303,
+            3621,
+            1,
+            5,
+            7901,
+            0,
+            462
+          ],
+          "relative": [
+            8974,
+            26174,
+            280,
+            6915,
+            3181,
+            4262,
+            165,
+            4254,
+            3125,
+            6694,
+            312
+          ],
+          "stay_switch_3class": [
+            8974,
+            26174,
+            29188
+          ]
+        },
+        "test": {
+          "original": [
+            14766,
+            12506,
+            5336,
+            7900,
+            219,
+            110,
+            16,
+            4,
+            0,
+            61728,
+            363
+          ],
+          "global_perm": [
+            14766,
+            7900,
+            110,
+            219,
+            61728,
+            5336,
+            16,
+            4,
+            12506,
+            0,
+            363
+          ],
+          "relative": [
+            14766,
+            42539,
+            254,
+            10971,
+            4666,
+            6920,
+            380,
+            6812,
+            4593,
+            10774,
+            273
+          ],
+          "stay_switch_3class": [
+            14766,
+            42539,
+            45643
+          ]
+        }
+      },
+      "cluster_unit": "session_id_hash",
+      "continues": 88182,
+      "special_to_special_count": 39137,
+      "special_to_special_share_among_continues": 0.4438207343902384,
+      "stay_same_share_among_continues": 0.48240003628858497,
+      "test": {
+        "all": {
+          "exit_ap": {
+            "independent": 0.41002079788744544,
+            "original": 0.3582350492682012,
+            "global_perm": 0.3455778196878666,
+            "relative": 0.3973685470320917,
+            "stay_switch_3class": 0.4095457648294183
+          },
+          "contrasts": {
+            "gain/original": {
+              "difference": 0.05178574861924423,
+              "ci_95": [
+                0.047680798405544525,
+                0.05613307502069025
+              ]
+            },
+            "gain/global_perm": {
+              "difference": 0.06444297819957884,
+              "ci_95": [
+                0.06019813574284779,
+                0.06889716598648558
+              ]
+            },
+            "gain/relative": {
+              "difference": 0.012652250855353764,
+              "ci_95": [
+                0.009643645996117098,
+                0.015836574374045745
+              ]
+            },
+            "gain/stay_switch_3class": {
+              "difference": 0.00047503305802715223,
+              "ci_95": [
+                -0.0005335867784914238,
+                0.0013662093275041808
+              ]
+            },
+            "gain_change/global_perm_minus_original": {
+              "difference": 0.012657229580334606,
+              "ci_95": [
+                0.008166121751081352,
+                0.016942026224707925
+              ]
+            },
+            "gain_change/relative_minus_original": {
+              "difference": -0.03913349776389047,
+              "ci_95": [
+                -0.044114061749930274,
+                -0.03479523637305616
+              ]
+            },
+            "gain_change/stay_switch_3class_minus_original": {
+              "difference": -0.05131071556121708,
+              "ci_95": [
+                -0.05567569973068411,
+                -0.04719175404539247
+              ]
+            }
+          },
+          "test_groups": 14766,
+          "resamples": 1000,
+          "seed": 42,
+          "test_interactions": 102948,
+          "exits": 14766
+        },
+        "product_curr": {
+          "exit_ap": {
+            "independent": 0.5387652532249082,
+            "original": 0.4587590682198484,
+            "global_perm": 0.45444851933093466,
+            "relative": 0.4963201153770075,
+            "stay_switch_3class": 0.5389894647181275
+          },
+          "contrasts": {
+            "gain/original": {
+              "difference": 0.0800061850050598,
+              "ci_95": [
+                0.0682174106824256,
+                0.0907650981999959
+              ]
+            },
+            "gain/global_perm": {
+              "difference": 0.08431673389397354,
+              "ci_95": [
+                0.0738359174780368,
+                0.09447553862418898
+              ]
+            },
+            "gain/relative": {
+              "difference": 0.042445137847900716,
+              "ci_95": [
+                0.03364362147682318,
+                0.05241406589999694
+              ]
+            },
+            "gain/stay_switch_3class": {
+              "difference": -0.00022421149321927292,
+              "ci_95": [
+                -0.002413909190551061,
+                0.0018997434996955106
+              ]
+            },
+            "gain_change/global_perm_minus_original": {
+              "difference": 0.0043105488889137455,
+              "ci_95": [
+                -0.0064363631282786295,
+                0.016344528040411345
+              ]
+            },
+            "gain_change/relative_minus_original": {
+              "difference": -0.03756104715715908,
+              "ci_95": [
+                -0.04954723061083516,
+                -0.02467536107154948
+              ]
+            },
+            "gain_change/stay_switch_3class_minus_original": {
+              "difference": -0.08023039649827907,
+              "ci_95": [
+                -0.09079349682497184,
+                -0.06851304776538583
+              ]
+            }
+          },
+          "test_groups": 10329,
+          "resamples": 1000,
+          "seed": 42,
+          "test_interactions": 30224,
+          "exits": 4113
+        },
+        "non_product_curr": {
+          "exit_ap": {
+            "independent": 0.3433423840969164,
+            "original": 0.31416900739295145,
+            "global_perm": 0.3056902687668746,
+            "relative": 0.34283285221129206,
+            "stay_switch_3class": 0.3431998830207793
+          },
+          "contrasts": {
+            "gain/original": {
+              "difference": 0.02917337670396497,
+              "ci_95": [
+                0.026397633353498446,
+                0.03189879297911175
+              ]
+            },
+            "gain/global_perm": {
+              "difference": 0.03765211533004181,
+              "ci_95": [
+                0.03382167279223275,
+                0.04118119585302152
+              ]
+            },
+            "gain/relative": {
+              "difference": 0.0005095318856243591,
+              "ci_95": [
+                2.7711961956029833e-05,
+                0.0010085570943034652
+              ]
+            },
+            "gain/stay_switch_3class": {
+              "difference": 0.00014250107613711371,
+              "ci_95": [
+                -0.0003841477401289164,
+                0.0006175452499788569
+              ]
+            },
+            "gain_change/global_perm_minus_original": {
+              "difference": 0.008478738626076843,
+              "ci_95": [
+                0.005089469216102836,
+                0.011701940036919128
+              ]
+            },
+            "gain_change/relative_minus_original": {
+              "difference": -0.02866384481834061,
+              "ci_95": [
+                -0.03135085383871325,
+                -0.02586495441992675
+              ]
+            },
+            "gain_change/stay_switch_3class_minus_original": {
+              "difference": -0.029030875627827857,
+              "ci_95": [
+                -0.03171784267722133,
+                -0.026337551628370082
+              ]
+            }
+          },
+          "test_groups": 14763,
+          "resamples": 1000,
+          "seed": 42,
+          "test_interactions": 72724,
+          "exits": 10653
+        }
+      },
+      "top_level1_train_counts": [
+        33584,
+        22522,
+        17569,
+        282,
+        94,
+        11,
+        4
+      ],
+      "prefix_audit": {
+        "sampled_interactions": 500,
+        "exact_matches": 500,
+        "seed": 42
+      }
+    }
+  },
+  "wall_seconds": 622.6732376790005
+}
