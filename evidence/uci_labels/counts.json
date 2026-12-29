@@ -1,0 +1,50 @@
+{
+  "train": {
+    "continuations": 71706,
+    "same_category": 58131,
+    "original": [
+      20729,
+      16672,
+      17435,
+      16870
+    ],
+    "cyclic": [
+      58131,
+      5460,
+      4393,
+      3722
+    ]
+  },
+  "validation": {
+    "continuations": 27358,
+    "same_category": 22114,
+    "original": [
+      7652,
+      6804,
+      6833,
+      6069
+    ],
+    "cyclic": [
+      22114,
+      2055,
+      1717,
+      1472
+    ]
+  },
+  "test": {
+    "continuations": 42384,
+    "same_category": 34678,
+    "original": [
+      12114,
+      8460,
+      9864,
+      11946
+    ],
+    "cyclic": [
+      34678,
+      2987,
+      2446,
+      2273
+    ]
+  }
+}

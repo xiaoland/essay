@@ -1,0 +1,304 @@
+{
+  "source_commit": "5939c39677bd063851120ccf0afcd5341f384454",
+  "dataset": "https://archive.ics.uci.edu/static/public/553/clickstream+data+for+online+shopping.zip",
+  "csv_sha256": "fcc167bbd0badd4c9685bd8543097e318f8228e48075335db7cd781cee88115d",
+  "python": "3.12.16",
+  "packages": {
+    "lightgbm": "4.7.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "pyarrow": "25.0.1"
+  },
+  "train_params": {
+    "n_estimators": 200,
+    "num_leaves": 31,
+    "learning_rate": 0.05,
+    "min_child_samples": 50,
+    "random_state": 42,
+    "verbosity": -1,
+    "n_jobs": 4,
+    "class_weight": null
+  },
+  "features": [
+    "category",
+    "price",
+    "interaction_count",
+    "repeat_views",
+    "category_switches"
+  ],
+  "counts": {
+    "clicks": 165474,
+    "sessions": 24026,
+    "main_categories": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "exclusions": {
+    "sessions_dropped": 0,
+    "clicks_dropped": 0
+  },
+  "audit": {
+    "sampled_records": 500,
+    "exact_matches": 500,
+    "seed": 42
+  },
+  "splits": {
+    "train": {
+      "months": [
+        4,
+        5
+      ],
+      "clicks": 83853,
+      "sessions": 12147,
+      "target_counts": {
+        "0": 12147,
+        "1": 20729,
+        "2": 16672,
+        "3": 17435,
+        "4": 16870
+      }
+    },
+    "validation": {
+      "months": [
+        6
+      ],
+      "clicks": 32242,
+      "sessions": 4884,
+      "target_counts": {
+        "0": 4884,
+        "1": 7652,
+        "2": 6804,
+        "3": 6833,
+        "4": 6069
+      }
+    },
+    "test": {
+      "months": [
+        7,
+        8
+      ],
+      "clicks": 49379,
+      "sessions": 6995,
+      "target_counts": {
+        "0": 6995,
+        "1": 12114,
+        "2": 8460,
+        "3": 9864,
+        "4": 11946
+      }
+    }
+  },
+  "resamples": 1000,
+  "seed": 42,
+  "average_gap_by_k": {
+    "2": {
+      "delta_pp": 0.1578861829732012,
+      "low_pp": 0.022238876800569612,
+      "high_pp": 0.3223279091173093
+    },
+    "3": {
+      "delta_pp": 0.4526620911898644,
+      "low_pp": 0.05377797646215283,
+      "high_pp": 0.9106646765114617
+    },
+    "4": {
+      "delta_pp": 0.7504112716293754,
+      "low_pp": 0.18680274099094812,
+      "high_pp": 1.459657619262858
+    }
+  },
+  "contrasts": {
+    "mean_gap_k4_vs_k3": {
+      "delta_pp": 0.297749180439511,
+      "low_pp": 0.10095051275241115,
+      "high_pp": 0.547163627007597
+    },
+    "mean_gap_k3_vs_k2": {
+      "delta_pp": 0.2947759082166632,
+      "low_pp": 0.013402082471527953,
+      "high_pp": 0.616470355405237
+    },
+    "mean_gap_k4_vs_k2": {
+      "delta_pp": 0.5925250886561741,
+      "low_pp": 0.14273632585925614,
+      "high_pp": 1.1554141746937474
+    },
+    "cyclic_gap_minus_original_gap": {
+      "delta_pp": -0.6818015163570945,
+      "low_pp": -1.355762961107383,
+      "high_pp": -0.14434326721280247
+    },
+    "stay_switch_gap_minus_k2_mean_gap": {
+      "delta_pp": -0.21411910845050205,
+      "low_pp": -0.38524986861832095,
+      "high_pp": -0.05182002674525826
+    }
+  },
+  "results": [
+    {
+      "key": "1234",
+      "groups": "1|2|3|4",
+      "total_classes": 5,
+      "unified_AP": 0.22141021830401142,
+      "binary_AP": 0.22891433102030517,
+      "delta_pp": 0.7504112716293754,
+      "low_pp": 0.18680274099094812,
+      "high_pp": 1.459657619262858
+    },
+    {
+      "key": "1123",
+      "groups": "12|3|4",
+      "total_classes": 4,
+      "unified_AP": 0.22635261896398168,
+      "binary_AP": 0.22891433102030517,
+      "delta_pp": 0.2561712056323495,
+      "low_pp": 0.0029245304790374163,
+      "high_pp": 0.581436452433062
+    },
+    {
+      "key": "1213",
+      "groups": "13|2|4",
+      "total_classes": 4,
+      "unified_AP": 0.22451521840335073,
+      "binary_AP": 0.22891433102030517,
+      "delta_pp": 0.43991126169544426,
+      "low_pp": 0.12966763812520843,
+      "high_pp": 0.8981674345090874
+    },
+    {
+      "key": "1223",
+      "groups": "1|23|4",
+      "total_classes": 4,
+      "unified_AP": 0.22364226388488623,
+      "binary_AP": 0.22891433102030517,
+      "delta_pp": 0.5272067135418945,
+      "low_pp": 0.01269763675230344,
+      "high_pp": 1.0811340368186055
+    },
+    {
+      "key": "1231",
+      "groups": "14|2|3",
+      "total_classes": 4,
+      "unified_AP": 0.22634019685904533,
+      "binary_AP": 0.22891433102030517,
+      "delta_pp": 0.25741341612598445,
+      "low_pp": -0.07273722309191391,
+      "high_pp": 0.725062045181596
+    },
+    {
+      "key": "1232",
+      "groups": "1|24|3",
+      "total_classes": 4,
+      "unified_AP": 0.22215115158393028,
+      "binary_AP": 0.22891433102030517,
+      "delta_pp": 0.6763179436374889,
+      "low_pp": 0.022071768243098963,
+      "high_pp": 1.3159887417297982
+    },
+    {
+      "key": "1233",
+      "groups": "1|2|34",
+      "total_classes": 4,
+      "unified_AP": 0.22332481095524492,
+      "binary_AP": 0.22891433102030517,
+      "delta_pp": 0.558952006506025,
+      "low_pp": 0.06831746744808333,
+      "high_pp": 1.1340312627329836
+    },
+    {
+      "key": "1112",
+      "groups": "123|4",
+      "total_classes": 3,
+      "unified_AP": 0.2279648750762023,
+      "binary_AP": 0.22891433102030517,
+      "delta_pp": 0.09494559441028672,
+      "low_pp": -0.03486806846167631,
+      "high_pp": 0.22410919069326102
+    },
+    {
+      "key": "1121",
+      "groups": "124|3",
+      "total_classes": 3,
+      "unified_AP": 0.22899845660783608,
+      "binary_AP": 0.22891433102030517,
+      "delta_pp": -0.008412558753090327,
+      "low_pp": -0.15491035164091607,
+      "high_pp": 0.1418969907549706
+    },
+    {
+      "key": "1122",
+      "groups": "12|34",
+      "total_classes": 3,
+      "unified_AP": 0.22696636455856184,
+      "binary_AP": 0.22891433102030517,
+      "delta_pp": 0.19479664617433334,
+      "low_pp": 0.046441067250415496,
+      "high_pp": 0.3807269886893558
+    },
+    {
+      "key": "1211",
+      "groups": "134|2",
+      "total_classes": 3,
+      "unified_AP": 0.22731852271852374,
+      "binary_AP": 0.22891433102030517,
+      "delta_pp": 0.15958083017814373,
+      "low_pp": -0.029625437676257943,
+      "high_pp": 0.3604321159037543
+    },
+    {
+      "key": "1212",
+      "groups": "13|24",
+      "total_classes": 3,
+      "unified_AP": 0.22616436647184746,
+      "binary_AP": 0.22891433102030517,
+      "delta_pp": 0.27499645484577173,
+      "low_pp": -0.006809065538160643,
+      "high_pp": 0.61541623155341
+    },
+    {
+      "key": "1221",
+      "groups": "14|23",
+      "total_classes": 3,
+      "unified_AP": 0.22936883371282277,
+      "binary_AP": 0.22891433102030517,
+      "delta_pp": -0.045450269251759434,
+      "low_pp": -0.1684683839177798,
+      "high_pp": 0.09226397654018594
+    },
+    {
+      "key": "1222",
+      "groups": "1|234",
+      "total_classes": 3,
+      "unified_AP": 0.22456686518821795,
+      "binary_AP": 0.22891433102030517,
+      "delta_pp": 0.4347465832087227,
+      "low_pp": 0.11223940670160588,
+      "high_pp": 0.8471703130395446
+    },
+    {
+      "key": "cyclic",
+      "groups": "cyclic",
+      "total_classes": 5,
+      "unified_AP": 0.22822823346758236,
+      "binary_AP": 0.22891433102030517,
+      "delta_pp": 0.06860975527228086,
+      "low_pp": -0.06662774454923526,
+      "high_pp": 0.20218715623934005
+    },
+    {
+      "key": "stay_switch",
+      "groups": "stay_switch",
+      "total_classes": 3,
+      "unified_AP": 0.22947666027507818,
+      "binary_AP": 0.22891433102030517,
+      "delta_pp": -0.056232925477300855,
+      "low_pp": -0.18271550727056057,
+      "high_pp": 0.07968525687845723
+    }
+  ]
+}

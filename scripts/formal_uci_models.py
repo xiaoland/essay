@@ -140,14 +140,15 @@ def loss_terms(mode, output, labels):
     return (exit_loss, category_loss), (len(labels), category_count)
 
 
-def fit_neural(architecture, mode, train, validation):
-    torch.manual_seed(SEED)
-    rng = np.random.default_rng(SEED)
+def fit_neural(architecture, mode, train, validation, *, seed=SEED, max_epochs=None):
+    max_epochs = MAX_EPOCHS if max_epochs is None else max_epochs
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
     model = PrefixModel(architecture, mode, train.numeric.shape[1])
     optimizer = torch.optim.Adam(model.parameters())
     continued = mode == "independent_category"
     best_loss, best_state, best_epoch = float("inf"), None, 0
-    for epoch in range(1, MAX_EPOCHS + 1):
+    for epoch in range(1, max_epochs + 1):
         model.train()
         for indices in train.batches(rng, continued):
             x, y = train.batch(indices)
@@ -203,19 +204,19 @@ def predict_neural(model, rows):
     return result if mode == "unified" else result[:, 0]
 
 
-def tabular_inputs(splits):
+def tabular_inputs(splits, numeric=NUMERIC):
     preprocessing = ColumnTransformer([
-        ("numeric", StandardScaler(), NUMERIC),
+        ("numeric", StandardScaler(), numeric),
         ("category", OneHotEncoder(sparse_output=False, handle_unknown="ignore"), ["category"]),
     ])
     preprocessing.fit(splits[0][0])
     return tuple((preprocessing.transform(x), y) for x, y in splits)
 
 
-def sequence_inputs(splits, sessions, limit):
-    scaler = StandardScaler().fit(splits[0][0][NUMERIC])
+def sequence_inputs(splits, sessions, limit, numeric=NUMERIC):
+    scaler = StandardScaler().fit(splits[0][0][numeric])
     return tuple(
-        NeuralRows(scaler.transform(x[NUMERIC]), y, x["category"].to_numpy(), prefix_lengths(ids, limit))
+        NeuralRows(scaler.transform(x[numeric]), y, x["category"].to_numpy(), prefix_lengths(ids, limit))
         for (x, y), ids in zip(splits, sessions)
     )
 

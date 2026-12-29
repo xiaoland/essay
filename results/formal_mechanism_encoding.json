@@ -1,0 +1,3304 @@
+{
+  "policy": {
+    "class_weight": null,
+    "relative_labels": "Exit=0; STAY_SAME=1; otherwise 1 plus cyclic offset in the formal category-code order.",
+    "thresholds": "Decode conditional predictions before shared validation threshold tuning and test evaluation.",
+    "bootstrap": "Paired percentile cluster bootstrap with the same draws for both gains and their difference.",
+    "scaling": "Original encoding. Freeze bucket-1 validation, test and training vocabulary; add only training rows."
+  },
+  "encoding_comparison": {
+    "uci": {
+      "original": {
+        "unified_exit_ap": 0.22141021830401145,
+        "independent_exit_ap": 0.22891433102030517,
+        "exit_ap_gain": 0.007504112716293726,
+        "gain_ci_95": [
+          0.0018680274099094826,
+          0.014596576192628583
+        ],
+        "thresholds": {
+          "tau_U": {
+            "threshold": 0.24927574641371772,
+            "validation_mean_macro_f1": 0.6196309716638292,
+            "validation_macro_f1_by_cell": {
+              "A": 0.619644187243748,
+              "C": 0.6196177560839103
+            }
+          },
+          "tau_S": {
+            "threshold": 0.23130545068987915,
+            "validation_mean_macro_f1": 0.6217925821809729,
+            "validation_macro_f1_by_cell": {
+              "B": 0.6218058185376515,
+              "D": 0.6217793458242944
+            }
+          },
+          "A_indiv": {
+            "threshold": 0.24927574641371772,
+            "validation_mean_macro_f1": 0.619644187243748,
+            "validation_macro_f1_by_cell": {
+              "A_indiv": 0.619644187243748
+            }
+          },
+          "D_indiv": {
+            "threshold": 0.23130545068987915,
+            "validation_mean_macro_f1": 0.6217793458242944,
+            "validation_macro_f1_by_cell": {
+              "D_indiv": 0.6217793458242944
+            }
+          }
+        },
+        "macro_f1": {
+          "A": 0.6277839566764735,
+          "B": 0.6304390738641921,
+          "C": 0.6278591999295375,
+          "D": 0.6305843979758973
+        }
+      },
+      "relative": {
+        "unified_exit_ap": 0.22822823346758236,
+        "independent_exit_ap": 0.22891433102030517,
+        "exit_ap_gain": 0.0006860975527228086,
+        "gain_ci_95": [
+          -0.0006662774454924608,
+          0.0020218715623934267
+        ],
+        "thresholds": {
+          "tau_U": {
+            "threshold": 0.23061387672155978,
+            "validation_mean_macro_f1": 0.6216350438299201,
+            "validation_macro_f1_by_cell": {
+              "A": 0.6216519944189531,
+              "C": 0.6216180932408871
+            }
+          },
+          "tau_S": {
+            "threshold": 0.23130545068987915,
+            "validation_mean_macro_f1": 0.6218200622949721,
+            "validation_macro_f1_by_cell": {
+              "B": 0.6218363602577257,
+              "D": 0.6218037643322185
+            }
+          },
+          "A_indiv": {
+            "threshold": 0.23061387672155978,
+            "validation_mean_macro_f1": 0.6216519944189531,
+            "validation_macro_f1_by_cell": {
+              "A_indiv": 0.6216519944189531
+            }
+          },
+          "D_indiv": {
+            "threshold": 0.23130545068987915,
+            "validation_mean_macro_f1": 0.6218037643322185,
+            "validation_macro_f1_by_cell": {
+              "D_indiv": 0.6218037643322185
+            }
+          }
+        },
+        "macro_f1": {
+          "A": 0.6294933702080876,
+          "B": 0.6304735910465192,
+          "C": 0.6295206306061015,
+          "D": 0.6305028351750532
+        }
+      },
+      "gain_relative_minus_original": {
+        "difference": -0.006818015163570917,
+        "ci_95": [
+          -0.013557629611073832,
+          -0.0014434326721279981
+        ]
+      },
+      "bootstrap": {
+        "resamples": 1000,
+        "seed": 42,
+        "test_clusters": 6995
+      },
+      "round_trip": {
+        "train": {
+          "rows": 83853,
+          "exact_matches": 83853
+        },
+        "validation": {
+          "rows": 32242,
+          "exact_matches": 32242
+        },
+        "test": {
+          "rows": 49379,
+          "exact_matches": 49379
+        }
+      },
+      "cluster_unit": "session_id",
+      "test_continue_rows": 42384,
+      "test_stay_same_rows": 34678,
+      "test_stay_same_rate": 0.8181861079652699,
+      "splits": {
+        "train": {
+          "months": [
+            4,
+            5
+          ],
+          "clicks": 83853,
+          "sessions": 12147,
+          "target_counts": {
+            "0": 12147,
+            "1": 20729,
+            "2": 16672,
+            "3": 17435,
+            "4": 16870
+          }
+        },
+        "validation": {
+          "months": [
+            6
+          ],
+          "clicks": 32242,
+          "sessions": 4884,
+          "target_counts": {
+            "0": 4884,
+            "1": 7652,
+            "2": 6804,
+            "3": 6833,
+            "4": 6069
+          }
+        },
+        "test": {
+          "months": [
+            7,
+            8
+          ],
+          "clicks": 49379,
+          "sessions": 6995,
+          "target_counts": {
+            "0": 6995,
+            "1": 12114,
+            "2": 8460,
+            "3": 9864,
+            "4": 11946
+          }
+        }
+      }
+    },
+    "rees46": {
+      "original": {
+        "unified_exit_ap": 0.2582307951868354,
+        "independent_exit_ap": 0.265317525173438,
+        "exit_ap_gain": 0.007086729986602591,
+        "gain_ci_95": [
+          0.005731272552980915,
+          0.008431246670759184
+        ],
+        "thresholds": {
+          "tau_U": {
+            "threshold": 0.8348813598339321,
+            "validation_mean_macro_f1": 0.6601866803632079,
+            "validation_macro_f1_by_cell": {
+              "A": 0.6649991238541323,
+              "C": 0.6553742368722837
+            }
+          },
+          "tau_S": {
+            "threshold": 0.3193186037964405,
+            "validation_mean_macro_f1": 0.6696567662059951,
+            "validation_macro_f1_by_cell": {
+              "B": 0.6750793083882678,
+              "D": 0.6642342240237225
+            }
+          },
+          "A_indiv": {
+            "threshold": 0.62422244500431,
+            "validation_mean_macro_f1": 0.6653824428359626,
+            "validation_macro_f1_by_cell": {
+              "A_indiv": 0.6653824428359626
+            }
+          },
+          "D_indiv": {
+            "threshold": 0.3193186037964405,
+            "validation_mean_macro_f1": 0.6642342240237225,
+            "validation_macro_f1_by_cell": {
+              "D_indiv": 0.6642342240237225
+            }
+          }
+        },
+        "macro_f1": {
+          "A": 0.6610597181102263,
+          "B": 0.6686043112012976,
+          "C": 0.6542351912416579,
+          "D": 0.6606030298383229
+        }
+      },
+      "relative": {
+        "unified_exit_ap": 0.26496500418363195,
+        "independent_exit_ap": 0.265317525173438,
+        "exit_ap_gain": 0.00035252098980603774,
+        "gain_ci_95": [
+          -0.00021073922377338737,
+          0.0009130503913602094
+        ],
+        "thresholds": {
+          "tau_U": {
+            "threshold": 0.31388521310345374,
+            "validation_mean_macro_f1": 0.696580011769198,
+            "validation_macro_f1_by_cell": {
+              "A": 0.696041093496237,
+              "C": 0.6971189300421591
+            }
+          },
+          "tau_S": {
+            "threshold": 0.3193186037964405,
+            "validation_mean_macro_f1": 0.6971153833866562,
+            "validation_macro_f1_by_cell": {
+              "B": 0.6966016079757026,
+              "D": 0.6976291587976099
+            }
+          },
+          "A_indiv": {
+            "threshold": 0.31388521310345374,
+            "validation_mean_macro_f1": 0.696041093496237,
+            "validation_macro_f1_by_cell": {
+              "A_indiv": 0.696041093496237
+            }
+          },
+          "D_indiv": {
+            "threshold": 0.3193186037964405,
+            "validation_mean_macro_f1": 0.6976291587976099,
+            "validation_macro_f1_by_cell": {
+              "D_indiv": 0.6976291587976099
+            }
+          }
+        },
+        "macro_f1": {
+          "A": 0.6951378048525846,
+          "B": 0.696094717334656,
+          "C": 0.6971498607080474,
+          "D": 0.6981017172057612
+        }
+      },
+      "gain_relative_minus_original": {
+        "difference": -0.0067342089967965535,
+        "ci_95": [
+          -0.007958082283680981,
+          -0.005432552076764083
+        ]
+      },
+      "bootstrap": {
+        "resamples": 1000,
+        "seed": 42,
+        "test_clusters": 36958
+      },
+      "round_trip": {
+        "train": {
+          "rows": 289835,
+          "exact_matches": 289835
+        },
+        "validation": {
+          "rows": 130308,
+          "exact_matches": 130308
+        },
+        "test": {
+          "rows": 672464,
+          "exact_matches": 672464
+        }
+      },
+      "cluster_unit": "user_id",
+      "test_continue_rows": 567932,
+      "test_stay_same_rows": 528734,
+      "test_stay_same_rate": 0.9309811738024975,
+      "cohort": {
+        "bucket": 1,
+        "raw_rows": 1094697,
+        "unique_users": 53137,
+        "pilot_bucket": 0,
+        "pilot_unique_users": 53389,
+        "overlapping_users": 0
+      },
+      "category_vocab": {
+        "electronics": 1,
+        "appliances": 2,
+        "computers": 3,
+        "apparel": 4,
+        "auto": 5,
+        "furniture": 6,
+        "construction": 7,
+        "kids": 8,
+        "accessories": 9,
+        "sport": 10,
+        "unknown": 11,
+        "multi_category": 12,
+        "other": 13
+      }
+    }
+  },
+  "rees46_stage2_diagnosis": {
+    "1x": {
+      "train_buckets": [
+        1
+      ],
+      "train_interactions": 289835,
+      "train_users": 23078,
+      "validation_interactions": 130308,
+      "test_interactions": 672464,
+      "tau_S": 0.3193186037964405,
+      "macro_f1_difference_d_minus_b": -0.008001281362974741,
+      "classes": [
+        {
+          "class": "Exit",
+          "support": 104532,
+          "f1_b": 0.15619861404745125,
+          "f1_d": 0.15619861404745125,
+          "f1_difference_d_minus_b": 0.0,
+          "macro_f1_contribution": 0.0,
+          "top_confusion_b": {
+            "target": "electronics",
+            "count": 35467
+          },
+          "top_confusion_d": {
+            "target": "electronics",
+            "count": 35462
+          },
+          "predicted_count_b": 31692,
+          "true_positive_count_b": 10639,
+          "confusion_counts_b": {
+            "Exit": 10639,
+            "electronics": 35467,
+            "appliances": 10491,
+            "computers": 5088,
+            "apparel": 4322,
+            "auto": 1595,
+            "furniture": 2813,
+            "construction": 1314,
+            "kids": 1226,
+            "accessories": 372,
+            "sport": 284,
+            "unknown": 30891,
+            "multi_category": 0,
+            "other": 30
+          },
+          "predicted_count_d": 31692,
+          "true_positive_count_d": 10639,
+          "confusion_counts_d": {
+            "Exit": 10639,
+            "electronics": 35462,
+            "appliances": 10491,
+            "computers": 5086,
+            "apparel": 4322,
+            "auto": 1600,
+            "furniture": 2797,
+            "construction": 1316,
+            "kids": 1228,
+            "accessories": 385,
+            "sport": 294,
+            "unknown": 30887,
+            "multi_category": 0,
+            "other": 25
+          }
+        },
+        {
+          "class": "electronics",
+          "support": 198807,
+          "f1_b": 0.842029020151555,
+          "f1_d": 0.8419839791935094,
+          "f1_difference_d_minus_b": -4.50409580455835e-05,
+          "macro_f1_contribution": -3.21721128897025e-06,
+          "top_confusion_b": {
+            "target": "Exit",
+            "count": 15118
+          },
+          "top_confusion_d": {
+            "target": "Exit",
+            "count": 15118
+          },
+          "predicted_count_b": 219523,
+          "true_positive_count_b": 176123,
+          "confusion_counts_b": {
+            "Exit": 15118,
+            "electronics": 176123,
+            "appliances": 1021,
+            "computers": 804,
+            "apparel": 497,
+            "auto": 313,
+            "furniture": 200,
+            "construction": 110,
+            "kids": 95,
+            "accessories": 65,
+            "sport": 30,
+            "unknown": 4426,
+            "multi_category": 0,
+            "other": 5
+          },
+          "predicted_count_d": 219524,
+          "true_positive_count_d": 176114,
+          "confusion_counts_d": {
+            "Exit": 15118,
+            "electronics": 176114,
+            "appliances": 1022,
+            "computers": 805,
+            "apparel": 498,
+            "auto": 313,
+            "furniture": 197,
+            "construction": 113,
+            "kids": 93,
+            "accessories": 64,
+            "sport": 38,
+            "unknown": 4427,
+            "multi_category": 0,
+            "other": 5
+          }
+        },
+        {
+          "class": "appliances",
+          "support": 76731,
+          "f1_b": 0.8771133844112485,
+          "f1_d": 0.8771444991990609,
+          "f1_difference_d_minus_b": 3.111478781236965e-05,
+          "macro_f1_contribution": 2.2224848437406893e-06,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 2595
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 2588
+          },
+          "predicted_count_b": 86810,
+          "true_positive_count_b": 71722,
+          "confusion_counts_b": {
+            "Exit": 501,
+            "electronics": 1102,
+            "appliances": 71722,
+            "computers": 179,
+            "apparel": 159,
+            "auto": 63,
+            "furniture": 177,
+            "construction": 164,
+            "kids": 36,
+            "accessories": 22,
+            "sport": 9,
+            "unknown": 2595,
+            "multi_category": 0,
+            "other": 2
+          },
+          "predicted_count_d": 86827,
+          "true_positive_count_d": 71732,
+          "confusion_counts_d": {
+            "Exit": 501,
+            "electronics": 1100,
+            "appliances": 71732,
+            "computers": 179,
+            "apparel": 158,
+            "auto": 61,
+            "furniture": 174,
+            "construction": 170,
+            "kids": 36,
+            "accessories": 21,
+            "sport": 10,
+            "unknown": 2588,
+            "multi_category": 0,
+            "other": 1
+          }
+        },
+        {
+          "class": "computers",
+          "support": 33684,
+          "f1_b": 0.8717176184421471,
+          "f1_d": 0.8709793401001189,
+          "f1_difference_d_minus_b": -0.0007382783420282202,
+          "macro_f1_contribution": -5.2734167287730015e-05,
+          "top_confusion_b": {
+            "target": "electronics",
+            "count": 768
+          },
+          "top_confusion_d": {
+            "target": "electronics",
+            "count": 778
+          },
+          "predicted_count_b": 38672,
+          "true_positive_count_b": 31537,
+          "confusion_counts_b": {
+            "Exit": 217,
+            "electronics": 768,
+            "appliances": 165,
+            "computers": 31537,
+            "apparel": 60,
+            "auto": 18,
+            "furniture": 88,
+            "construction": 24,
+            "kids": 11,
+            "accessories": 76,
+            "sport": 3,
+            "unknown": 715,
+            "multi_category": 0,
+            "other": 2
+          },
+          "predicted_count_d": 38630,
+          "true_positive_count_d": 31492,
+          "confusion_counts_d": {
+            "Exit": 217,
+            "electronics": 778,
+            "appliances": 174,
+            "computers": 31492,
+            "apparel": 60,
+            "auto": 18,
+            "furniture": 88,
+            "construction": 24,
+            "kids": 11,
+            "accessories": 78,
+            "sport": 3,
+            "unknown": 739,
+            "multi_category": 0,
+            "other": 2
+          }
+        },
+        {
+          "class": "apparel",
+          "support": 28430,
+          "f1_b": 0.8390012985091799,
+          "f1_d": 0.8389822150629541,
+          "f1_difference_d_minus_b": -1.9083446225809375e-05,
+          "macro_f1_contribution": -1.3631033018435268e-06,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 1589
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 1587
+          },
+          "predicted_count_b": 32409,
+          "true_positive_count_b": 25522,
+          "confusion_counts_b": {
+            "Exit": 229,
+            "electronics": 539,
+            "appliances": 190,
+            "computers": 55,
+            "apparel": 25522,
+            "auto": 28,
+            "furniture": 102,
+            "construction": 37,
+            "kids": 42,
+            "accessories": 67,
+            "sport": 28,
+            "unknown": 1589,
+            "multi_category": 0,
+            "other": 2
+          },
+          "predicted_count_d": 32408,
+          "true_positive_count_d": 25521,
+          "confusion_counts_d": {
+            "Exit": 229,
+            "electronics": 536,
+            "appliances": 192,
+            "computers": 56,
+            "apparel": 25521,
+            "auto": 27,
+            "furniture": 102,
+            "construction": 37,
+            "kids": 43,
+            "accessories": 71,
+            "sport": 28,
+            "unknown": 1587,
+            "multi_category": 0,
+            "other": 1
+          }
+        },
+        {
+          "class": "auto",
+          "support": 9833,
+          "f1_b": 0.8121102489646308,
+          "f1_d": 0.8121460187520823,
+          "f1_difference_d_minus_b": 3.57697874514562e-05,
+          "macro_f1_contribution": 2.5549848179611575e-06,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 619
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 620
+          },
+          "predicted_count_b": 11174,
+          "true_positive_count_b": 8530,
+          "confusion_counts_b": {
+            "Exit": 197,
+            "electronics": 316,
+            "appliances": 50,
+            "computers": 21,
+            "apparel": 40,
+            "auto": 8530,
+            "furniture": 13,
+            "construction": 33,
+            "kids": 4,
+            "accessories": 7,
+            "sport": 3,
+            "unknown": 619,
+            "multi_category": 0,
+            "other": 0
+          },
+          "predicted_count_d": 11178,
+          "true_positive_count_d": 8532,
+          "confusion_counts_d": {
+            "Exit": 197,
+            "electronics": 307,
+            "appliances": 50,
+            "computers": 21,
+            "apparel": 40,
+            "auto": 8532,
+            "furniture": 13,
+            "construction": 34,
+            "kids": 5,
+            "accessories": 8,
+            "sport": 5,
+            "unknown": 620,
+            "multi_category": 0,
+            "other": 1
+          }
+        },
+        {
+          "class": "furniture",
+          "support": 17945,
+          "f1_b": 0.7794244042192994,
+          "f1_d": 0.7732367378008768,
+          "f1_difference_d_minus_b": -0.0061876664184226104,
+          "macro_f1_contribution": -0.00044197617274447217,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 2105
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 2334
+          },
+          "predicted_count_b": 20450,
+          "true_positive_count_b": 14963,
+          "confusion_counts_b": {
+            "Exit": 115,
+            "electronics": 237,
+            "appliances": 201,
+            "computers": 86,
+            "apparel": 82,
+            "auto": 13,
+            "furniture": 14963,
+            "construction": 26,
+            "kids": 91,
+            "accessories": 7,
+            "sport": 19,
+            "unknown": 2105,
+            "multi_category": 0,
+            "other": 0
+          },
+          "predicted_count_d": 20152,
+          "true_positive_count_d": 14729,
+          "confusion_counts_d": {
+            "Exit": 115,
+            "electronics": 241,
+            "appliances": 200,
+            "computers": 86,
+            "apparel": 82,
+            "auto": 13,
+            "furniture": 14729,
+            "construction": 30,
+            "kids": 89,
+            "accessories": 7,
+            "sport": 19,
+            "unknown": 2334,
+            "multi_category": 0,
+            "other": 0
+          }
+        },
+        {
+          "class": "construction",
+          "support": 8572,
+          "f1_b": 0.7952240758913968,
+          "f1_d": 0.7941032475656857,
+          "f1_difference_d_minus_b": -0.0011208283257110319,
+          "macro_f1_contribution": -8.005916612221656e-05,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 771
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 765
+          },
+          "predicted_count_b": 9770,
+          "true_positive_count_b": 7293,
+          "confusion_counts_b": {
+            "Exit": 42,
+            "electronics": 145,
+            "appliances": 170,
+            "computers": 26,
+            "apparel": 35,
+            "auto": 35,
+            "furniture": 28,
+            "construction": 7293,
+            "kids": 7,
+            "accessories": 12,
+            "sport": 5,
+            "unknown": 771,
+            "multi_category": 0,
+            "other": 3
+          },
+          "predicted_count_d": 9811,
+          "true_positive_count_d": 7299,
+          "confusion_counts_d": {
+            "Exit": 42,
+            "electronics": 146,
+            "appliances": 172,
+            "computers": 26,
+            "apparel": 35,
+            "auto": 34,
+            "furniture": 26,
+            "construction": 7299,
+            "kids": 7,
+            "accessories": 12,
+            "sport": 6,
+            "unknown": 765,
+            "multi_category": 0,
+            "other": 2
+          }
+        },
+        {
+          "class": "kids",
+          "support": 5803,
+          "f1_b": 0.744,
+          "f1_d": 0.7439814444533313,
+          "f1_difference_d_minus_b": -1.8555546668741485e-05,
+          "macro_f1_contribution": -1.3253961906243918e-06,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 700
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 710
+          },
+          "predicted_count_b": 6697,
+          "true_positive_count_b": 4650,
+          "confusion_counts_b": {
+            "Exit": 111,
+            "electronics": 89,
+            "appliances": 52,
+            "computers": 25,
+            "apparel": 53,
+            "auto": 4,
+            "furniture": 101,
+            "construction": 5,
+            "kids": 4650,
+            "accessories": 3,
+            "sport": 10,
+            "unknown": 700,
+            "multi_category": 0,
+            "other": 0
+          },
+          "predicted_count_d": 6700,
+          "true_positive_count_d": 4651,
+          "confusion_counts_d": {
+            "Exit": 111,
+            "electronics": 89,
+            "appliances": 45,
+            "computers": 25,
+            "apparel": 54,
+            "auto": 6,
+            "furniture": 95,
+            "construction": 5,
+            "kids": 4651,
+            "accessories": 3,
+            "sport": 9,
+            "unknown": 710,
+            "multi_category": 0,
+            "other": 0
+          }
+        },
+        {
+          "class": "accessories",
+          "support": 3730,
+          "f1_b": 0.7728473322768094,
+          "f1_d": 0.7792887029288703,
+          "f1_difference_d_minus_b": 0.006441370652060963,
+          "macro_f1_contribution": 0.0004600979037186402,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 492
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 433
+          },
+          "predicted_count_b": 3842,
+          "true_positive_count_b": 2926,
+          "confusion_counts_b": {
+            "Exit": 14,
+            "electronics": 79,
+            "appliances": 20,
+            "computers": 83,
+            "apparel": 52,
+            "auto": 21,
+            "furniture": 13,
+            "construction": 20,
+            "kids": 8,
+            "accessories": 2926,
+            "sport": 2,
+            "unknown": 492,
+            "multi_category": 0,
+            "other": 0
+          },
+          "predicted_count_d": 3918,
+          "true_positive_count_d": 2980,
+          "confusion_counts_d": {
+            "Exit": 14,
+            "electronics": 79,
+            "appliances": 20,
+            "computers": 88,
+            "apparel": 52,
+            "auto": 21,
+            "furniture": 12,
+            "construction": 20,
+            "kids": 8,
+            "accessories": 2980,
+            "sport": 3,
+            "unknown": 433,
+            "multi_category": 0,
+            "other": 0
+          }
+        },
+        {
+          "class": "sport",
+          "support": 2014,
+          "f1_b": 0.6611009653013306,
+          "f1_d": 0.6471968709256845,
+          "f1_difference_d_minus_b": -0.013904094375646103,
+          "macro_f1_contribution": -0.000993149598260436,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 535
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 552
+          },
+          "predicted_count_b": 1819,
+          "true_positive_count_b": 1267,
+          "confusion_counts_b": {
+            "Exit": 57,
+            "electronics": 55,
+            "appliances": 12,
+            "computers": 4,
+            "apparel": 27,
+            "auto": 6,
+            "furniture": 21,
+            "construction": 8,
+            "kids": 20,
+            "accessories": 2,
+            "sport": 1267,
+            "unknown": 535,
+            "multi_category": 0,
+            "other": 0
+          },
+          "predicted_count_d": 1821,
+          "true_positive_count_d": 1241,
+          "confusion_counts_d": {
+            "Exit": 57,
+            "electronics": 64,
+            "appliances": 12,
+            "computers": 4,
+            "apparel": 27,
+            "auto": 6,
+            "furniture": 21,
+            "construction": 8,
+            "kids": 19,
+            "accessories": 2,
+            "sport": 1241,
+            "unknown": 552,
+            "multi_category": 0,
+            "other": 1
+          }
+        },
+        {
+          "class": "unknown",
+          "support": 181818,
+          "f1_b": 0.836325248389018,
+          "f1_d": 0.835808237304675,
+          "f1_difference_d_minus_b": -0.0005170110843429887,
+          "macro_f1_contribution": -3.6929363167356334e-05,
+          "top_confusion_b": {
+            "target": "electronics",
+            "count": 4594
+          },
+          "top_confusion_d": {
+            "target": "electronics",
+            "count": 4599
+          },
+          "predicted_count_b": 209403,
+          "true_positive_count_b": 163594,
+          "confusion_counts_b": {
+            "Exit": 4437,
+            "electronics": 4594,
+            "appliances": 2709,
+            "computers": 754,
+            "apparel": 1559,
+            "auto": 547,
+            "furniture": 1931,
+            "construction": 731,
+            "kids": 505,
+            "accessories": 283,
+            "sport": 158,
+            "unknown": 163594,
+            "multi_category": 0,
+            "other": 16
+          },
+          "predicted_count_d": 209645,
+          "true_positive_count_d": 163594,
+          "confusion_counts_d": {
+            "Exit": 4437,
+            "electronics": 4599,
+            "appliances": 2707,
+            "computers": 752,
+            "apparel": 1556,
+            "auto": 546,
+            "furniture": 1898,
+            "construction": 750,
+            "kids": 508,
+            "accessories": 287,
+            "sport": 164,
+            "unknown": 163594,
+            "multi_category": 0,
+            "other": 20
+          }
+        },
+        {
+          "class": "multi_category",
+          "support": 2,
+          "f1_b": 0.0,
+          "f1_d": 0.0,
+          "f1_difference_d_minus_b": 0.0,
+          "macro_f1_contribution": 0.0,
+          "top_confusion_b": {
+            "target": "sport",
+            "count": 1
+          },
+          "top_confusion_d": {
+            "target": "sport",
+            "count": 1
+          },
+          "predicted_count_b": 0,
+          "true_positive_count_b": 0,
+          "confusion_counts_b": {
+            "Exit": 0,
+            "electronics": 0,
+            "appliances": 0,
+            "computers": 0,
+            "apparel": 0,
+            "auto": 0,
+            "furniture": 0,
+            "construction": 0,
+            "kids": 0,
+            "accessories": 0,
+            "sport": 1,
+            "unknown": 1,
+            "multi_category": 0,
+            "other": 0
+          },
+          "predicted_count_d": 0,
+          "true_positive_count_d": 0,
+          "confusion_counts_d": {
+            "Exit": 0,
+            "electronics": 0,
+            "appliances": 0,
+            "computers": 0,
+            "apparel": 0,
+            "auto": 0,
+            "furniture": 0,
+            "construction": 0,
+            "kids": 0,
+            "accessories": 0,
+            "sport": 1,
+            "unknown": 1,
+            "multi_category": 0,
+            "other": 0
+          }
+        },
+        {
+          "class": "other",
+          "support": 563,
+          "f1_b": 0.3733681462140992,
+          "f1_d": 0.27739251040221913,
+          "f1_difference_d_minus_b": -0.09597563581188007,
+          "macro_f1_contribution": -0.0068554025579914335,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 370
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 408
+          },
+          "predicted_count_b": 203,
+          "true_positive_count_b": 143,
+          "confusion_counts_b": {
+            "Exit": 15,
+            "electronics": 9,
+            "appliances": 7,
+            "computers": 10,
+            "apparel": 1,
+            "auto": 1,
+            "furniture": 0,
+            "construction": 5,
+            "kids": 2,
+            "accessories": 0,
+            "sport": 0,
+            "unknown": 370,
+            "multi_category": 0,
+            "other": 143
+          },
+          "predicted_count_d": 158,
+          "true_positive_count_d": 100,
+          "confusion_counts_d": {
+            "Exit": 15,
+            "electronics": 9,
+            "appliances": 10,
+            "computers": 10,
+            "apparel": 3,
+            "auto": 1,
+            "furniture": 0,
+            "construction": 5,
+            "kids": 2,
+            "accessories": 0,
+            "sport": 0,
+            "unknown": 408,
+            "multi_category": 0,
+            "other": 100
+          }
+        }
+      ]
+    },
+    "2x": {
+      "train_buckets": [
+        1,
+        2
+      ],
+      "train_interactions": 578121,
+      "train_users": 46244,
+      "validation_interactions": 130308,
+      "test_interactions": 672464,
+      "tau_S": 0.30643091627975283,
+      "macro_f1_difference_d_minus_b": 0.007875185861018688,
+      "classes": [
+        {
+          "class": "Exit",
+          "support": 104532,
+          "f1_b": 0.20090016366612112,
+          "f1_d": 0.20090016366612112,
+          "f1_difference_d_minus_b": 0.0,
+          "macro_f1_contribution": 0.0,
+          "top_confusion_b": {
+            "target": "electronics",
+            "count": 32992
+          },
+          "top_confusion_d": {
+            "target": "electronics",
+            "count": 33024
+          },
+          "predicted_count_b": 46996,
+          "true_positive_count_b": 15221,
+          "confusion_counts_b": {
+            "Exit": 15221,
+            "electronics": 32992,
+            "appliances": 10349,
+            "computers": 4830,
+            "apparel": 4149,
+            "auto": 1484,
+            "furniture": 2784,
+            "construction": 1308,
+            "kids": 1128,
+            "accessories": 392,
+            "sport": 290,
+            "unknown": 29527,
+            "multi_category": 0,
+            "other": 78
+          },
+          "predicted_count_d": 46996,
+          "true_positive_count_d": 15221,
+          "confusion_counts_d": {
+            "Exit": 15221,
+            "electronics": 33024,
+            "appliances": 10364,
+            "computers": 4844,
+            "apparel": 4152,
+            "auto": 1485,
+            "furniture": 2771,
+            "construction": 1302,
+            "kids": 1120,
+            "accessories": 379,
+            "sport": 269,
+            "unknown": 29545,
+            "multi_category": 0,
+            "other": 56
+          }
+        },
+        {
+          "class": "electronics",
+          "support": 198807,
+          "f1_b": 0.8308160414274325,
+          "f1_d": 0.8316830718016079,
+          "f1_difference_d_minus_b": 0.0008670303741754593,
+          "macro_f1_contribution": 6.19307410125328e-05,
+          "top_confusion_b": {
+            "target": "Exit",
+            "count": 20635
+          },
+          "top_confusion_d": {
+            "target": "Exit",
+            "count": 20635
+          },
+          "predicted_count_b": 211356,
+          "true_positive_count_b": 170385,
+          "confusion_counts_b": {
+            "Exit": 20635,
+            "electronics": 170385,
+            "appliances": 1058,
+            "computers": 862,
+            "apparel": 469,
+            "auto": 304,
+            "furniture": 209,
+            "construction": 121,
+            "kids": 95,
+            "accessories": 88,
+            "sport": 45,
+            "unknown": 4473,
+            "multi_category": 0,
+            "other": 63
+          },
+          "predicted_count_d": 211532,
+          "true_positive_count_d": 170636,
+          "confusion_counts_d": {
+            "Exit": 20635,
+            "electronics": 170636,
+            "appliances": 1035,
+            "computers": 774,
+            "apparel": 466,
+            "auto": 297,
+            "furniture": 197,
+            "construction": 110,
+            "kids": 89,
+            "accessories": 59,
+            "sport": 38,
+            "unknown": 4393,
+            "multi_category": 0,
+            "other": 78
+          }
+        },
+        {
+          "class": "appliances",
+          "support": 76731,
+          "f1_b": 0.8748359398957375,
+          "f1_d": 0.8760327539287553,
+          "f1_difference_d_minus_b": 0.0011968140330178567,
+          "macro_f1_contribution": 8.548671664413263e-05,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 2621
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 2546
+          },
+          "predicted_count_b": 86319,
+          "true_positive_count_b": 71321,
+          "confusion_counts_b": {
+            "Exit": 805,
+            "electronics": 1123,
+            "appliances": 71321,
+            "computers": 193,
+            "apparel": 156,
+            "auto": 60,
+            "furniture": 174,
+            "construction": 170,
+            "kids": 35,
+            "accessories": 32,
+            "sport": 8,
+            "unknown": 2621,
+            "multi_category": 0,
+            "other": 33
+          },
+          "predicted_count_d": 86425,
+          "true_positive_count_d": 71465,
+          "confusion_counts_d": {
+            "Exit": 805,
+            "electronics": 1112,
+            "appliances": 71465,
+            "computers": 177,
+            "apparel": 156,
+            "auto": 65,
+            "furniture": 171,
+            "construction": 164,
+            "kids": 36,
+            "accessories": 24,
+            "sport": 9,
+            "unknown": 2546,
+            "multi_category": 0,
+            "other": 1
+          }
+        },
+        {
+          "class": "computers",
+          "support": 33684,
+          "f1_b": 0.8585010166164201,
+          "f1_d": 0.8656812519246382,
+          "f1_difference_d_minus_b": 0.007180235308218097,
+          "macro_f1_contribution": 0.000512873950587007,
+          "top_confusion_b": {
+            "target": "electronics",
+            "count": 874
+          },
+          "top_confusion_d": {
+            "target": "Exit",
+            "count": 838
+          },
+          "predicted_count_b": 37631,
+          "true_positive_count_b": 30612,
+          "confusion_counts_b": {
+            "Exit": 838,
+            "electronics": 874,
+            "appliances": 174,
+            "computers": 30612,
+            "apparel": 60,
+            "auto": 19,
+            "furniture": 97,
+            "construction": 31,
+            "kids": 9,
+            "accessories": 89,
+            "sport": 10,
+            "unknown": 771,
+            "multi_category": 0,
+            "other": 100
+          },
+          "predicted_count_d": 37758,
+          "true_positive_count_d": 30923,
+          "confusion_counts_d": {
+            "Exit": 838,
+            "electronics": 785,
+            "appliances": 160,
+            "computers": 30923,
+            "apparel": 60,
+            "auto": 18,
+            "furniture": 88,
+            "construction": 23,
+            "kids": 9,
+            "accessories": 83,
+            "sport": 3,
+            "unknown": 684,
+            "multi_category": 0,
+            "other": 10
+          }
+        },
+        {
+          "class": "apparel",
+          "support": 28430,
+          "f1_b": 0.835598232381965,
+          "f1_d": 0.8358084986212166,
+          "f1_difference_d_minus_b": 0.00021026623925168852,
+          "macro_f1_contribution": 1.5019017089406323e-05,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 1540
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 1552
+          },
+          "predicted_count_b": 31764,
+          "true_positive_count_b": 25149,
+          "confusion_counts_b": {
+            "Exit": 635,
+            "electronics": 523,
+            "appliances": 183,
+            "computers": 59,
+            "apparel": 25149,
+            "auto": 28,
+            "furniture": 103,
+            "construction": 39,
+            "kids": 43,
+            "accessories": 72,
+            "sport": 30,
+            "unknown": 1540,
+            "multi_category": 0,
+            "other": 26
+          },
+          "predicted_count_d": 31768,
+          "true_positive_count_d": 25157,
+          "confusion_counts_d": {
+            "Exit": 635,
+            "electronics": 532,
+            "appliances": 186,
+            "computers": 55,
+            "apparel": 25157,
+            "auto": 29,
+            "furniture": 103,
+            "construction": 37,
+            "kids": 43,
+            "accessories": 68,
+            "sport": 31,
+            "unknown": 1552,
+            "multi_category": 0,
+            "other": 2
+          }
+        },
+        {
+          "class": "auto",
+          "support": 9833,
+          "f1_b": 0.8031045355323794,
+          "f1_d": 0.8015734265734266,
+          "f1_difference_d_minus_b": -0.0015311089589528093,
+          "macro_f1_contribution": -0.00010936492563948638,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 620
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 620
+          },
+          "predicted_count_b": 10782,
+          "true_positive_count_b": 8278,
+          "confusion_counts_b": {
+            "Exit": 444,
+            "electronics": 304,
+            "appliances": 50,
+            "computers": 20,
+            "apparel": 40,
+            "auto": 8278,
+            "furniture": 13,
+            "construction": 32,
+            "kids": 5,
+            "accessories": 8,
+            "sport": 7,
+            "unknown": 620,
+            "multi_category": 0,
+            "other": 12
+          },
+          "predicted_count_d": 10759,
+          "true_positive_count_d": 8253,
+          "confusion_counts_d": {
+            "Exit": 444,
+            "electronics": 337,
+            "appliances": 49,
+            "computers": 20,
+            "apparel": 40,
+            "auto": 8253,
+            "furniture": 13,
+            "construction": 33,
+            "kids": 5,
+            "accessories": 7,
+            "sport": 5,
+            "unknown": 620,
+            "multi_category": 0,
+            "other": 7
+          }
+        },
+        {
+          "class": "furniture",
+          "support": 17945,
+          "f1_b": 0.7783837382250868,
+          "f1_d": 0.7780539493995448,
+          "f1_difference_d_minus_b": -0.00032978882554202116,
+          "macro_f1_contribution": -2.355634468157294e-05,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 1958
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 2025
+          },
+          "predicted_count_b": 20378,
+          "true_positive_count_b": 14915,
+          "confusion_counts_b": {
+            "Exit": 258,
+            "electronics": 241,
+            "appliances": 204,
+            "computers": 99,
+            "apparel": 79,
+            "auto": 10,
+            "furniture": 14915,
+            "construction": 27,
+            "kids": 94,
+            "accessories": 10,
+            "sport": 21,
+            "unknown": 1958,
+            "multi_category": 0,
+            "other": 29
+          },
+          "predicted_count_d": 20276,
+          "true_positive_count_d": 14869,
+          "confusion_counts_d": {
+            "Exit": 258,
+            "electronics": 238,
+            "appliances": 199,
+            "computers": 83,
+            "apparel": 79,
+            "auto": 10,
+            "furniture": 14869,
+            "construction": 26,
+            "kids": 88,
+            "accessories": 7,
+            "sport": 22,
+            "unknown": 2025,
+            "multi_category": 0,
+            "other": 41
+          }
+        },
+        {
+          "class": "construction",
+          "support": 8572,
+          "f1_b": 0.7890859481582537,
+          "f1_d": 0.7947822290142997,
+          "f1_difference_d_minus_b": 0.00569628085604601,
+          "macro_f1_contribution": 0.0004068772040032864,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 776
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 754
+          },
+          "predicted_count_b": 9753,
+          "true_positive_count_b": 7230,
+          "confusion_counts_b": {
+            "Exit": 71,
+            "electronics": 147,
+            "appliances": 173,
+            "computers": 27,
+            "apparel": 35,
+            "auto": 32,
+            "furniture": 27,
+            "construction": 7230,
+            "kids": 5,
+            "accessories": 10,
+            "sport": 6,
+            "unknown": 776,
+            "multi_category": 0,
+            "other": 33
+          },
+          "predicted_count_d": 9750,
+          "true_positive_count_d": 7281,
+          "confusion_counts_d": {
+            "Exit": 71,
+            "electronics": 149,
+            "appliances": 170,
+            "computers": 26,
+            "apparel": 34,
+            "auto": 31,
+            "furniture": 27,
+            "construction": 7281,
+            "kids": 6,
+            "accessories": 10,
+            "sport": 6,
+            "unknown": 754,
+            "multi_category": 0,
+            "other": 7
+          }
+        },
+        {
+          "class": "kids",
+          "support": 5803,
+          "f1_b": 0.7401267674305217,
+          "f1_d": 0.7348943834943508,
+          "f1_difference_d_minus_b": -0.005232383936170981,
+          "macro_f1_contribution": -0.0003737417097264987,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 580
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 636
+          },
+          "predicted_count_b": 6503,
+          "true_positive_count_b": 4554,
+          "confusion_counts_b": {
+            "Exit": 315,
+            "electronics": 87,
+            "appliances": 45,
+            "computers": 24,
+            "apparel": 52,
+            "auto": 4,
+            "furniture": 99,
+            "construction": 5,
+            "kids": 4554,
+            "accessories": 4,
+            "sport": 15,
+            "unknown": 580,
+            "multi_category": 0,
+            "other": 19
+          },
+          "predicted_count_d": 6411,
+          "true_positive_count_d": 4488,
+          "confusion_counts_d": {
+            "Exit": 315,
+            "electronics": 86,
+            "appliances": 44,
+            "computers": 25,
+            "apparel": 52,
+            "auto": 6,
+            "furniture": 99,
+            "construction": 5,
+            "kids": 4488,
+            "accessories": 4,
+            "sport": 13,
+            "unknown": 636,
+            "multi_category": 0,
+            "other": 30
+          }
+        },
+        {
+          "class": "accessories",
+          "support": 3730,
+          "f1_b": 0.7733850129198966,
+          "f1_d": 0.780143696930111,
+          "f1_difference_d_minus_b": 0.0067586840102144,
+          "macro_f1_contribution": 0.00048276314358674285,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 413
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 416
+          },
+          "predicted_count_b": 4010,
+          "true_positive_count_b": 2993,
+          "confusion_counts_b": {
+            "Exit": 29,
+            "electronics": 80,
+            "appliances": 19,
+            "computers": 78,
+            "apparel": 49,
+            "auto": 21,
+            "furniture": 11,
+            "construction": 20,
+            "kids": 8,
+            "accessories": 2993,
+            "sport": 2,
+            "unknown": 413,
+            "multi_category": 0,
+            "other": 7
+          },
+          "predicted_count_d": 3925,
+          "true_positive_count_d": 2986,
+          "confusion_counts_d": {
+            "Exit": 29,
+            "electronics": 86,
+            "appliances": 19,
+            "computers": 77,
+            "apparel": 49,
+            "auto": 22,
+            "furniture": 11,
+            "construction": 20,
+            "kids": 8,
+            "accessories": 2986,
+            "sport": 2,
+            "unknown": 416,
+            "multi_category": 0,
+            "other": 5
+          }
+        },
+        {
+          "class": "sport",
+          "support": 2014,
+          "f1_b": 0.7007155193683691,
+          "f1_d": 0.6977911646586346,
+          "f1_difference_d_minus_b": -0.0029243547097345113,
+          "macro_f1_contribution": -0.0002088824792667508,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 315
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 339
+          },
+          "predicted_count_b": 2039,
+          "true_positive_count_b": 1420,
+          "confusion_counts_b": {
+            "Exit": 116,
+            "electronics": 56,
+            "appliances": 13,
+            "computers": 5,
+            "apparel": 26,
+            "auto": 6,
+            "furniture": 21,
+            "construction": 8,
+            "kids": 18,
+            "accessories": 4,
+            "sport": 1420,
+            "unknown": 315,
+            "multi_category": 0,
+            "other": 6
+          },
+          "predicted_count_d": 1970,
+          "true_positive_count_d": 1390,
+          "confusion_counts_d": {
+            "Exit": 116,
+            "electronics": 57,
+            "appliances": 13,
+            "computers": 3,
+            "apparel": 25,
+            "auto": 13,
+            "furniture": 21,
+            "construction": 8,
+            "kids": 18,
+            "accessories": 2,
+            "sport": 1390,
+            "unknown": 339,
+            "multi_category": 0,
+            "other": 9
+          }
+        },
+        {
+          "class": "unknown",
+          "support": 181818,
+          "f1_b": 0.830296404905369,
+          "f1_d": 0.831537061535793,
+          "f1_difference_d_minus_b": 0.001240656630423942,
+          "macro_f1_contribution": 8.861833074456728e-05,
+          "top_confusion_b": {
+            "target": "Exit",
+            "count": 7606
+          },
+          "top_confusion_d": {
+            "target": "Exit",
+            "count": 7606
+          },
+          "predicted_count_b": 204208,
+          "true_positive_count_b": 160258,
+          "confusion_counts_b": {
+            "Exit": 7606,
+            "electronics": 4535,
+            "appliances": 2722,
+            "computers": 812,
+            "apparel": 1499,
+            "auto": 535,
+            "furniture": 1925,
+            "construction": 757,
+            "kids": 508,
+            "accessories": 308,
+            "sport": 184,
+            "unknown": 160258,
+            "multi_category": 0,
+            "other": 169
+          },
+          "predicted_count_d": 204445,
+          "true_positive_count_d": 160596,
+          "confusion_counts_d": {
+            "Exit": 7606,
+            "electronics": 4480,
+            "appliances": 2713,
+            "computers": 742,
+            "apparel": 1497,
+            "auto": 529,
+            "furniture": 1906,
+            "construction": 736,
+            "kids": 499,
+            "accessories": 296,
+            "sport": 182,
+            "unknown": 160596,
+            "multi_category": 0,
+            "other": 36
+          }
+        },
+        {
+          "class": "multi_category",
+          "support": 2,
+          "f1_b": 0.0,
+          "f1_d": 0.0,
+          "f1_difference_d_minus_b": 0.0,
+          "macro_f1_contribution": 0.0,
+          "top_confusion_b": {
+            "target": "Exit",
+            "count": 1
+          },
+          "top_confusion_d": {
+            "target": "Exit",
+            "count": 1
+          },
+          "predicted_count_b": 0,
+          "true_positive_count_b": 0,
+          "confusion_counts_b": {
+            "Exit": 1,
+            "electronics": 0,
+            "appliances": 0,
+            "computers": 0,
+            "apparel": 0,
+            "auto": 0,
+            "furniture": 0,
+            "construction": 0,
+            "kids": 0,
+            "accessories": 0,
+            "sport": 1,
+            "unknown": 0,
+            "multi_category": 0,
+            "other": 0
+          },
+          "predicted_count_d": 0,
+          "true_positive_count_d": 0,
+          "confusion_counts_d": {
+            "Exit": 1,
+            "electronics": 0,
+            "appliances": 0,
+            "computers": 0,
+            "apparel": 0,
+            "auto": 0,
+            "furniture": 0,
+            "construction": 0,
+            "kids": 0,
+            "accessories": 0,
+            "sport": 0,
+            "unknown": 1,
+            "multi_category": 0,
+            "other": 0
+          }
+        },
+        {
+          "class": "other",
+          "support": 563,
+          "f1_b": 0.2329192546583851,
+          "f1_d": 0.3300395256916996,
+          "f1_difference_d_minus_b": 0.0971202710333145,
+          "macro_f1_contribution": 0.006937162216665321,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 356
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 338
+          },
+          "predicted_count_b": 725,
+          "true_positive_count_b": 150,
+          "confusion_counts_b": {
+            "Exit": 22,
+            "electronics": 9,
+            "appliances": 8,
+            "computers": 10,
+            "apparel": 1,
+            "auto": 1,
+            "furniture": 0,
+            "construction": 5,
+            "kids": 1,
+            "accessories": 0,
+            "sport": 0,
+            "unknown": 356,
+            "multi_category": 0,
+            "other": 150
+          },
+          "predicted_count_d": 449,
+          "true_positive_count_d": 167,
+          "confusion_counts_d": {
+            "Exit": 22,
+            "electronics": 10,
+            "appliances": 8,
+            "computers": 9,
+            "apparel": 1,
+            "auto": 1,
+            "furniture": 0,
+            "construction": 5,
+            "kids": 2,
+            "accessories": 0,
+            "sport": 0,
+            "unknown": 338,
+            "multi_category": 0,
+            "other": 167
+          }
+        }
+      ]
+    },
+    "3x": {
+      "train_buckets": [
+        1,
+        2,
+        3
+      ],
+      "train_interactions": 865115,
+      "train_users": 69117,
+      "validation_interactions": 130308,
+      "test_interactions": 672464,
+      "tau_S": 0.3000743740594907,
+      "macro_f1_difference_d_minus_b": -0.03552652497558823,
+      "classes": [
+        {
+          "class": "Exit",
+          "support": 104532,
+          "f1_b": 0.23463961776642747,
+          "f1_d": 0.23463961776642747,
+          "f1_difference_d_minus_b": 0.0,
+          "macro_f1_contribution": 0.0,
+          "top_confusion_b": {
+            "target": "electronics",
+            "count": 32010
+          },
+          "top_confusion_d": {
+            "target": "electronics",
+            "count": 32141
+          },
+          "predicted_count_b": 62277,
+          "true_positive_count_b": 19570,
+          "confusion_counts_b": {
+            "Exit": 19570,
+            "electronics": 32010,
+            "appliances": 10278,
+            "computers": 4858,
+            "apparel": 4047,
+            "auto": 1489,
+            "furniture": 2773,
+            "construction": 1299,
+            "kids": 1098,
+            "accessories": 414,
+            "sport": 309,
+            "unknown": 26298,
+            "multi_category": 8,
+            "other": 81
+          },
+          "predicted_count_d": 62277,
+          "true_positive_count_d": 19570,
+          "confusion_counts_d": {
+            "Exit": 19570,
+            "electronics": 32141,
+            "appliances": 10175,
+            "computers": 4928,
+            "apparel": 3939,
+            "auto": 1527,
+            "furniture": 2699,
+            "construction": 1335,
+            "kids": 1116,
+            "accessories": 423,
+            "sport": 349,
+            "unknown": 26215,
+            "multi_category": 5,
+            "other": 110
+          }
+        },
+        {
+          "class": "electronics",
+          "support": 198807,
+          "f1_b": 0.8230396992725367,
+          "f1_d": 0.8165685997518641,
+          "f1_difference_d_minus_b": -0.006471099520672596,
+          "macro_f1_contribution": -0.00046222139433375686,
+          "top_confusion_b": {
+            "target": "Exit",
+            "count": 23707
+          },
+          "top_confusion_d": {
+            "target": "Exit",
+            "count": 23707
+          },
+          "predicted_count_b": 207674,
+          "true_positive_count_b": 167275,
+          "confusion_counts_b": {
+            "Exit": 23707,
+            "electronics": 167275,
+            "appliances": 1129,
+            "computers": 882,
+            "apparel": 502,
+            "auto": 306,
+            "furniture": 217,
+            "construction": 139,
+            "kids": 95,
+            "accessories": 91,
+            "sport": 109,
+            "unknown": 4252,
+            "multi_category": 33,
+            "other": 70
+          },
+          "predicted_count_d": 208228,
+          "true_positive_count_d": 166186,
+          "confusion_counts_d": {
+            "Exit": 23707,
+            "electronics": 166186,
+            "appliances": 1119,
+            "computers": 1189,
+            "apparel": 628,
+            "auto": 497,
+            "furniture": 271,
+            "construction": 259,
+            "kids": 158,
+            "accessories": 192,
+            "sport": 92,
+            "unknown": 4449,
+            "multi_category": 4,
+            "other": 56
+          }
+        },
+        {
+          "class": "appliances",
+          "support": 76731,
+          "f1_b": 0.870457786300831,
+          "f1_d": 0.8597593335390311,
+          "f1_difference_d_minus_b": -0.010698452761799926,
+          "macro_f1_contribution": -0.0007641751972714232,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 2468
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 2994
+          },
+          "predicted_count_b": 85965,
+          "true_positive_count_b": 70810,
+          "confusion_counts_b": {
+            "Exit": 1149,
+            "electronics": 1298,
+            "appliances": 70810,
+            "computers": 204,
+            "apparel": 174,
+            "auto": 61,
+            "furniture": 186,
+            "construction": 184,
+            "kids": 47,
+            "accessories": 69,
+            "sport": 28,
+            "unknown": 2468,
+            "multi_category": 10,
+            "other": 43
+          },
+          "predicted_count_d": 85319,
+          "true_positive_count_d": 69662,
+          "confusion_counts_d": {
+            "Exit": 1149,
+            "electronics": 1405,
+            "appliances": 69662,
+            "computers": 345,
+            "apparel": 274,
+            "auto": 131,
+            "furniture": 203,
+            "construction": 297,
+            "kids": 90,
+            "accessories": 78,
+            "sport": 54,
+            "unknown": 2994,
+            "multi_category": 2,
+            "other": 47
+          }
+        },
+        {
+          "class": "computers",
+          "support": 33684,
+          "f1_b": 0.8599572452529656,
+          "f1_d": 0.8385825132212706,
+          "f1_difference_d_minus_b": -0.021374732031694932,
+          "macro_f1_contribution": -0.0015267665736924951,
+          "top_confusion_b": {
+            "target": "electronics",
+            "count": 841
+          },
+          "top_confusion_d": {
+            "target": "electronics",
+            "count": 1052
+          },
+          "predicted_count_b": 37887,
+          "true_positive_count_b": 30774,
+          "confusion_counts_b": {
+            "Exit": 815,
+            "electronics": 841,
+            "appliances": 200,
+            "computers": 30774,
+            "apparel": 59,
+            "auto": 22,
+            "furniture": 99,
+            "construction": 30,
+            "kids": 14,
+            "accessories": 89,
+            "sport": 16,
+            "unknown": 696,
+            "multi_category": 2,
+            "other": 27
+          },
+          "predicted_count_d": 38359,
+          "true_positive_count_d": 30207,
+          "confusion_counts_d": {
+            "Exit": 815,
+            "electronics": 1052,
+            "appliances": 206,
+            "computers": 30207,
+            "apparel": 115,
+            "auto": 39,
+            "furniture": 124,
+            "construction": 56,
+            "kids": 24,
+            "accessories": 131,
+            "sport": 30,
+            "unknown": 833,
+            "multi_category": 0,
+            "other": 52
+          }
+        },
+        {
+          "class": "apparel",
+          "support": 28430,
+          "f1_b": 0.8301842702630525,
+          "f1_d": 0.7974403565941209,
+          "f1_difference_d_minus_b": -0.03274391366893159,
+          "macro_f1_contribution": -0.0023388509763522564,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 1503
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 1895
+          },
+          "predicted_count_b": 31482,
+          "true_positive_count_b": 24869,
+          "confusion_counts_b": {
+            "Exit": 915,
+            "electronics": 537,
+            "appliances": 186,
+            "computers": 60,
+            "apparel": 24869,
+            "auto": 27,
+            "furniture": 102,
+            "construction": 44,
+            "kids": 45,
+            "accessories": 86,
+            "sport": 43,
+            "unknown": 1503,
+            "multi_category": 1,
+            "other": 12
+          },
+          "predicted_count_d": 30797,
+          "true_positive_count_d": 23615,
+          "confusion_counts_d": {
+            "Exit": 915,
+            "electronics": 988,
+            "appliances": 240,
+            "computers": 106,
+            "apparel": 23615,
+            "auto": 72,
+            "furniture": 163,
+            "construction": 84,
+            "kids": 151,
+            "accessories": 119,
+            "sport": 48,
+            "unknown": 1895,
+            "multi_category": 0,
+            "other": 34
+          }
+        },
+        {
+          "class": "auto",
+          "support": 9833,
+          "f1_b": 0.7956999708142816,
+          "f1_d": 0.7502497977827473,
+          "f1_difference_d_minus_b": -0.04545017303153431,
+          "macro_f1_contribution": -0.0032464409308238795,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 592
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 657
+          },
+          "predicted_count_b": 10725,
+          "true_positive_count_b": 8179,
+          "confusion_counts_b": {
+            "Exit": 495,
+            "electronics": 355,
+            "appliances": 50,
+            "computers": 21,
+            "apparel": 43,
+            "auto": 8179,
+            "furniture": 15,
+            "construction": 37,
+            "kids": 5,
+            "accessories": 11,
+            "sport": 7,
+            "unknown": 592,
+            "multi_category": 0,
+            "other": 23
+          },
+          "predicted_count_d": 11184,
+          "true_positive_count_d": 7884,
+          "confusion_counts_d": {
+            "Exit": 495,
+            "electronics": 453,
+            "appliances": 57,
+            "computers": 50,
+            "apparel": 79,
+            "auto": 7884,
+            "furniture": 18,
+            "construction": 59,
+            "kids": 23,
+            "accessories": 23,
+            "sport": 16,
+            "unknown": 657,
+            "multi_category": 0,
+            "other": 19
+          }
+        },
+        {
+          "class": "furniture",
+          "support": 17945,
+          "f1_b": 0.7725158120328263,
+          "f1_d": 0.7468721955339703,
+          "f1_difference_d_minus_b": -0.025643616498855937,
+          "macro_f1_contribution": -0.001831686892775424,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 1885
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 2179
+          },
+          "predicted_count_b": 20317,
+          "true_positive_count_b": 14779,
+          "confusion_counts_b": {
+            "Exit": 355,
+            "electronics": 278,
+            "appliances": 214,
+            "computers": 118,
+            "apparel": 95,
+            "auto": 13,
+            "furniture": 14779,
+            "construction": 29,
+            "kids": 102,
+            "accessories": 14,
+            "sport": 42,
+            "unknown": 1885,
+            "multi_category": 2,
+            "other": 19
+          },
+          "predicted_count_d": 19941,
+          "true_positive_count_d": 14148,
+          "confusion_counts_d": {
+            "Exit": 355,
+            "electronics": 319,
+            "appliances": 287,
+            "computers": 170,
+            "apparel": 125,
+            "auto": 42,
+            "furniture": 14148,
+            "construction": 75,
+            "kids": 136,
+            "accessories": 19,
+            "sport": 53,
+            "unknown": 2179,
+            "multi_category": 0,
+            "other": 37
+          }
+        },
+        {
+          "class": "construction",
+          "support": 8572,
+          "f1_b": 0.7837513631406762,
+          "f1_d": 0.7285957085192267,
+          "f1_difference_d_minus_b": -0.055155654621449446,
+          "macro_f1_contribution": -0.0039396896158178174,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 736
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 857
+          },
+          "predicted_count_b": 9768,
+          "true_positive_count_b": 7187,
+          "confusion_counts_b": {
+            "Exit": 113,
+            "electronics": 160,
+            "appliances": 182,
+            "computers": 36,
+            "apparel": 40,
+            "auto": 38,
+            "furniture": 29,
+            "construction": 7187,
+            "kids": 8,
+            "accessories": 25,
+            "sport": 7,
+            "unknown": 736,
+            "multi_category": 1,
+            "other": 10
+          },
+          "predicted_count_d": 10256,
+          "true_positive_count_d": 6859,
+          "confusion_counts_d": {
+            "Exit": 113,
+            "electronics": 205,
+            "appliances": 247,
+            "computers": 41,
+            "apparel": 45,
+            "auto": 56,
+            "furniture": 49,
+            "construction": 6859,
+            "kids": 22,
+            "accessories": 24,
+            "sport": 32,
+            "unknown": 857,
+            "multi_category": 0,
+            "other": 22
+          }
+        },
+        {
+          "class": "kids",
+          "support": 5803,
+          "f1_b": 0.7338703116101212,
+          "f1_d": 0.6717654557042703,
+          "f1_difference_d_minus_b": -0.06210485590585091,
+          "macro_f1_contribution": -0.004436061136132208,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 556
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 701
+          },
+          "predicted_count_b": 6488,
+          "true_positive_count_b": 4510,
+          "confusion_counts_b": {
+            "Exit": 360,
+            "electronics": 100,
+            "appliances": 47,
+            "computers": 30,
+            "apparel": 51,
+            "auto": 4,
+            "furniture": 102,
+            "construction": 7,
+            "kids": 4510,
+            "accessories": 8,
+            "sport": 20,
+            "unknown": 556,
+            "multi_category": 0,
+            "other": 8
+          },
+          "predicted_count_d": 6749,
+          "true_positive_count_d": 4216,
+          "confusion_counts_d": {
+            "Exit": 360,
+            "electronics": 112,
+            "appliances": 63,
+            "computers": 34,
+            "apparel": 72,
+            "auto": 13,
+            "furniture": 139,
+            "construction": 24,
+            "kids": 4216,
+            "accessories": 5,
+            "sport": 41,
+            "unknown": 701,
+            "multi_category": 0,
+            "other": 23
+          }
+        },
+        {
+          "class": "accessories",
+          "support": 3730,
+          "f1_b": 0.7487360970677452,
+          "f1_d": 0.6753539656684626,
+          "f1_difference_d_minus_b": -0.07338213139928262,
+          "macro_f1_contribution": -0.005241580814234473,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 402
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 441
+          },
+          "predicted_count_b": 4182,
+          "true_positive_count_b": 2962,
+          "confusion_counts_b": {
+            "Exit": 45,
+            "electronics": 84,
+            "appliances": 20,
+            "computers": 85,
+            "apparel": 55,
+            "auto": 23,
+            "furniture": 13,
+            "construction": 23,
+            "kids": 8,
+            "accessories": 2962,
+            "sport": 5,
+            "unknown": 402,
+            "multi_category": 0,
+            "other": 5
+          },
+          "predicted_count_d": 4251,
+          "true_positive_count_d": 2695,
+          "confusion_counts_d": {
+            "Exit": 45,
+            "electronics": 103,
+            "appliances": 28,
+            "computers": 189,
+            "apparel": 66,
+            "auto": 59,
+            "furniture": 15,
+            "construction": 63,
+            "kids": 11,
+            "accessories": 2695,
+            "sport": 5,
+            "unknown": 441,
+            "multi_category": 0,
+            "other": 10
+          }
+        },
+        {
+          "class": "sport",
+          "support": 2014,
+          "f1_b": 0.6525059665871121,
+          "f1_d": 0.5727546994662335,
+          "f1_difference_d_minus_b": -0.07975126712087865,
+          "macro_f1_contribution": -0.005696519080062761,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 343
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 364
+          },
+          "predicted_count_b": 2176,
+          "true_positive_count_b": 1367,
+          "confusion_counts_b": {
+            "Exit": 115,
+            "electronics": 68,
+            "appliances": 15,
+            "computers": 5,
+            "apparel": 28,
+            "auto": 7,
+            "furniture": 24,
+            "construction": 10,
+            "kids": 18,
+            "accessories": 10,
+            "sport": 1367,
+            "unknown": 343,
+            "multi_category": 1,
+            "other": 3
+          },
+          "predicted_count_d": 2295,
+          "true_positive_count_d": 1234,
+          "confusion_counts_d": {
+            "Exit": 115,
+            "electronics": 75,
+            "appliances": 23,
+            "computers": 6,
+            "apparel": 32,
+            "auto": 12,
+            "furniture": 58,
+            "construction": 16,
+            "kids": 30,
+            "accessories": 17,
+            "sport": 1234,
+            "unknown": 364,
+            "multi_category": 0,
+            "other": 32
+          }
+        },
+        {
+          "class": "unknown",
+          "support": 181818,
+          "f1_b": 0.8157704371037704,
+          "f1_d": 0.8034777490937789,
+          "f1_difference_d_minus_b": -0.012292688009991504,
+          "macro_f1_contribution": -0.0008780491435708217,
+          "top_confusion_b": {
+            "target": "Exit",
+            "count": 14606
+          },
+          "top_confusion_d": {
+            "target": "Exit",
+            "count": 14606
+          },
+          "predicted_count_b": 192807,
+          "true_positive_count_b": 152804,
+          "confusion_counts_b": {
+            "Exit": 14606,
+            "electronics": 4656,
+            "appliances": 2821,
+            "computers": 803,
+            "apparel": 1518,
+            "auto": 555,
+            "furniture": 1978,
+            "construction": 773,
+            "kids": 530,
+            "accessories": 403,
+            "sport": 222,
+            "unknown": 152804,
+            "multi_category": 22,
+            "other": 127
+          },
+          "predicted_count_d": 191987,
+          "true_positive_count_d": 150172,
+          "confusion_counts_d": {
+            "Exit": 14606,
+            "electronics": 5169,
+            "appliances": 3198,
+            "computers": 1083,
+            "apparel": 1802,
+            "auto": 840,
+            "furniture": 2022,
+            "construction": 1121,
+            "kids": 764,
+            "accessories": 524,
+            "sport": 337,
+            "unknown": 150172,
+            "multi_category": 4,
+            "other": 176
+          }
+        },
+        {
+          "class": "multi_category",
+          "support": 2,
+          "f1_b": 0.0,
+          "f1_d": 0.0,
+          "f1_difference_d_minus_b": 0.0,
+          "macro_f1_contribution": 0.0,
+          "top_confusion_b": {
+            "target": "Exit",
+            "count": 1
+          },
+          "top_confusion_d": {
+            "target": "Exit",
+            "count": 1
+          },
+          "predicted_count_b": 80,
+          "true_positive_count_b": 0,
+          "confusion_counts_b": {
+            "Exit": 1,
+            "electronics": 0,
+            "appliances": 0,
+            "computers": 0,
+            "apparel": 0,
+            "auto": 0,
+            "furniture": 0,
+            "construction": 0,
+            "kids": 0,
+            "accessories": 0,
+            "sport": 1,
+            "unknown": 0,
+            "multi_category": 0,
+            "other": 0
+          },
+          "predicted_count_d": 15,
+          "true_positive_count_d": 0,
+          "confusion_counts_d": {
+            "Exit": 1,
+            "electronics": 0,
+            "appliances": 0,
+            "computers": 0,
+            "apparel": 0,
+            "auto": 0,
+            "furniture": 0,
+            "construction": 0,
+            "kids": 0,
+            "accessories": 0,
+            "sport": 1,
+            "unknown": 0,
+            "multi_category": 0,
+            "other": 0
+          }
+        },
+        {
+          "class": "other",
+          "support": 563,
+          "f1_b": 0.3469557964970809,
+          "f1_d": 0.27465303140978814,
+          "f1_difference_d_minus_b": -0.07230276508729278,
+          "macro_f1_contribution": -0.005164483220520912,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 272
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 230
+          },
+          "predicted_count_b": 636,
+          "true_positive_count_b": 208,
+          "confusion_counts_b": {
+            "Exit": 31,
+            "electronics": 12,
+            "appliances": 13,
+            "computers": 11,
+            "apparel": 1,
+            "auto": 1,
+            "furniture": 0,
+            "construction": 6,
+            "kids": 8,
+            "accessories": 0,
+            "sport": 0,
+            "unknown": 272,
+            "multi_category": 0,
+            "other": 208
+          },
+          "predicted_count_d": 806,
+          "true_positive_count_d": 188,
+          "confusion_counts_d": {
+            "Exit": 31,
+            "electronics": 20,
+            "appliances": 14,
+            "computers": 11,
+            "apparel": 5,
+            "auto": 12,
+            "furniture": 32,
+            "construction": 8,
+            "kids": 8,
+            "accessories": 1,
+            "sport": 3,
+            "unknown": 230,
+            "multi_category": 0,
+            "other": 188
+          }
+        }
+      ]
+    },
+    "4x": {
+      "train_buckets": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "train_interactions": 1152876,
+      "train_users": 92096,
+      "validation_interactions": 130308,
+      "test_interactions": 672464,
+      "tau_S": 0.3032252155386018,
+      "macro_f1_difference_d_minus_b": -0.035815820535194685,
+      "classes": [
+        {
+          "class": "Exit",
+          "support": 104532,
+          "f1_b": 0.23513922954840571,
+          "f1_d": 0.23513922954840571,
+          "f1_difference_d_minus_b": 0.0,
+          "macro_f1_contribution": 0.0,
+          "top_confusion_b": {
+            "target": "electronics",
+            "count": 29778
+          },
+          "top_confusion_d": {
+            "target": "electronics",
+            "count": 29819
+          },
+          "predicted_count_b": 61812,
+          "true_positive_count_b": 19557,
+          "confusion_counts_b": {
+            "Exit": 19557,
+            "electronics": 29778,
+            "appliances": 10286,
+            "computers": 4907,
+            "apparel": 4098,
+            "auto": 1589,
+            "furniture": 2722,
+            "construction": 1301,
+            "kids": 938,
+            "accessories": 391,
+            "sport": 307,
+            "unknown": 28542,
+            "multi_category": 19,
+            "other": 97
+          },
+          "predicted_count_d": 61812,
+          "true_positive_count_d": 19557,
+          "confusion_counts_d": {
+            "Exit": 19557,
+            "electronics": 29819,
+            "appliances": 10302,
+            "computers": 4841,
+            "apparel": 4055,
+            "auto": 1611,
+            "furniture": 2681,
+            "construction": 1287,
+            "kids": 926,
+            "accessories": 393,
+            "sport": 367,
+            "unknown": 28547,
+            "multi_category": 15,
+            "other": 131
+          }
+        },
+        {
+          "class": "electronics",
+          "support": 198807,
+          "f1_b": 0.8118479740656332,
+          "f1_d": 0.8046231175845184,
+          "f1_difference_d_minus_b": -0.007224856481114816,
+          "macro_f1_contribution": -0.0005160611772224869,
+          "top_confusion_b": {
+            "target": "Exit",
+            "count": 28206
+          },
+          "top_confusion_d": {
+            "target": "Exit",
+            "count": 28206
+          },
+          "predicted_count_b": 200046,
+          "true_positive_count_b": 161904,
+          "confusion_counts_b": {
+            "Exit": 28206,
+            "electronics": 161904,
+            "appliances": 1154,
+            "computers": 955,
+            "apparel": 509,
+            "auto": 375,
+            "furniture": 236,
+            "construction": 128,
+            "kids": 121,
+            "accessories": 120,
+            "sport": 91,
+            "unknown": 4855,
+            "multi_category": 21,
+            "other": 132
+          },
+          "predicted_count_d": 201875,
+          "true_positive_count_d": 161199,
+          "confusion_counts_d": {
+            "Exit": 28206,
+            "electronics": 161199,
+            "appliances": 1236,
+            "computers": 1029,
+            "apparel": 625,
+            "auto": 501,
+            "furniture": 289,
+            "construction": 222,
+            "kids": 164,
+            "accessories": 103,
+            "sport": 172,
+            "unknown": 4965,
+            "multi_category": 22,
+            "other": 74
+          }
+        },
+        {
+          "class": "appliances",
+          "support": 76731,
+          "f1_b": 0.8667445722369149,
+          "f1_d": 0.854686167046159,
+          "f1_difference_d_minus_b": -0.01205840519075596,
+          "macro_f1_contribution": -0.0008613146564825687,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 2694
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 3175
+          },
+          "predicted_count_b": 85859,
+          "true_positive_count_b": 70462,
+          "confusion_counts_b": {
+            "Exit": 1056,
+            "electronics": 1229,
+            "appliances": 70462,
+            "computers": 301,
+            "apparel": 187,
+            "auto": 112,
+            "furniture": 222,
+            "construction": 203,
+            "kids": 62,
+            "accessories": 38,
+            "sport": 30,
+            "unknown": 2694,
+            "multi_category": 17,
+            "other": 118
+          },
+          "predicted_count_d": 86206,
+          "true_positive_count_d": 69630,
+          "confusion_counts_d": {
+            "Exit": 1056,
+            "electronics": 1321,
+            "appliances": 69630,
+            "computers": 220,
+            "apparel": 237,
+            "auto": 118,
+            "furniture": 226,
+            "construction": 282,
+            "kids": 115,
+            "accessories": 94,
+            "sport": 99,
+            "unknown": 3175,
+            "multi_category": 8,
+            "other": 150
+          }
+        },
+        {
+          "class": "computers",
+          "support": 33684,
+          "f1_b": 0.8552362111481074,
+          "f1_d": 0.8394600441066988,
+          "f1_difference_d_minus_b": -0.015776167041408606,
+          "macro_f1_contribution": -0.001126869074386329,
+          "top_confusion_b": {
+            "target": "electronics",
+            "count": 923
+          },
+          "top_confusion_d": {
+            "target": "electronics",
+            "count": 1195
+          },
+          "predicted_count_b": 38095,
+          "true_positive_count_b": 30694,
+          "confusion_counts_b": {
+            "Exit": 712,
+            "electronics": 923,
+            "appliances": 197,
+            "computers": 30694,
+            "apparel": 68,
+            "auto": 26,
+            "furniture": 118,
+            "construction": 31,
+            "kids": 16,
+            "accessories": 82,
+            "sport": 13,
+            "unknown": 741,
+            "multi_category": 4,
+            "other": 59
+          },
+          "predicted_count_d": 37507,
+          "true_positive_count_d": 29881,
+          "confusion_counts_d": {
+            "Exit": 712,
+            "electronics": 1195,
+            "appliances": 246,
+            "computers": 29881,
+            "apparel": 83,
+            "auto": 54,
+            "furniture": 191,
+            "construction": 28,
+            "kids": 26,
+            "accessories": 124,
+            "sport": 63,
+            "unknown": 959,
+            "multi_category": 10,
+            "other": 112
+          }
+        },
+        {
+          "class": "apparel",
+          "support": 28430,
+          "f1_b": 0.8240379159574113,
+          "f1_d": 0.7973763874873865,
+          "f1_difference_d_minus_b": -0.026661528470024787,
+          "macro_f1_contribution": -0.0019043948907160563,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 1703
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 2195
+          },
+          "predicted_count_b": 31492,
+          "true_positive_count_b": 24689,
+          "confusion_counts_b": {
+            "Exit": 750,
+            "electronics": 575,
+            "appliances": 202,
+            "computers": 69,
+            "apparel": 24689,
+            "auto": 36,
+            "furniture": 110,
+            "construction": 60,
+            "kids": 79,
+            "accessories": 78,
+            "sport": 52,
+            "unknown": 1703,
+            "multi_category": 6,
+            "other": 21
+          },
+          "predicted_count_d": 31030,
+          "true_positive_count_d": 23706,
+          "confusion_counts_d": {
+            "Exit": 750,
+            "electronics": 736,
+            "appliances": 289,
+            "computers": 104,
+            "apparel": 23706,
+            "auto": 58,
+            "furniture": 147,
+            "construction": 76,
+            "kids": 127,
+            "accessories": 130,
+            "sport": 89,
+            "unknown": 2195,
+            "multi_category": 4,
+            "other": 19
+          }
+        },
+        {
+          "class": "auto",
+          "support": 9833,
+          "f1_b": 0.7877667140825035,
+          "f1_d": 0.7433262960356556,
+          "f1_difference_d_minus_b": -0.04444041804684795,
+          "macro_f1_contribution": -0.0031743155747748536,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 635
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 793
+          },
+          "predicted_count_b": 11257,
+          "true_positive_count_b": 8307,
+          "confusion_counts_b": {
+            "Exit": 308,
+            "electronics": 357,
+            "appliances": 55,
+            "computers": 22,
+            "apparel": 49,
+            "auto": 8307,
+            "furniture": 16,
+            "construction": 41,
+            "kids": 13,
+            "accessories": 9,
+            "sport": 7,
+            "unknown": 635,
+            "multi_category": 2,
+            "other": 12
+          },
+          "predicted_count_d": 11482,
+          "true_positive_count_d": 7922,
+          "confusion_counts_d": {
+            "Exit": 308,
+            "electronics": 467,
+            "appliances": 86,
+            "computers": 51,
+            "apparel": 49,
+            "auto": 7922,
+            "furniture": 27,
+            "construction": 54,
+            "kids": 25,
+            "accessories": 26,
+            "sport": 15,
+            "unknown": 793,
+            "multi_category": 2,
+            "other": 8
+          }
+        },
+        {
+          "class": "furniture",
+          "support": 17945,
+          "f1_b": 0.7624779877519909,
+          "f1_d": 0.7276852853486715,
+          "f1_difference_d_minus_b": -0.03479270240331944,
+          "macro_f1_contribution": -0.0024851930288085316,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 2149
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 2548
+          },
+          "predicted_count_b": 20102,
+          "true_positive_count_b": 14505,
+          "confusion_counts_b": {
+            "Exit": 280,
+            "electronics": 254,
+            "appliances": 252,
+            "computers": 132,
+            "apparel": 94,
+            "auto": 19,
+            "furniture": 14505,
+            "construction": 51,
+            "kids": 135,
+            "accessories": 10,
+            "sport": 37,
+            "unknown": 2149,
+            "multi_category": 5,
+            "other": 22
+          },
+          "predicted_count_d": 19956,
+          "true_positive_count_d": 13790,
+          "confusion_counts_d": {
+            "Exit": 280,
+            "electronics": 361,
+            "appliances": 252,
+            "computers": 163,
+            "apparel": 135,
+            "auto": 35,
+            "furniture": 13790,
+            "construction": 55,
+            "kids": 171,
+            "accessories": 40,
+            "sport": 71,
+            "unknown": 2548,
+            "multi_category": 1,
+            "other": 43
+          }
+        },
+        {
+          "class": "construction",
+          "support": 8572,
+          "f1_b": 0.7748725181729413,
+          "f1_d": 0.7405399544616719,
+          "f1_difference_d_minus_b": -0.03433256371126947,
+          "macro_f1_contribution": -0.0024523259793763907,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 773
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 954
+          },
+          "predicted_count_b": 9862,
+          "true_positive_count_b": 7142,
+          "confusion_counts_b": {
+            "Exit": 102,
+            "electronics": 151,
+            "appliances": 182,
+            "computers": 38,
+            "apparel": 43,
+            "auto": 46,
+            "furniture": 34,
+            "construction": 7142,
+            "kids": 17,
+            "accessories": 25,
+            "sport": 6,
+            "unknown": 773,
+            "multi_category": 0,
+            "other": 13
+          },
+          "predicted_count_d": 9874,
+          "true_positive_count_d": 6830,
+          "confusion_counts_d": {
+            "Exit": 102,
+            "electronics": 170,
+            "appliances": 208,
+            "computers": 36,
+            "apparel": 47,
+            "auto": 56,
+            "furniture": 39,
+            "construction": 6830,
+            "kids": 33,
+            "accessories": 63,
+            "sport": 13,
+            "unknown": 954,
+            "multi_category": 1,
+            "other": 20
+          }
+        },
+        {
+          "class": "kids",
+          "support": 5803,
+          "f1_b": 0.7165704863973619,
+          "f1_d": 0.6597449313276651,
+          "f1_difference_d_minus_b": -0.056825555069696776,
+          "macro_f1_contribution": -0.004058968219264055,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 570
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 743
+          },
+          "predicted_count_b": 6327,
+          "true_positive_count_b": 4346,
+          "confusion_counts_b": {
+            "Exit": 483,
+            "electronics": 94,
+            "appliances": 47,
+            "computers": 30,
+            "apparel": 54,
+            "auto": 9,
+            "furniture": 130,
+            "construction": 8,
+            "kids": 4346,
+            "accessories": 3,
+            "sport": 24,
+            "unknown": 570,
+            "multi_category": 0,
+            "other": 5
+          },
+          "predicted_count_d": 6429,
+          "true_positive_count_d": 4035,
+          "confusion_counts_d": {
+            "Exit": 483,
+            "electronics": 118,
+            "appliances": 62,
+            "computers": 31,
+            "apparel": 67,
+            "auto": 11,
+            "furniture": 160,
+            "construction": 10,
+            "kids": 4035,
+            "accessories": 10,
+            "sport": 60,
+            "unknown": 743,
+            "multi_category": 0,
+            "other": 13
+          }
+        },
+        {
+          "class": "accessories",
+          "support": 3730,
+          "f1_b": 0.7350449628567705,
+          "f1_d": 0.6675234545688215,
+          "f1_difference_d_minus_b": -0.067521508287949,
+          "macro_f1_contribution": -0.004822964877710644,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 457
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 517
+          },
+          "predicted_count_b": 3943,
+          "true_positive_count_b": 2820,
+          "confusion_counts_b": {
+            "Exit": 39,
+            "electronics": 103,
+            "appliances": 46,
+            "computers": 96,
+            "apparel": 83,
+            "auto": 26,
+            "furniture": 13,
+            "construction": 24,
+            "kids": 13,
+            "accessories": 2820,
+            "sport": 7,
+            "unknown": 457,
+            "multi_category": 0,
+            "other": 3
+          },
+          "predicted_count_d": 4051,
+          "true_positive_count_d": 2597,
+          "confusion_counts_d": {
+            "Exit": 39,
+            "electronics": 161,
+            "appliances": 64,
+            "computers": 155,
+            "apparel": 77,
+            "auto": 29,
+            "furniture": 21,
+            "construction": 32,
+            "kids": 14,
+            "accessories": 2597,
+            "sport": 13,
+            "unknown": 517,
+            "multi_category": 0,
+            "other": 11
+          }
+        },
+        {
+          "class": "sport",
+          "support": 2014,
+          "f1_b": 0.6447431589054249,
+          "f1_d": 0.517470525187567,
+          "f1_difference_d_minus_b": -0.1272726337178579,
+          "macro_f1_contribution": -0.009090902408418422,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 317
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 408
+          },
+          "predicted_count_b": 2152,
+          "true_positive_count_b": 1343,
+          "confusion_counts_b": {
+            "Exit": 100,
+            "electronics": 98,
+            "appliances": 24,
+            "computers": 13,
+            "apparel": 30,
+            "auto": 11,
+            "furniture": 24,
+            "construction": 12,
+            "kids": 30,
+            "accessories": 10,
+            "sport": 1343,
+            "unknown": 317,
+            "multi_category": 0,
+            "other": 2
+          },
+          "predicted_count_d": 2651,
+          "true_positive_count_d": 1207,
+          "confusion_counts_d": {
+            "Exit": 100,
+            "electronics": 85,
+            "appliances": 27,
+            "computers": 7,
+            "apparel": 41,
+            "auto": 15,
+            "furniture": 27,
+            "construction": 23,
+            "kids": 41,
+            "accessories": 13,
+            "sport": 1207,
+            "unknown": 408,
+            "multi_category": 2,
+            "other": 18
+          }
+        },
+        {
+          "class": "unknown",
+          "support": 181818,
+          "f1_b": 0.8206532542397706,
+          "f1_d": 0.8020612864636054,
+          "f1_difference_d_minus_b": -0.01859196777616523,
+          "macro_f1_contribution": -0.0013279976982975164,
+          "top_confusion_b": {
+            "target": "Exit",
+            "count": 10199
+          },
+          "top_confusion_d": {
+            "target": "Exit",
+            "count": 10199
+          },
+          "predicted_count_b": 200514,
+          "true_positive_count_b": 156881,
+          "confusion_counts_b": {
+            "Exit": 10199,
+            "electronics": 4570,
+            "appliances": 2945,
+            "computers": 828,
+            "apparel": 1586,
+            "auto": 700,
+            "furniture": 1970,
+            "construction": 855,
+            "kids": 554,
+            "accessories": 357,
+            "sport": 230,
+            "unknown": 156881,
+            "multi_category": 18,
+            "other": 125
+          },
+          "predicted_count_d": 198527,
+          "true_positive_count_d": 152530,
+          "confusion_counts_d": {
+            "Exit": 10199,
+            "electronics": 6230,
+            "appliances": 3793,
+            "computers": 976,
+            "apparel": 1906,
+            "auto": 1068,
+            "furniture": 2356,
+            "construction": 958,
+            "kids": 747,
+            "accessories": 458,
+            "sport": 473,
+            "unknown": 152530,
+            "multi_category": 2,
+            "other": 122
+          }
+        },
+        {
+          "class": "multi_category",
+          "support": 2,
+          "f1_b": 0.0,
+          "f1_d": 0.0,
+          "f1_difference_d_minus_b": 0.0,
+          "macro_f1_contribution": 0.0,
+          "top_confusion_b": {
+            "target": "Exit",
+            "count": 1
+          },
+          "top_confusion_d": {
+            "target": "Exit",
+            "count": 1
+          },
+          "predicted_count_b": 92,
+          "true_positive_count_b": 0,
+          "confusion_counts_b": {
+            "Exit": 1,
+            "electronics": 0,
+            "appliances": 0,
+            "computers": 0,
+            "apparel": 0,
+            "auto": 0,
+            "furniture": 0,
+            "construction": 0,
+            "kids": 0,
+            "accessories": 0,
+            "sport": 1,
+            "unknown": 0,
+            "multi_category": 0,
+            "other": 0
+          },
+          "predicted_count_d": 67,
+          "true_positive_count_d": 0,
+          "confusion_counts_d": {
+            "Exit": 1,
+            "electronics": 0,
+            "appliances": 0,
+            "computers": 0,
+            "apparel": 0,
+            "auto": 0,
+            "furniture": 0,
+            "construction": 0,
+            "kids": 0,
+            "accessories": 0,
+            "sport": 1,
+            "unknown": 0,
+            "multi_category": 0,
+            "other": 0
+          }
+        },
+        {
+          "class": "other",
+          "support": 563,
+          "f1_b": 0.4097693351424695,
+          "f1_d": 0.35384615384615387,
+          "f1_difference_d_minus_b": -0.05592318129631563,
+          "macro_f1_contribution": -0.00399451294973683,
+          "top_confusion_b": {
+            "target": "unknown",
+            "count": 197
+          },
+          "top_confusion_d": {
+            "target": "unknown",
+            "count": 193
+          },
+          "predicted_count_b": 911,
+          "true_positive_count_b": 302,
+          "confusion_counts_b": {
+            "Exit": 19,
+            "electronics": 10,
+            "appliances": 7,
+            "computers": 10,
+            "apparel": 2,
+            "auto": 1,
+            "furniture": 2,
+            "construction": 6,
+            "kids": 3,
+            "accessories": 0,
+            "sport": 4,
+            "unknown": 197,
+            "multi_category": 0,
+            "other": 302
+          },
+          "predicted_count_d": 997,
+          "true_positive_count_d": 276,
+          "confusion_counts_d": {
+            "Exit": 19,
+            "electronics": 13,
+            "appliances": 11,
+            "computers": 13,
+            "apparel": 2,
+            "auto": 4,
+            "furniture": 2,
+            "construction": 17,
+            "kids": 5,
+            "accessories": 0,
+            "sport": 8,
+            "unknown": 193,
+            "multi_category": 0,
+            "other": 276
+          }
+        }
+      ]
+    }
+  }
+}

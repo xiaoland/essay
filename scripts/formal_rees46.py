@@ -206,7 +206,7 @@ def weighted_top_rates(ordered_labels, ordered_weights, cutoffs=CUTOFFS):
     return (positives[boundary] - (cumulative[boundary] - selected) * ordered_labels[boundary]) / selected
 
 
-def bootstrap_first_cart(labels, users, scores, resamples=1000, cutoffs=CUTOFFS):
+def bootstrap_first_cart(labels, users, scores, resamples=1000, cutoffs=CUTOFFS, contrasts=RANK_CONTRASTS):
     labels = np.asarray(labels)
     unique, groups = np.unique(users, return_inverse=True)
     n = len(unique)
@@ -222,10 +222,10 @@ def bootstrap_first_cart(labels, users, scores, resamples=1000, cutoffs=CUTOFFS)
             name: weighted_top_rates(sorted_labels, user_weights[sorted_groups], cutoffs)
             for name, (sorted_labels, sorted_groups) in ordered.items()
         }
-        return np.column_stack([rates[a] - rates[b] for a, b in RANK_CONTRASTS])
+        return np.column_stack([rates[a] - rates[b] for a, b in contrasts])
 
     rng = np.random.default_rng(SEED)
-    draws = np.empty((resamples, len(cutoffs), len(RANK_CONTRASTS)))
+    draws = np.empty((resamples, len(cutoffs), len(contrasts)))
     for draw in range(resamples):
         weights = np.bincount(rng.integers(n, size=n), minlength=n)
         draws[draw] = differences(weights)
@@ -237,7 +237,7 @@ def bootstrap_first_cart(labels, users, scores, resamples=1000, cutoffs=CUTOFFS)
             str(pct): {
                 f"{a} - {b}": {"difference": float(points[i, j]),
                               "ci_95": [float(lower[i, j]), float(upper[i, j])]}
-                for j, (a, b) in enumerate(RANK_CONTRASTS)
+                for j, (a, b) in enumerate(contrasts)
             } for i, pct in enumerate(cutoffs)
         },
     }

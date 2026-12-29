@@ -1,0 +1,1520 @@
+{
+  "data": {
+    "clicks": 165474,
+    "sessions": 24026,
+    "main_categories": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "cross_month_exclusions": {
+    "sessions_dropped": 0,
+    "clicks_dropped": 0
+  },
+  "formal_splits": {
+    "train": {
+      "months": [
+        4,
+        5
+      ],
+      "clicks": 83853,
+      "sessions": 12147,
+      "target_counts": {
+        "0": 12147,
+        "1": 20729,
+        "2": 16672,
+        "3": 17435,
+        "4": 16870
+      }
+    },
+    "validation": {
+      "months": [
+        6
+      ],
+      "clicks": 32242,
+      "sessions": 4884,
+      "target_counts": {
+        "0": 4884,
+        "1": 7652,
+        "2": 6804,
+        "3": 6833,
+        "4": 6069
+      }
+    },
+    "test": {
+      "months": [
+        7,
+        8
+      ],
+      "clicks": 49379,
+      "sessions": 6995,
+      "target_counts": {
+        "0": 6995,
+        "1": 12114,
+        "2": 8460,
+        "3": 9864,
+        "4": 11946
+      }
+    }
+  },
+  "leakage_audit": {
+    "sampled_records": 500,
+    "exact_matches": 500,
+    "seed": 42
+  },
+  "class_weight": null,
+  "primary_seed": 42,
+  "tiers": {
+    "current_only": {
+      "features": [
+        "category",
+        "price"
+      ],
+      "sequence_length": 1
+    },
+    "current_plus_stats": {
+      "features": [
+        "category",
+        "price",
+        "interaction_count",
+        "repeat_views",
+        "category_switches"
+      ],
+      "sequence_length": 1
+    },
+    "full_prefix_seq": {
+      "features": [
+        "category",
+        "price",
+        "interaction_count",
+        "repeat_views",
+        "category_switches"
+      ],
+      "sequence_length": 32
+    }
+  },
+  "full_prefix_truncation": {
+    "train": {
+      "interactions": 83853,
+      "truncated_interactions": 4178,
+      "truncation_rate": 0.04982528949471098
+    },
+    "validation": {
+      "interactions": 32242,
+      "truncated_interactions": 1443,
+      "truncation_rate": 0.04475528813349048
+    },
+    "test": {
+      "interactions": 49379,
+      "truncated_interactions": 2619,
+      "truncation_rate": 0.053038741165272685
+    },
+    "overall": {
+      "interactions": 165474,
+      "truncated_interactions": 8240,
+      "truncation_rate": 0.04979634262784486
+    }
+  },
+  "pytorch": {
+    "version": "2.14.1+cpu",
+    "device": "cpu",
+    "threads": 8,
+    "batch_size": 512,
+    "max_epochs": 8,
+    "patience": 2,
+    "losses": {
+      "unified": "mean cross entropy",
+      "independent_exit": "mean binary cross entropy"
+    }
+  },
+  "policies": {
+    "thresholds": "Maximize each head's validation multiclass Macro-F1 with the same unified continue categories (A vs B); highest threshold wins ties. Apply unchanged on test.",
+    "bootstrap": "Reuse 1000 paired session draws for all within-seed AP gains and gain differences.",
+    "timing": "Fit includes early stopping. Input preparation, fit and test inference are timed separately.",
+    "scope": "Exploratory on the previously evaluated formal test sessions."
+  },
+  "architectures": {
+    "lightgbm": {
+      "seeds": {
+        "42": {
+          "by_tier": {
+            "current_only": {
+              "training": {
+                "unified": {
+                  "fit_seconds": 2.173471914999027,
+                  "test_inference_seconds": 0.5540552290003689
+                },
+                "independent_exit": {
+                  "fit_seconds": 0.3672512409993942,
+                  "test_inference_seconds": 0.06071546800012584
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.1744968530333506,
+                  "validation_macro_f1": 0.5987251191154235,
+                  "test_false_positives": 1821,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.0429643261608154,
+                  "test_recall": 0.056897784131522515
+                },
+                "independent_exit": {
+                  "threshold": 0.1744453059528075,
+                  "validation_macro_f1": 0.5987251191154235,
+                  "test_false_positives": 1821,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.0429643261608154,
+                  "test_recall": 0.056897784131522515
+                }
+              },
+              "input_preparation_seconds": 0.0011130600014439551,
+              "exit_ap": {
+                "unified": 0.1555281678677329,
+                "independent_exit": 0.1555166857573602,
+                "gain": -1.1482110372718068e-05,
+                "gain_ci_95": [
+                  -8.170368702166073e-05,
+                  4.9730847037548344e-05
+                ]
+              }
+            },
+            "current_plus_stats": {
+              "training": {
+                "unified": {
+                  "fit_seconds": 2.147106452001026,
+                  "test_inference_seconds": 0.7686513399985415
+                },
+                "independent_exit": {
+                  "fit_seconds": 0.5124102900008438,
+                  "test_inference_seconds": 0.12693592400137277
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.24927574641371772,
+                  "validation_macro_f1": 0.619644187243748,
+                  "test_false_positives": 2882,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.06799735749339374,
+                  "test_recall": 0.15654038598999284
+                },
+                "independent_exit": {
+                  "threshold": 0.23130545068987915,
+                  "validation_macro_f1": 0.6218058185376515,
+                  "test_false_positives": 3295,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.07774160060400151,
+                  "test_recall": 0.18198713366690494
+                }
+              },
+              "input_preparation_seconds": 0.003030538000530214,
+              "exit_ap": {
+                "unified": 0.22141021830401145,
+                "independent_exit": 0.22891433102030517,
+                "gain": 0.007504112716293726,
+                "gain_ci_95": [
+                  0.0018680274099094826,
+                  0.014596576192628583
+                ]
+              }
+            }
+          },
+          "gain_differences": {
+            "current_plus_stats_minus_current_only": {
+              "difference": 0.007515594826666444,
+              "ci_95": [
+                0.0018509265571852737,
+                0.014559533343865113
+              ]
+            }
+          },
+          "bootstrap": {
+            "seed": 42,
+            "resamples": 1000,
+            "test_sessions": 6995
+          }
+        }
+      },
+      "seed_43_minus_42_exit_ap": null
+    },
+    "mlp": {
+      "seeds": {
+        "42": {
+          "by_tier": {
+            "current_only": {
+              "training": {
+                "unified": {
+                  "epochs": 4,
+                  "best_epoch": 2,
+                  "best_validation_loss": 1.0136223343375392,
+                  "fit_seconds": 1.9102670820011554,
+                  "test_inference_seconds": 0.018798430000970257
+                },
+                "independent_exit": {
+                  "epochs": 4,
+                  "best_epoch": 2,
+                  "best_validation_loss": 0.4252754042472624,
+                  "fit_seconds": 0.7865550509995956,
+                  "test_inference_seconds": 0.017359490999297122
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.1931569576263428,
+                  "validation_macro_f1": 0.5936224306268362,
+                  "test_false_positives": 0,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.0,
+                  "test_recall": 0.0
+                },
+                "independent_exit": {
+                  "threshold": 0.17233070731163028,
+                  "validation_macro_f1": 0.5936224306268362,
+                  "test_false_positives": 0,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.0,
+                  "test_recall": 0.0
+                }
+              },
+              "input_preparation_seconds": 0.02890482700058783,
+              "exit_ap": {
+                "unified": 0.14331288960770838,
+                "independent_exit": 0.1454740801741216,
+                "gain": 0.002161190566413229,
+                "gain_ci_95": [
+                  -0.0006262925755205692,
+                  0.004893552940385408
+                ]
+              }
+            },
+            "current_plus_stats": {
+              "training": {
+                "unified": {
+                  "epochs": 8,
+                  "best_epoch": 6,
+                  "best_validation_loss": 0.9881328788394336,
+                  "fit_seconds": 1.6292440479992365,
+                  "test_inference_seconds": 0.01899875399976736
+                },
+                "independent_exit": {
+                  "epochs": 8,
+                  "best_epoch": 7,
+                  "best_validation_loss": 0.4081649349608527,
+                  "fit_seconds": 1.561461463001251,
+                  "test_inference_seconds": 0.03272381900023902
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.2227282077074051,
+                  "validation_macro_f1": 0.6228497737486433,
+                  "test_false_positives": 3390,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.07998301245753114,
+                  "test_recall": 0.1679771265189421
+                },
+                "independent_exit": {
+                  "threshold": 0.2411678284406662,
+                  "validation_macro_f1": 0.6235765040486196,
+                  "test_false_positives": 2716,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.064080785201963,
+                  "test_recall": 0.14567548248749107
+                }
+              },
+              "input_preparation_seconds": 0.0524542860002839,
+              "exit_ap": {
+                "unified": 0.22356472433056612,
+                "independent_exit": 0.22507496759045154,
+                "gain": 0.0015102432598854132,
+                "gain_ci_95": [
+                  -0.00126751400995919,
+                  0.004119934752095785
+                ]
+              }
+            }
+          },
+          "gain_differences": {
+            "current_plus_stats_minus_current_only": {
+              "difference": -0.000650947306527816,
+              "ci_95": [
+                -0.004774531023517355,
+                0.0032807788260425835
+              ]
+            }
+          },
+          "bootstrap": {
+            "seed": 42,
+            "resamples": 1000,
+            "test_sessions": 6995
+          }
+        },
+        "43": {
+          "by_tier": {
+            "current_only": {
+              "training": {
+                "unified": {
+                  "epochs": 8,
+                  "best_epoch": 7,
+                  "best_validation_loss": 1.0131027508474122,
+                  "fit_seconds": 1.6433483790005994,
+                  "test_inference_seconds": 0.018656541000382276
+                },
+                "independent_exit": {
+                  "epochs": 3,
+                  "best_epoch": 1,
+                  "best_validation_loss": 0.42597230715207696,
+                  "fit_seconds": 0.6760633819994837,
+                  "test_inference_seconds": 0.01733704999969632
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.1745513677597046,
+                  "validation_macro_f1": 0.5961665562816557,
+                  "test_false_positives": 937,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.022107399018497547,
+                  "test_recall": 0.034596140100071476
+                },
+                "independent_exit": {
+                  "threshold": 0.16550734639167788,
+                  "validation_macro_f1": 0.5936224306268362,
+                  "test_false_positives": 0,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.0,
+                  "test_recall": 0.0
+                }
+              },
+              "input_preparation_seconds": 0.02890482700058783,
+              "exit_ap": {
+                "unified": 0.1486475189832154,
+                "independent_exit": 0.1469544444413658,
+                "gain": -0.0016930745418496096,
+                "gain_ci_95": [
+                  -0.0036131202733980378,
+                  0.00021367790102068515
+                ]
+              }
+            },
+            "current_plus_stats": {
+              "training": {
+                "unified": {
+                  "epochs": 8,
+                  "best_epoch": 8,
+                  "best_validation_loss": 0.9860682485417288,
+                  "fit_seconds": 1.5028839589995187,
+                  "test_inference_seconds": 0.018903983000200242
+                },
+                "independent_exit": {
+                  "epochs": 8,
+                  "best_epoch": 8,
+                  "best_validation_loss": 0.4081533931412492,
+                  "fit_seconds": 2.005338827999367,
+                  "test_inference_seconds": 0.038700017001247033
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.23117658495903015,
+                  "validation_macro_f1": 0.6233853393361096,
+                  "test_false_positives": 3018,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.07120611551528878,
+                  "test_recall": 0.16283059328091493
+                },
+                "independent_exit": {
+                  "threshold": 0.22550232708454132,
+                  "validation_macro_f1": 0.6231475929881262,
+                  "test_false_positives": 4211,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.09935352963382409,
+                  "test_recall": 0.2167262330235883
+                }
+              },
+              "input_preparation_seconds": 0.0524542860002839,
+              "exit_ap": {
+                "unified": 0.2254139955999074,
+                "independent_exit": 0.22554294243184253,
+                "gain": 0.0001289468319351228,
+                "gain_ci_95": [
+                  -0.0015457155461999306,
+                  0.001734524784070648
+                ]
+              }
+            }
+          },
+          "gain_differences": {
+            "current_plus_stats_minus_current_only": {
+              "difference": 0.0018220213737847324,
+              "ci_95": [
+                -0.000742446377397806,
+                0.00435056264869246
+              ]
+            }
+          },
+          "bootstrap": {
+            "seed": 42,
+            "resamples": 1000,
+            "test_sessions": 6995
+          }
+        }
+      },
+      "seed_43_minus_42_exit_ap": {
+        "current_only": {
+          "unified": 0.005334629375507022,
+          "independent_exit": 0.001480364267244183,
+          "gain": -0.0038542651082628387
+        },
+        "current_plus_stats": {
+          "unified": 0.001849271269341285,
+          "independent_exit": 0.00046797484139099454,
+          "gain": -0.0013812964279502904
+        }
+      }
+    },
+    "gru": {
+      "seeds": {
+        "42": {
+          "by_tier": {
+            "current_only": {
+              "training": {
+                "unified": {
+                  "epochs": 4,
+                  "best_epoch": 2,
+                  "best_validation_loss": 1.014372684177531,
+                  "fit_seconds": 1.6244202180005232,
+                  "test_inference_seconds": 0.05248792399834201
+                },
+                "independent_exit": {
+                  "epochs": 4,
+                  "best_epoch": 2,
+                  "best_validation_loss": 0.42518826227878476,
+                  "fit_seconds": 1.5203222929994809,
+                  "test_inference_seconds": 0.05045370600055321
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.1663426011800766,
+                  "validation_macro_f1": 0.5962487296720604,
+                  "test_false_positives": 1068,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.025198187995469988,
+                  "test_recall": 0.036740528949249465
+                },
+                "independent_exit": {
+                  "threshold": 0.15943370759487152,
+                  "validation_macro_f1": 0.5963415308388198,
+                  "test_false_positives": 1173,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.027675537938844846,
+                  "test_recall": 0.03974267333809864
+                }
+              },
+              "input_preparation_seconds": 0.016587367001193343,
+              "exit_ap": {
+                "unified": 0.14668431443599295,
+                "independent_exit": 0.1488693230365463,
+                "gain": 0.0021850086005533453,
+                "gain_ci_95": [
+                  0.0011589292086161447,
+                  0.003295291145202309
+                ]
+              }
+            },
+            "current_plus_stats": {
+              "training": {
+                "unified": {
+                  "epochs": 8,
+                  "best_epoch": 8,
+                  "best_validation_loss": 0.9921807068526083,
+                  "fit_seconds": 3.052847330000077,
+                  "test_inference_seconds": 0.05159026699948299
+                },
+                "independent_exit": {
+                  "epochs": 8,
+                  "best_epoch": 7,
+                  "best_validation_loss": 0.40996000262586335,
+                  "fit_seconds": 3.0830494290003116,
+                  "test_inference_seconds": 0.04865662500014878
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.20688974857330322,
+                  "validation_macro_f1": 0.6217455308208352,
+                  "test_false_positives": 3436,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.08106832767081917,
+                  "test_recall": 0.16926375982844888
+                },
+                "independent_exit": {
+                  "threshold": 0.21770255267620087,
+                  "validation_macro_f1": 0.6222842405867849,
+                  "test_false_positives": 3049,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.07193752359380899,
+                  "test_recall": 0.15268048606147247
+                }
+              },
+              "input_preparation_seconds": 0.019050286000492633,
+              "exit_ap": {
+                "unified": 0.21872489327455916,
+                "independent_exit": 0.21777053603557897,
+                "gain": -0.0009543572389801858,
+                "gain_ci_95": [
+                  -0.0027944560023096887,
+                  0.0006928891047795723
+                ]
+              }
+            },
+            "full_prefix_seq": {
+              "training": {
+                "unified": {
+                  "epochs": 8,
+                  "best_epoch": 7,
+                  "best_validation_loss": 0.9853936969091442,
+                  "fit_seconds": 16.957022712000253,
+                  "test_inference_seconds": 0.30310967300101765
+                },
+                "independent_exit": {
+                  "epochs": 8,
+                  "best_epoch": 6,
+                  "best_validation_loss": 0.4078716122847501,
+                  "fit_seconds": 17.20434613300131,
+                  "test_inference_seconds": 0.3160660249995999
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.22785887122154236,
+                  "validation_macro_f1": 0.6238074455411089,
+                  "test_false_positives": 3591,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.08472536806342015,
+                  "test_recall": 0.19113652609006432
+                },
+                "independent_exit": {
+                  "threshold": 0.23634888231754303,
+                  "validation_macro_f1": 0.6220757471177099,
+                  "test_false_positives": 2862,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.06752548131370328,
+                  "test_recall": 0.15754110078627592
+                }
+              },
+              "input_preparation_seconds": 0.016975299000478117,
+              "exit_ap": {
+                "unified": 0.22793452691795058,
+                "independent_exit": 0.22508704235227606,
+                "gain": -0.0028474845656745185,
+                "gain_ci_95": [
+                  -0.005924845387196119,
+                  0.00020295561285300874
+                ]
+              }
+            }
+          },
+          "gain_differences": {
+            "current_plus_stats_minus_current_only": {
+              "difference": -0.003139365839533531,
+              "ci_95": [
+                -0.005386724797143234,
+                -0.001232011789330389
+              ]
+            },
+            "full_prefix_seq_minus_current_plus_stats": {
+              "difference": -0.0018931273266943327,
+              "ci_95": [
+                -0.005104471981132715,
+                0.001685762854343027
+              ]
+            }
+          },
+          "bootstrap": {
+            "seed": 42,
+            "resamples": 1000,
+            "test_sessions": 6995
+          }
+        },
+        "43": {
+          "by_tier": {
+            "current_only": {
+              "training": {
+                "unified": {
+                  "epochs": 6,
+                  "best_epoch": 4,
+                  "best_validation_loss": 1.0147233930712827,
+                  "fit_seconds": 2.264348331000292,
+                  "test_inference_seconds": 0.052222932999939076
+                },
+                "independent_exit": {
+                  "epochs": 7,
+                  "best_epoch": 5,
+                  "best_validation_loss": 0.4250769756263424,
+                  "fit_seconds": 2.5992158940007357,
+                  "test_inference_seconds": 0.05202760900101566
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.15795494616031647,
+                  "validation_macro_f1": 0.5960733272435375,
+                  "test_false_positives": 1234,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.02911476028690072,
+                  "test_recall": 0.0407433881343817
+                },
+                "independent_exit": {
+                  "threshold": 0.1655422151088715,
+                  "validation_macro_f1": 0.5936224306268362,
+                  "test_false_positives": 0,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.0,
+                  "test_recall": 0.0
+                }
+              },
+              "input_preparation_seconds": 0.016587367001193343,
+              "exit_ap": {
+                "unified": 0.14950660731899776,
+                "independent_exit": 0.15206879806435328,
+                "gain": 0.0025621907453555193,
+                "gain_ci_95": [
+                  -0.0007928307257927661,
+                  0.0057572468897522
+                ]
+              }
+            },
+            "current_plus_stats": {
+              "training": {
+                "unified": {
+                  "epochs": 8,
+                  "best_epoch": 8,
+                  "best_validation_loss": 0.9926288823144961,
+                  "fit_seconds": 3.095455310000034,
+                  "test_inference_seconds": 0.0503098780009168
+                },
+                "independent_exit": {
+                  "epochs": 8,
+                  "best_epoch": 7,
+                  "best_validation_loss": 0.4100784610322122,
+                  "fit_seconds": 3.056721127999481,
+                  "test_inference_seconds": 0.05258622699875559
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.2120099514722824,
+                  "validation_macro_f1": 0.6211622720002589,
+                  "test_false_positives": 2958,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.06979048697621744,
+                  "test_recall": 0.1505360972122945
+                },
+                "independent_exit": {
+                  "threshold": 0.22309798002243042,
+                  "validation_macro_f1": 0.6228463891164868,
+                  "test_false_positives": 2832,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.06681766704416761,
+                  "test_recall": 0.1488205861329521
+                }
+              },
+              "input_preparation_seconds": 0.019050286000492633,
+              "exit_ap": {
+                "unified": 0.21704214668349084,
+                "independent_exit": 0.21849496487107362,
+                "gain": 0.0014528181875827773,
+                "gain_ci_95": [
+                  -0.00021457893243122248,
+                  0.003179980701261855
+                ]
+              }
+            },
+            "full_prefix_seq": {
+              "training": {
+                "unified": {
+                  "epochs": 8,
+                  "best_epoch": 8,
+                  "best_validation_loss": 0.9851376112486024,
+                  "fit_seconds": 17.85007587600012,
+                  "test_inference_seconds": 0.3006558770011907
+                },
+                "independent_exit": {
+                  "epochs": 8,
+                  "best_epoch": 8,
+                  "best_validation_loss": 0.4075561570999943,
+                  "fit_seconds": 15.241945998999654,
+                  "test_inference_seconds": 0.31315637799889373
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.24191410839557648,
+                  "validation_macro_f1": 0.622929617681247,
+                  "test_false_positives": 3348,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.0789920724801812,
+                  "test_recall": 0.18213009292351678
+                },
+                "independent_exit": {
+                  "threshold": 0.25886476039886475,
+                  "validation_macro_f1": 0.6208205256175832,
+                  "test_false_positives": 2276,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.05369950924877312,
+                  "test_recall": 0.13280914939242316
+                }
+              },
+              "input_preparation_seconds": 0.016975299000478117,
+              "exit_ap": {
+                "unified": 0.22993614094511447,
+                "independent_exit": 0.22921111420493878,
+                "gain": -0.0007250267401756882,
+                "gain_ci_95": [
+                  -0.0037194698434319003,
+                  0.0023455962782724916
+                ]
+              }
+            }
+          },
+          "gain_differences": {
+            "current_plus_stats_minus_current_only": {
+              "difference": -0.001109372557772742,
+              "ci_95": [
+                -0.004648721064012733,
+                0.0026185734354536804
+              ]
+            },
+            "full_prefix_seq_minus_current_plus_stats": {
+              "difference": -0.0021778449277584655,
+              "ci_95": [
+                -0.005249832232505821,
+                0.0008965083847849307
+              ]
+            }
+          },
+          "bootstrap": {
+            "seed": 42,
+            "resamples": 1000,
+            "test_sessions": 6995
+          }
+        }
+      },
+      "seed_43_minus_42_exit_ap": {
+        "current_only": {
+          "unified": 0.002822292883004812,
+          "independent_exit": 0.003199475027806986,
+          "gain": 0.00037718214480217394
+        },
+        "current_plus_stats": {
+          "unified": -0.0016827465910683181,
+          "independent_exit": 0.0007244288354946449,
+          "gain": 0.002407175426562963
+        },
+        "full_prefix_seq": {
+          "unified": 0.002001614027163895,
+          "independent_exit": 0.004124071852662725,
+          "gain": 0.0021224578254988302
+        }
+      }
+    },
+    "lstm": {
+      "seeds": {
+        "42": {
+          "by_tier": {
+            "current_only": {
+              "training": {
+                "unified": {
+                  "epochs": 4,
+                  "best_epoch": 2,
+                  "best_validation_loss": 1.0142903505117913,
+                  "fit_seconds": 1.5526650360006897,
+                  "test_inference_seconds": 0.051394144000369124
+                },
+                "independent_exit": {
+                  "epochs": 4,
+                  "best_epoch": 2,
+                  "best_validation_loss": 0.425204301943784,
+                  "fit_seconds": 1.3410188170000765,
+                  "test_inference_seconds": 0.04133739300050365
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.16576023399829865,
+                  "validation_macro_f1": 0.5962487296720604,
+                  "test_false_positives": 1068,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.025198187995469988,
+                  "test_recall": 0.036740528949249465
+                },
+                "independent_exit": {
+                  "threshold": 0.1667698174715042,
+                  "validation_macro_f1": 0.5963415308388198,
+                  "test_false_positives": 1173,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.027675537938844846,
+                  "test_recall": 0.040028591851322376
+                }
+              },
+              "input_preparation_seconds": 0.009549431999403168,
+              "exit_ap": {
+                "unified": 0.1467299882212147,
+                "independent_exit": 0.15073111623458688,
+                "gain": 0.004001128013372185,
+                "gain_ci_95": [
+                  0.0023801446152652305,
+                  0.0056565169807216865
+                ]
+              }
+            },
+            "current_plus_stats": {
+              "training": {
+                "unified": {
+                  "epochs": 8,
+                  "best_epoch": 8,
+                  "best_validation_loss": 0.9924064850616408,
+                  "fit_seconds": 3.2760534519984503,
+                  "test_inference_seconds": 0.05476475300019956
+                },
+                "independent_exit": {
+                  "epochs": 8,
+                  "best_epoch": 7,
+                  "best_validation_loss": 0.40947380513146914,
+                  "fit_seconds": 3.088311904000875,
+                  "test_inference_seconds": 0.0800548709994473
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.20517714321613312,
+                  "validation_macro_f1": 0.6213851436434579,
+                  "test_false_positives": 3407,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.08038410721026802,
+                  "test_recall": 0.1679771265189421
+                },
+                "independent_exit": {
+                  "threshold": 0.21131467819213867,
+                  "validation_macro_f1": 0.6222682218623727,
+                  "test_false_positives": 4476,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.10560588901472254,
+                  "test_recall": 0.22130092923516798
+                }
+              },
+              "input_preparation_seconds": 0.015048276000015903,
+              "exit_ap": {
+                "unified": 0.2159592565039139,
+                "independent_exit": 0.21926409174930445,
+                "gain": 0.003304835245390547,
+                "gain_ci_95": [
+                  0.0012745603852236276,
+                  0.005210260578064637
+                ]
+              }
+            },
+            "full_prefix_seq": {
+              "training": {
+                "unified": {
+                  "epochs": 8,
+                  "best_epoch": 7,
+                  "best_validation_loss": 0.9851609962349324,
+                  "fit_seconds": 9.56982349199825,
+                  "test_inference_seconds": 0.1988300140001229
+                },
+                "independent_exit": {
+                  "epochs": 8,
+                  "best_epoch": 7,
+                  "best_validation_loss": 0.4077712963476466,
+                  "fit_seconds": 9.76536131299872,
+                  "test_inference_seconds": 0.19366116700075509
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.22746692597866058,
+                  "validation_macro_f1": 0.6224135688383523,
+                  "test_false_positives": 2663,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.06283031332578332,
+                  "test_recall": 0.15082201572551823
+                },
+                "independent_exit": {
+                  "threshold": 0.23033076524734497,
+                  "validation_macro_f1": 0.6203763697426666,
+                  "test_false_positives": 3309,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.07807191392978483,
+                  "test_recall": 0.17598284488920657
+                }
+              },
+              "input_preparation_seconds": 0.015902024000752135,
+              "exit_ap": {
+                "unified": 0.22771529598124093,
+                "independent_exit": 0.22769467014420214,
+                "gain": -2.0625837038795725e-05,
+                "gain_ci_95": [
+                  -0.003258979239287483,
+                  0.0033044618771751006
+                ]
+              }
+            }
+          },
+          "gain_differences": {
+            "current_plus_stats_minus_current_only": {
+              "difference": -0.0006962927679816378,
+              "ci_95": [
+                -0.0030433405047484556,
+                0.0016647297213347413
+              ]
+            },
+            "full_prefix_seq_minus_current_plus_stats": {
+              "difference": -0.003325461082429343,
+              "ci_95": [
+                -0.006824857675450903,
+                0.00033353881861214707
+              ]
+            }
+          },
+          "bootstrap": {
+            "seed": 42,
+            "resamples": 1000,
+            "test_sessions": 6995
+          }
+        },
+        "43": {
+          "by_tier": {
+            "current_only": {
+              "training": {
+                "unified": {
+                  "epochs": 6,
+                  "best_epoch": 4,
+                  "best_validation_loss": 1.0146895740443487,
+                  "fit_seconds": 2.1438191190009093,
+                  "test_inference_seconds": 0.04254609000054188
+                },
+                "independent_exit": {
+                  "epochs": 7,
+                  "best_epoch": 5,
+                  "best_validation_loss": 0.4250274747175656,
+                  "fit_seconds": 2.9796126809997077,
+                  "test_inference_seconds": 0.04905136299930746
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.1629898101091385,
+                  "validation_macro_f1": 0.5962487296720604,
+                  "test_false_positives": 1068,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.025198187995469988,
+                  "test_recall": 0.036740528949249465
+                },
+                "independent_exit": {
+                  "threshold": 0.16567228734493256,
+                  "validation_macro_f1": 0.5962487296720604,
+                  "test_false_positives": 1068,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.025198187995469988,
+                  "test_recall": 0.036740528949249465
+                }
+              },
+              "input_preparation_seconds": 0.009549431999403168,
+              "exit_ap": {
+                "unified": 0.14857393348349943,
+                "independent_exit": 0.15149497356740216,
+                "gain": 0.0029210400839027317,
+                "gain_ci_95": [
+                  0.0015759608385151288,
+                  0.004308192012880933
+                ]
+              }
+            },
+            "current_plus_stats": {
+              "training": {
+                "unified": {
+                  "epochs": 8,
+                  "best_epoch": 8,
+                  "best_validation_loss": 0.9917587281219954,
+                  "fit_seconds": 3.1460362810012157,
+                  "test_inference_seconds": 0.051789049999570125
+                },
+                "independent_exit": {
+                  "epochs": 8,
+                  "best_epoch": 7,
+                  "best_validation_loss": 0.4097699383693714,
+                  "fit_seconds": 3.2546551270006603,
+                  "test_inference_seconds": 0.048312607999832835
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.209011048078537,
+                  "validation_macro_f1": 0.6217873552334453,
+                  "test_false_positives": 3114,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.07347112117780294,
+                  "test_recall": 0.1588277340957827
+                },
+                "independent_exit": {
+                  "threshold": 0.22352483868598938,
+                  "validation_macro_f1": 0.6229406637808388,
+                  "test_false_positives": 2813,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.06636938467346168,
+                  "test_recall": 0.14867762687634023
+                }
+              },
+              "input_preparation_seconds": 0.015048276000015903,
+              "exit_ap": {
+                "unified": 0.2180216057587185,
+                "independent_exit": 0.21942606301052603,
+                "gain": 0.0014044572518075171,
+                "gain_ci_95": [
+                  1.4762464580977272e-05,
+                  0.0027590751490188673
+                ]
+              }
+            },
+            "full_prefix_seq": {
+              "training": {
+                "unified": {
+                  "epochs": 8,
+                  "best_epoch": 8,
+                  "best_validation_loss": 0.9836033391091776,
+                  "fit_seconds": 9.717215765000219,
+                  "test_inference_seconds": 0.22034518400141678
+                },
+                "independent_exit": {
+                  "epochs": 8,
+                  "best_epoch": 7,
+                  "best_validation_loss": 0.4078212085769073,
+                  "fit_seconds": 9.6940968229992,
+                  "test_inference_seconds": 0.16673393800010672
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.23105627298355103,
+                  "validation_macro_f1": 0.6235179134482542,
+                  "test_false_positives": 4365,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.10298697621744055,
+                  "test_recall": 0.22802001429592567
+                },
+                "independent_exit": {
+                  "threshold": 0.22847187519073486,
+                  "validation_macro_f1": 0.6217703267389254,
+                  "test_false_positives": 3228,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.0761608154020385,
+                  "test_recall": 0.17941386704789136
+                }
+              },
+              "input_preparation_seconds": 0.015902024000752135,
+              "exit_ap": {
+                "unified": 0.2306936241504628,
+                "independent_exit": 0.23041441537847052,
+                "gain": -0.00027920877199227867,
+                "gain_ci_95": [
+                  -0.0034555329364672435,
+                  0.0027698741976876448
+                ]
+              }
+            }
+          },
+          "gain_differences": {
+            "current_plus_stats_minus_current_only": {
+              "difference": -0.0015165828320952146,
+              "ci_95": [
+                -0.003587099825722826,
+                0.0003915222505253722
+              ]
+            },
+            "full_prefix_seq_minus_current_plus_stats": {
+              "difference": -0.0016836660237997958,
+              "ci_95": [
+                -0.004955188270479862,
+                0.001738425317101089
+              ]
+            }
+          },
+          "bootstrap": {
+            "seed": 42,
+            "resamples": 1000,
+            "test_sessions": 6995
+          }
+        }
+      },
+      "seed_43_minus_42_exit_ap": {
+        "current_only": {
+          "unified": 0.0018439452622847352,
+          "independent_exit": 0.000763857332815282,
+          "gain": -0.0010800879294694532
+        },
+        "current_plus_stats": {
+          "unified": 0.002062349254804613,
+          "independent_exit": 0.0001619712612215829,
+          "gain": -0.00190037799358303
+        },
+        "full_prefix_seq": {
+          "unified": 0.002978328169221861,
+          "independent_exit": 0.002719745234268378,
+          "gain": -0.00025858293495348295
+        }
+      }
+    },
+    "causal_transformer": {
+      "seeds": {
+        "42": {
+          "by_tier": {
+            "current_only": {
+              "training": {
+                "unified": {
+                  "epochs": 4,
+                  "best_epoch": 2,
+                  "best_validation_loss": 1.0156864118697322,
+                  "fit_seconds": 6.366552015999332,
+                  "test_inference_seconds": 0.1142046790009772
+                },
+                "independent_exit": {
+                  "epochs": 4,
+                  "best_epoch": 2,
+                  "best_validation_loss": 0.4250321462487,
+                  "fit_seconds": 6.14005489200099,
+                  "test_inference_seconds": 0.13517723699987982
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.16977226734161377,
+                  "validation_macro_f1": 0.5939186930027092,
+                  "test_false_positives": 105,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.0024773499433748585,
+                  "test_recall": 0.003288062902072909
+                },
+                "independent_exit": {
+                  "threshold": 0.15902963280677795,
+                  "validation_macro_f1": 0.5948828421843311,
+                  "test_false_positives": 1176,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.027746319365798414,
+                  "test_recall": 0.029735525375268048
+                }
+              },
+              "input_preparation_seconds": 0.008431521000602515,
+              "exit_ap": {
+                "unified": 0.15186007842372415,
+                "independent_exit": 0.1513672838505407,
+                "gain": -0.000492794573183436,
+                "gain_ci_95": [
+                  -0.0034480072239960204,
+                  0.0024477812257635394
+                ]
+              }
+            },
+            "current_plus_stats": {
+              "training": {
+                "unified": {
+                  "epochs": 7,
+                  "best_epoch": 5,
+                  "best_validation_loss": 0.9929416728192749,
+                  "fit_seconds": 11.533880623999721,
+                  "test_inference_seconds": 0.1443335889998707
+                },
+                "independent_exit": {
+                  "epochs": 7,
+                  "best_epoch": 5,
+                  "best_validation_loss": 0.40891562838625667,
+                  "fit_seconds": 12.325367925999672,
+                  "test_inference_seconds": 0.139043719998881
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.23988336324691772,
+                  "validation_macro_f1": 0.6227536136561296,
+                  "test_false_positives": 4079,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.09623914684786712,
+                  "test_recall": 0.20300214438884917
+                },
+                "independent_exit": {
+                  "threshold": 0.2424585521221161,
+                  "validation_macro_f1": 0.6228894548352899,
+                  "test_false_positives": 3236,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.07634956587391468,
+                  "test_recall": 0.17498213009292352
+                }
+              },
+              "input_preparation_seconds": 0.01566984500095714,
+              "exit_ap": {
+                "unified": 0.22071301398327253,
+                "independent_exit": 0.22629151576585163,
+                "gain": 0.005578501782579098,
+                "gain_ci_95": [
+                  0.003506134571703343,
+                  0.007745551601645746
+                ]
+              }
+            },
+            "full_prefix_seq": {
+              "training": {
+                "unified": {
+                  "epochs": 8,
+                  "best_epoch": 7,
+                  "best_validation_loss": 0.9883976981240699,
+                  "fit_seconds": 82.62479985100072,
+                  "test_inference_seconds": 0.4795705359993008
+                },
+                "independent_exit": {
+                  "epochs": 7,
+                  "best_epoch": 5,
+                  "best_validation_loss": 0.4089758143399254,
+                  "fit_seconds": 61.9652483509999,
+                  "test_inference_seconds": 0.4211460269998497
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.23939117789268494,
+                  "validation_macro_f1": 0.616874634575676,
+                  "test_false_positives": 2449,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.057781238203095504,
+                  "test_recall": 0.13166547533952824
+                },
+                "independent_exit": {
+                  "threshold": 0.2495250254869461,
+                  "validation_macro_f1": 0.6207917090807775,
+                  "test_false_positives": 2622,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.061862967157417896,
+                  "test_recall": 0.1438170121515368
+                }
+              },
+              "input_preparation_seconds": 0.01602521600034379,
+              "exit_ap": {
+                "unified": 0.2241947286240959,
+                "independent_exit": 0.22445687642316675,
+                "gain": 0.0002621477990708554,
+                "gain_ci_95": [
+                  -0.00329946375036251,
+                  0.003863375300930725
+                ]
+              }
+            }
+          },
+          "gain_differences": {
+            "current_plus_stats_minus_current_only": {
+              "difference": 0.006071296355762534,
+              "ci_95": [
+                0.0030959166864804057,
+                0.009061849978353523
+              ]
+            },
+            "full_prefix_seq_minus_current_plus_stats": {
+              "difference": -0.005316353983508243,
+              "ci_95": [
+                -0.009486534991141722,
+                -0.001188572455390895
+              ]
+            }
+          },
+          "bootstrap": {
+            "seed": 42,
+            "resamples": 1000,
+            "test_sessions": 6995
+          }
+        },
+        "43": {
+          "by_tier": {
+            "current_only": {
+              "training": {
+                "unified": {
+                  "epochs": 3,
+                  "best_epoch": 1,
+                  "best_validation_loss": 1.0174758151080234,
+                  "fit_seconds": 5.053147440999965,
+                  "test_inference_seconds": 0.1390984160007065
+                },
+                "independent_exit": {
+                  "epochs": 3,
+                  "best_epoch": 1,
+                  "best_validation_loss": 0.426494869328959,
+                  "fit_seconds": 5.1586843419991055,
+                  "test_inference_seconds": 0.1153135549993749
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.15370121598243713,
+                  "validation_macro_f1": 0.5948030279930722,
+                  "test_false_positives": 1044,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.02463193657984145,
+                  "test_recall": 0.027591136526090063
+                },
+                "independent_exit": {
+                  "threshold": 0.14401477575302124,
+                  "validation_macro_f1": 0.5962487296720604,
+                  "test_false_positives": 1068,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.025198187995469988,
+                  "test_recall": 0.036740528949249465
+                }
+              },
+              "input_preparation_seconds": 0.008431521000602515,
+              "exit_ap": {
+                "unified": 0.1498319550346767,
+                "independent_exit": 0.15076760218767635,
+                "gain": 0.0009356471529996524,
+                "gain_ci_95": [
+                  -0.0033348679600410987,
+                  0.005302435370882431
+                ]
+              }
+            },
+            "current_plus_stats": {
+              "training": {
+                "unified": {
+                  "epochs": 8,
+                  "best_epoch": 8,
+                  "best_validation_loss": 0.9894166578097983,
+                  "fit_seconds": 13.33975743100018,
+                  "test_inference_seconds": 0.14482320299975981
+                },
+                "independent_exit": {
+                  "epochs": 5,
+                  "best_epoch": 3,
+                  "best_validation_loss": 0.4085047153775549,
+                  "fit_seconds": 8.354192902999785,
+                  "test_inference_seconds": 0.13587573299992073
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.2101845145225525,
+                  "validation_macro_f1": 0.6224205781740292,
+                  "test_false_positives": 4402,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.10385994714986788,
+                  "test_recall": 0.22215868477483916
+                },
+                "independent_exit": {
+                  "threshold": 0.22106853127479553,
+                  "validation_macro_f1": 0.6244082863490077,
+                  "test_false_positives": 2910,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.06865798414496037,
+                  "test_recall": 0.15568263045032166
+                }
+              },
+              "input_preparation_seconds": 0.01566984500095714,
+              "exit_ap": {
+                "unified": 0.22529444035639518,
+                "independent_exit": 0.22503987101504896,
+                "gain": -0.00025456934134621134,
+                "gain_ci_95": [
+                  -0.0028990682515814816,
+                  0.002274854535704647
+                ]
+              }
+            },
+            "full_prefix_seq": {
+              "training": {
+                "unified": {
+                  "epochs": 7,
+                  "best_epoch": 5,
+                  "best_validation_loss": 0.991757127326325,
+                  "fit_seconds": 57.71174696200069,
+                  "test_inference_seconds": 0.4547697199996037
+                },
+                "independent_exit": {
+                  "epochs": 8,
+                  "best_epoch": 6,
+                  "best_validation_loss": 0.40935499071668185,
+                  "fit_seconds": 64.85472634600046,
+                  "test_inference_seconds": 0.36089963799895486
+                }
+              },
+              "validation_thresholds": {
+                "unified": {
+                  "threshold": 0.25148406624794006,
+                  "validation_macro_f1": 0.6153761178830498,
+                  "test_false_positives": 2554,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.060258588146470365,
+                  "test_recall": 0.1263759828448892
+                },
+                "independent_exit": {
+                  "threshold": 0.25572243332862854,
+                  "validation_macro_f1": 0.62131276154424,
+                  "test_false_positives": 2677,
+                  "test_actual_continue": 42384,
+                  "test_fpr": 0.06316062665156663,
+                  "test_recall": 0.15453895639742674
+                }
+              },
+              "input_preparation_seconds": 0.01602521600034379,
+              "exit_ap": {
+                "unified": 0.21525995842155332,
+                "independent_exit": 0.226034983147086,
+                "gain": 0.010775024725532684,
+                "gain_ci_95": [
+                  0.007078590825499333,
+                  0.014719485040966249
+                ]
+              }
+            }
+          },
+          "gain_differences": {
+            "current_plus_stats_minus_current_only": {
+              "difference": -0.0011902164943458637,
+              "ci_95": [
+                -0.006490974451688336,
+                0.004109188361546233
+              ]
+            },
+            "full_prefix_seq_minus_current_plus_stats": {
+              "difference": 0.011029594066878895,
+              "ci_95": [
+                0.006651801979001699,
+                0.015643870350874726
+              ]
+            }
+          },
+          "bootstrap": {
+            "seed": 42,
+            "resamples": 1000,
+            "test_sessions": 6995
+          }
+        }
+      },
+      "seed_43_minus_42_exit_ap": {
+        "current_only": {
+          "unified": -0.0020281233890474537,
+          "independent_exit": -0.0005996816628643653,
+          "gain": 0.0014284417261830884
+        },
+        "current_plus_stats": {
+          "unified": 0.0045814263731226434,
+          "independent_exit": -0.0012516447508026662,
+          "gain": -0.00583307112392531
+        },
+        "full_prefix_seq": {
+          "unified": -0.008934770202542575,
+          "independent_exit": 0.0015781067239192537,
+          "gain": 0.010512876926461828
+        }
+      }
+    }
+  }
+}
