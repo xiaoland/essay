@@ -42,7 +42,9 @@ def load_catalog(frame):
     return unique.loc[~conflicts].set_index(SKU), int(unique.loc[conflicts, SKU].nunique())
 
 
-def read_archive(path):
+def read_archive(path, *, bucket_start=0):
+    if not 0 <= bucket_start <= BUCKETS - MAX_BUCKETS:
+        raise ValueError("Coveo bucket offset out of range")
     retained, inspection, full_sessions = [], {}, set()
     global_min, global_max = np.iinfo(np.int64).max, 0
     with ZipFile(path) as archive:
@@ -95,7 +97,7 @@ def read_archive(path):
                     chunk["source_row"] = np.arange(stats["rows"], stats["rows"] + len(chunk))
                     stats["rows"] += len(chunk)
                     hashes = sample_buckets(pd.Series(unique))
-                    selected = set(unique[hashes.lt(MAX_BUCKETS).to_numpy()])
+                    selected = set(unique[hashes.between(bucket_start, bucket_start + MAX_BUCKETS - 1).to_numpy()])
                     chunk = chunk.loc[chunk[SESSION].isin(selected)].copy()
                     chunk["bucket"] = chunk[SESSION].map(dict(zip(unique, hashes)))
                     chunk["source"] = source
@@ -111,7 +113,9 @@ def read_archive(path):
         raise ValueError("No Coveo interactions")
     cutoff = min(MAX_BUCKETS, max(1, round(TARGET_ROWS * BUCKETS / total)))
     data = pd.concat(retained, ignore_index=True)
-    data = data.loc[data["bucket"].lt(cutoff)].sort_values([SESSION, TS, "source", "source_row"], ignore_index=True)
+    data = data.loc[data["bucket"].between(bucket_start, bucket_start + cutoff - 1)].sort_values(
+        [SESSION, TS, "source", "source_row"], ignore_index=True,
+    )
     if data.empty:
         raise ValueError("No Coveo sessions matched the deterministic sample")
     shared = data.groupby(SESSION)["source"].nunique().eq(2)

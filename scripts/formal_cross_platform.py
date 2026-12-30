@@ -28,6 +28,10 @@ ACTION_MAPPING = {
     "coveo": {"detail": "view", "pageview": "view", "add": "cart", "purchase": "purchase",
               "remove": "other", "search": "other"},
 }
+MERREC_ACTION_MAPPING = {
+    "item_view": "view", "item_add_to_cart_tap": "cart", "buy_comp": "purchase",
+    "buy_start": "other", "item_like": "other", "offer_make": "other",
+}
 PARAMS = {**uci.MODEL_PARAMS, "class_weight": None}
 
 
@@ -128,7 +132,8 @@ def previous(name):
 
 
 def encode_actions(raw, platform):
-    mapped = raw.map(ACTION_MAPPING[platform]).map({name: i for i, name in enumerate(ACTIONS)})
+    mapping = MERREC_ACTION_MAPPING if platform == "merrec" else ACTION_MAPPING[platform]
+    mapped = raw.map(mapping).map({name: i for i, name in enumerate(ACTIONS)})
     if mapped.isna().any():
         raise ValueError(f"Unmapped {platform} actions: {sorted(raw.loc[mapped.isna()].unique())}")
     return mapped
@@ -225,12 +230,14 @@ def stacked(partitions, columns, target, equal):
     return x, y, weights
 
 
-def fit(partitions, columns, target, equal=False):
+def fit(partitions, columns, target, equal=False, *, params=None):
     x, y, weights = stacked(partitions, columns, target, equal)
     if len(np.unique(y)) < 2:
         raise ValueError("Model fitting needs at least two target classes")
     categorical = ["current_action"] if "current_action" in columns else []
-    return LGBMClassifier(**PARAMS).fit(x, y, sample_weight=weights, categorical_feature=categorical)
+    return LGBMClassifier(**(PARAMS if params is None else params)).fit(
+        x, y, sample_weight=weights, categorical_feature=categorical,
+    )
 
 
 def exit_scores(model, data, target):
@@ -297,7 +304,8 @@ def difference(a, b):
     return {a: 1, b: -1}
 
 
-def common_experiment(target, data, transfers, resamples=1000):
+def common_experiment(target, data, transfers, resamples=1000, *, fitter=None):
+    fitter = fit if fitter is None else fitter
     train, test = data[target]["train"], data[target]["test"]
     test_x, y = test[COMMON], test["exit"].to_numpy(dtype=bool)
     sources = {name: splits["train"] for name, splits in data.items() if name != target}
@@ -305,7 +313,7 @@ def common_experiment(target, data, transfers, resamples=1000):
     scores, details, contrasts = {}, {}, {}
 
     def run(key, partitions, equal=False):
-        model = fit(partitions, COMMON, "exit", equal)
+        model = fitter(partitions, COMMON, "exit", equal)
         scores[key] = exit_scores(model, test_x, "exit")
         details[key] = {"fitting": fit_summary(partitions), "platform_weight": "equal" if equal else "natural"}
 
@@ -347,7 +355,8 @@ def common_experiment(target, data, transfers, resamples=1000):
     return {"training": details, "held_out": heldout, **metrics}, effects
 
 
-def fit_transfers(data, target):
+def fit_transfers(data, target, *, fitter=None):
+    fitter = fit if fitter is None else fitter
     sources = {name: parts for name, parts in data.items() if name != target}
     configurations = [(name, {name: parts}, False) for name, parts in sources.items()]
     configurations.extend((f"pooled_{mode}", sources, mode == "equal") for mode in ("natural", "equal"))
@@ -355,14 +364,15 @@ def fit_transfers(data, target):
         print(f"T7 common {name} -> {target}", flush=True)
         train = {key: part["train"] for key, part in source.items()}
         val = {key: part["validation"] for key, part in source.items()}
-        model = fit(train, COMMON, "exit", equal)
+        model = fitter(train, COMMON, "exit", equal)
         x, y, weight = stacked(val, COMMON, "exit", equal)
         threshold = source_threshold(y, exit_scores(model, x, "exit"), weight)
         yield name, model, {"fitting": fit_summary(train), "threshold_validation": fit_summary(val),
                             "platform_weight": "equal" if equal else "natural", **threshold}
 
 
-def action_experiment(target, data, resamples=1000):
+def action_experiment(target, data, resamples=1000, *, fitter=None):
+    fitter = fit if fitter is None else fitter
     local, test = data[target]["train"], data[target]["test"]
     x, y = test[ALIGNED], test["exit"].to_numpy(dtype=bool)
     sources = {name: parts["train"] for name, parts in data.items() if name != target}
@@ -370,7 +380,7 @@ def action_experiment(target, data, resamples=1000):
     target_val = data[target]["validation"]
     conditional = local.loc[local["exit"].eq(0)]
     started = perf_counter()
-    second = fit({target: conditional}, ALIGNED, "next_action")
+    second = fitter({target: conditional}, ALIGNED, "next_action")
     second_seconds = perf_counter() - started
     test_continue = second.predict(x)
     scores, details, contrasts, hybrid, heldout = {}, {}, {}, {}, {}
@@ -387,7 +397,7 @@ def action_experiment(target, data, resamples=1000):
             details[prefix] = fit_summary(partitions)
             for kind, label in (("unified", "next_action"), ("independent", "exit")):
                 started = perf_counter()
-                model = fit(partitions, ALIGNED, label, equal=mode != "local")
+                model = fitter(partitions, ALIGNED, label, equal=mode != "local")
                 elapsed = perf_counter() - started
                 key = f"{prefix}/{kind}"
                 scores[key] = exit_scores(model, x, label)
